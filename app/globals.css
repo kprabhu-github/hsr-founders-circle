@@ -449,3 +449,43 @@
 .compare-yes{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8f6ee;color:#1d6b3f}
 .compare-no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1efed;color:#9a979c}
 .resource-badge{margin-top:14px}
+
+/* ---- Government support guide ---- */
+.guide-notice{display:flex;gap:12px;align-items:flex-start;background:#f3f6fb;border:1px solid #dbe4f1;color:#2f3b4d;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.65;margin-bottom:40px}
+.guide-notice svg{flex:none;margin-top:3px;color:#3d6aa8}
+.guide-checked{display:inline-flex;align-items:center;gap:5px;font-weight:700;white-space:nowrap}
+.guide-dpiit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.guide-lede{font-size:16px;line-height:1.8;color:#3e3b40;margin:16px 0 22px}
+.guide-actions{display:flex;flex-wrap:wrap;gap:10px}
+.guide-actions .button{gap:8px}
+.guide-criteria{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.guide-criteria h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 14px}
+.guide-criteria h3 svg{color:var(--red)}
+.guide-criteria ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:11px}
+.guide-criteria li{display:flex;gap:10px;font-size:14.5px;line-height:1.6}
+.guide-criteria li svg{flex:none;margin-top:4px;color:#1d6b3f}
+.guide-small{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.guide-card{display:flex;flex-direction:column}
+.guide-card p{flex:1;margin-bottom:16px}
+.guide-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--red);text-decoration:underline;text-decoration-color:#f4313840;text-underline-offset:3px}
+.guide-link:hover{text-decoration-color:var(--red)}
+.guide-link:focus-visible{outline:3px solid #f4313877;outline-offset:3px;border-radius:4px}
+.guide-more{display:flex;flex-wrap:wrap;gap:12px 28px;padding:0 0 40px;margin-top:-34px}
+.guide-pin{display:inline;vertical-align:-3px;color:var(--red)}
+.guide-verify{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff2ef;border:1px solid #ffdcd9;border-radius:16px;padding:24px;margin:40px 0 0}
+.guide-verify>svg{color:var(--red)}
+.guide-verify h3{margin:0 0 4px;font-size:17px}
+.guide-verify p{margin:0;font-size:14px;color:#6a5556}
+.guide-back{padding:24px 0 34px}
+@media(max-width:1050px){.guide-dpiit{grid-template-columns:1fr;gap:24px}}
+@media(max-width:700px){.guide-verify{grid-template-columns:1fr;gap:10px}.guide-more{margin-top:-20px}}
+.featured-guide{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--dark);color:#fff;border-radius:18px;padding:24px 26px;margin:0 0 26px;transition:transform .2s ease,box-shadow .2s ease}
+.featured-guide:hover{transform:translateY(-2px);box-shadow:0 16px 36px #0000001f}
+.featured-guide:focus-visible{outline:3px solid #f4313877;outline-offset:4px}
+.featured-guide-icon{width:54px;height:54px;border-radius:15px;background:#ffffff14;color:#ff8f93;display:grid;place-items:center}
+.featured-guide-copy{display:grid;gap:6px;justify-items:start}
+.featured-guide-copy strong{font-size:20px;letter-spacing:-.03em}
+.featured-guide-copy>span:last-child{font-size:14px;color:#cfccc9;line-height:1.6}
+.featured-guide-cta{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#fff;background:var(--red);padding:11px 16px;border-radius:10px;white-space:nowrap}
+@media(max-width:760px){.featured-guide{grid-template-columns:1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){.featured-guide{transition:none}.featured-guide:hover{transform:none}}

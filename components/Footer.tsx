@@ -28,6 +28,7 @@ export default function Footer() {
           <strong>Members</strong>
           <Link href="/member">Member portal</Link>
           <Link href="/resources">Resources</Link>
+          <Link href="/resources/government-support">Government support guide</Link>
           <Link href="/privacy">Privacy &amp; your data</Link>
           {isPreviewMode && !hasContact() && (
             <span className="footer-legal">Preview: add official contact links in lib/community.ts.</span>

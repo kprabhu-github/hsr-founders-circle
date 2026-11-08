@@ -1,4 +1,5 @@
-import { BookOpen, GraduationCap, Mic, Newspaper, PenLine, Presentation, Rocket, UsersRound, Wrench } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, Check, GraduationCap, Landmark, Mic, Newspaper, PenLine, Presentation, Rocket, UsersRound, Wrench } from "lucide-react";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { isPreviewMode } from "@/lib/preview";
 
@@ -40,6 +41,15 @@ export default function ResourcesPage() {
               : "We're building this library with members. Here's what's on the way — and how you can help shape it."}
           </p>
         </div>
+        <Link href="/resources/government-support" className="featured-guide">
+          <span className="featured-guide-icon"><Landmark size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <span className="get-badge get-badge-live"><Check size={12} aria-hidden="true" /> Available now</span>
+            <strong>Government support for founders</strong>
+            <span>DPIIT recognition, funding schemes, official mentorship and Karnataka startup support — in plain language, with links to the official sources.</span>
+          </span>
+          <span className="featured-guide-cta">Read the guide <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
         <div className="values-grid resources-grid" id="guides">
           {RESOURCES.map(({ Icon, title, text }) => (
             <article key={title}>
