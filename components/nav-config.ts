@@ -1,7 +1,7 @@
 // Site navigation, grouped by topic. Shared by the desktop menus and the mobile menu
 // so the two never drift apart. Keep hints honest: planned things say "Planned".
 import {
-  BadgeCheck, BookOpen, Calculator, CalendarDays, FileText, GraduationCap, HandHeart, Handshake, Images, Info, Landmark, Layers, Mic, Newspaper,
+  BadgeCheck, BookOpen, Calculator, CalendarDays, FileText, GraduationCap, HandHeart, Handshake, Images, Info, Landmark, Layers, Mic, Newspaper, Orbit,
   Repeat, Rocket, TrendingUp, UsersRound, Wallet, type LucideIcon,
 } from "lucide-react";
 
@@ -10,6 +10,8 @@ export interface NavGroup { title?: string; items: NavItem[] }
 export interface NavMenu {
   id: string;
   label: string;
+  /** Icon shown on the desktop trigger. */
+  Icon: LucideIcon;
   /** Path prefixes that make this menu the "current" one. */
   sections: string[];
   groups: NavGroup[];
@@ -20,6 +22,7 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "about",
     label: "About",
+    Icon: Orbit,
     sections: ["/about", "/membership", "/partners"],
     groups: [{
       items: [
@@ -33,6 +36,7 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "community",
     label: "Community",
+    Icon: UsersRound,
     sections: ["/founders", "/circles", "/mentorship"],
     groups: [{
       items: [
@@ -46,6 +50,7 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "events",
     label: "Events",
+    Icon: CalendarDays,
     sections: ["/events", "/programs", "/gallery"],
     groups: [{
       items: [
@@ -59,6 +64,7 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "resources",
     label: "Resources",
+    Icon: BookOpen,
     sections: ["/resources"],
     groups: [
       {
