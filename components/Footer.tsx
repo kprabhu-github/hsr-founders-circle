@@ -32,6 +32,8 @@ export default function Footer() {
         </div>
         <div>
           <strong>Tools &amp; Templates</strong>
+          <Link href="/resources/tools/idea-score">Idea scorecard</Link>
+          <Link href="/resources/tools/unit-economics">Unit economics calculator</Link>
           <Link href="/resources/tools#company-type">Company type finder</Link>
           <Link href="/resources/tools#dpiit">DPIIT eligibility check</Link>
           <Link href="/resources/tools#runway">Runway calculator</Link>

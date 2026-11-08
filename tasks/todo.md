@@ -47,3 +47,51 @@ Honesty guards: Circles and Pitch Ready carry a "Planned" badge everywhere; tool
 
 Verified: typecheck, tests (38/38), build all pass; lint has no new errors; no horizontal overflow at 375/768/1440; all three tools return correct results in the browser.
 Not done: neighbourhood chapters in the footer (needs leadership decision).
+
+---
+
+# Idea-stage calculators (8 tools, 2026-11-09)
+
+Reference: startupideasdb.com/tools (studied 2026-11-09). We rebuild the **purpose** of 8 of its 12 free tools with our own formulas, copy and design. No copied text, scoring weights, layout or branding. AI tools (idea validator, competition analyzer, audience finder) and the Reddit problem finder are deferred: they need server keys, rate limits and terms review.
+
+Principles: pure functions in `lib/idea-tools/*` (no network, no storage), Indian defaults (₹, lakh/crore), every assumption shown and editable, every result labelled as an estimate.
+
+- [x] 1. `lib/idea-tools/` logic + tests: market size, profitability, revenue, MVP cost, launch timeline, idea score, risk, problem-solution fit
+- [x] 2. Shared tool UI (reuse ToolPanel/Choice), one component per tool
+- [x] 3. Route `/resources/tools/[slug]` with static params + metadata per tool
+- [x] 4. `/resources/tools` index: card grid for the 8 new tools; footer + header links
+- [x] 5. typecheck, lint, test, build
+- [x] 6. Browser check at 1440/768/390, keyboard, results correct
+
+## Review (2026-11-09)
+
+Built: 8 tools at `/resources/tools/<slug>` (idea-score, problem-solution-fit, risk-check, market-size, unit-economics, revenue-projection, mvp-cost, launch-timeline). Logic in `lib/idea-tools/` (+16 tests), UI in `components/idea-tools/`, grouped card grid on `/resources/tools`, footer and hub links updated. `ToolPanel` can now render an `h1`, so each tool page has one heading.
+
+Assumptions shown to users (and worth a founder/advisor review): MVP effort weeks per feature, launch phase lengths, idea-score weights, the 3× LTV:CAC rule of thumb. The MVP tool asks for the founder's own weekly team cost rather than inventing rates.
+
+Verified: typecheck, lint (changed files), tests 54/54, build (8 pages prerendered); unit economics results match tests in the browser; no horizontal overflow at 390px on all 9 pages; no console errors after a fresh load.
+Not done: AI tools (idea validator, competition analyzer, audience finder) and Reddit problem finder; manual keyboard pass with a screen reader.
+
+---
+
+# Remaining 4 tools: AI + Reddit (2026-11-09)
+
+Build fully now; API keys added later. Without keys each tool shows a clear "not connected yet" state.
+
+- Idea validator, competition analyzer, audience finder: Claude (`@anthropic-ai/sdk`, `claude-opus-5-5`, structured JSON output via zod, server-side fallback on refusal). Server actions only; key never reaches the browser.
+- Reddit problem finder: official Reddit API (app-only OAuth), no scraping. Deterministic pain-point scoring; links back to every thread.
+- Members-only (sign-in) to control cost and abuse; per-member daily limit + global hourly cap (in-memory, single server).
+- Inputs length-limited and validated; member text is wrapped as data in prompts. AI output labelled as AI-generated and unverified.
+
+- [x] 1. Pure logic + tests: input validation, schemas, prompts, rate limiter, pain scoring
+- [x] 2. Server clients (Claude, Reddit) + server actions
+- [x] 3. UI on the result card, sign-in and not-connected states
+- [x] 4. Registry, env example, PENDING.md
+- [x] 5. typecheck, lint, test, build, browser check
+
+## Review (2026-11-09)
+
+Built: `/resources/tools/idea-validator`, `competition-analyzer`, `audience-finder` (Claude, structured output) and `reddit-problem-finder` (official Reddit API + deterministic pain scoring). Server actions in `app/resources/tools/actions.ts`; logic in `lib/idea-tools/ai/`, `lib/idea-tools/reddit/`, `lib/idea-tools/rate-limit.ts` (+10 tests). New "Research the market" group on the tools index with "AI · members" / "Reddit · members" tags.
+
+Verified: typecheck, lint, tests 64/64, build (12 tool pages); no server secrets or API hosts in the client bundle; all four pages show "Coming soon" without keys, no overflow at 390/1440, no console errors.
+Not verified (needs keys): a real Claude response and a real Reddit search, and the signed-out state (dev bypass signs you in locally). Do these once keys are added.

@@ -1,0 +1,53 @@
+import "server-only";
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { AudienceSchema, CompetitionSchema, IdeaValidationSchema, type AiToolInput, type AiToolKind, type AiToolOutput } from "./schemas";
+import { systemPrompt, userPrompt } from "./prompts";
+
+// Model and key come from the server environment only. Never prefix these with NEXT_PUBLIC_.
+const DEFAULT_MODEL = "claude-opus-5-5";
+const MAX_TOKENS = 16000;
+const TIMEOUT_MS = 120_000;
+
+export function isAiConfigured(): boolean {
+  return Boolean(process.env.ANTHROPIC_API_KEY);
+}
+
+let client: Anthropic | null = null;
+function getClient(): Anthropic {
+  client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: TIMEOUT_MS, maxRetries: 2 });
+  return client;
+}
+
+export class AiToolError extends Error {
+  constructor(message: string, readonly reason: "refused" | "unparsed" | "upstream") {
+    super(message);
+  }
+}
+
+const SCHEMAS = { "idea-validator": IdeaValidationSchema, "competition-analyzer": CompetitionSchema, "audience-finder": AudienceSchema } as const;
+
+export async function runAiTool(kind: AiToolKind, input: AiToolInput): Promise<AiToolOutput> {
+  let response;
+  try {
+    response = await getClient().beta.messages.parse({
+      model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
+      max_tokens: MAX_TOKENS,
+      // On a safety decline the API re-runs the request on a fallback model in the same call.
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "medium", format: betaZodOutputFormat(SCHEMAS[kind]) },
+      system: [{ type: "text", text: systemPrompt(kind), cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: userPrompt(input) }],
+    });
+  } catch (error) {
+    if (error instanceof Anthropic.RateLimitError) throw new AiToolError("The AI service is busy. Try again in a minute.", "upstream");
+    if (error instanceof Anthropic.APIError) throw new AiToolError(`AI service error (${error.status ?? "network"}).`, "upstream");
+    throw error;
+  }
+
+  if (response.stop_reason === "refusal") throw new AiToolError("The AI declined to analyse this description.", "refused");
+  const parsed = response.parsed_output;
+  if (!parsed) throw new AiToolError("The AI response could not be read.", "unparsed");
+  return { kind, data: parsed } as AiToolOutput;
+}

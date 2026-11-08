@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AlertTriangle, Check, CircleHelp, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { MarkList, ResultBlock, ResultCard, ResultError, ResultPlaceholder, StatGrid, type Tone } from "@/components/idea-tools/result";
 import {
   COMPANY_TYPES, ENTITY_LABELS, calculateRunway, checkDpiitEligibility, recommendCompanyType,
-  type CheckResult, type CompanyTypeAnswers, type EntityType,
+  type CompanyTypeAnswers, type EntityType,
 } from "@/lib/founder-tools";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const monthYear = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" });
 
-function Choice<T extends string>({ name, legend, value, options, onChange }: {
+export function Choice<T extends string>({ name, legend, value, options, onChange }: {
   name: string; legend: string; value: T; options: readonly { key: T; label: string }[]; onChange: (v: T) => void;
 }) {
   return (
@@ -28,12 +29,12 @@ function Choice<T extends string>({ name, legend, value, options, onChange }: {
   );
 }
 
-function ToolPanel({ id, eyebrow, title, intro, children }: { id: string; eyebrow: string; title: string; intro: string; children: ReactNode }) {
+export function ToolPanel({ id, eyebrow, title, intro, children, heading: Heading = "h2" }: { id: string; eyebrow: string; title: string; intro: string; children: ReactNode; heading?: "h1" | "h2" }) {
   return (
     <section className="tool-panel" id={id} aria-labelledby={`${id}-title`}>
       <div className="tool-panel-intro">
         <span className="eyebrow">{eyebrow}</span>
-        <h2 id={`${id}-title`}>{title}</h2>
+        <Heading id={`${id}-title`}>{title}</Heading>
         <p>{intro}</p>
       </div>
       <div className="tool-panel-body">{children}</div>
@@ -57,33 +58,28 @@ export function CompanyTypeFinder() {
         <Choice name="business" legend="What are you building?" value={answers.business} onChange={set("business")} options={[{ key: "product", label: "A product" }, { key: "services", label: "A service business" }]} />
         <Choice name="stage" legend="Where are you?" value={answers.stage} onChange={set("stage")} options={[{ key: "testing", label: "Testing the idea" }, { key: "committed", label: "Committed, building" }]} />
       </div>
-      <div className="tool-result" aria-live="polite">
-        <span className="tool-result-label">Start by looking at</span>
-        <strong className="tool-result-title">{primary.name}</strong>
+      <ResultCard label="Start by looking at" value={primary.name} textValue status={`Also compare: ${result.alternatives.map((a) => COMPANY_TYPES[a].name).join(", ")}`} tone="neutral" note="General guidance only, not legal or tax advice. Confirm with a CA or CS. Nothing you enter leaves your browser.">
         <p>{result.reason}</p>
-        <div className="tool-result-columns">
-          <div><span className="tool-result-label">Good for</span><ul>{primary.goodFor.map((x) => <li key={x}><Check size={15} aria-hidden="true" />{x}</li>)}</ul></div>
-          <div><span className="tool-result-label">Watch out for</span><ul>{primary.watchOut.map((x) => <li key={x}><AlertTriangle size={15} aria-hidden="true" />{x}</li>)}</ul></div>
-        </div>
-        <p className="tool-footnote">Also worth comparing: {result.alternatives.map((a) => COMPANY_TYPES[a].name).join(", ")}. General guidance only, not legal or tax advice.</p>
-      </div>
+        <ResultBlock title="Good for">
+          <MarkList items={primary.goodFor.map((x) => ({ key: x, mark: "good" as const, text: x }))} />
+        </ResultBlock>
+        <ResultBlock title="Watch out for">
+          <MarkList items={primary.watchOut.map((x) => ({ key: x, mark: "warn" as const, text: x }))} />
+        </ResultBlock>
+      </ResultCard>
     </ToolPanel>
   );
 }
 
 // ------------------------------------------------------------- DPIIT
 
-const RESULT_ICON: Record<CheckResult, ReactNode> = {
-  pass: <Check size={16} aria-label="Meets this" />,
-  fail: <X size={16} aria-label="Doesn't meet this" />,
-  check: <CircleHelp size={16} aria-label="Check this" />,
+const OVERALL: Record<"likely" | "check" | "not_yet", { title: string; body: string; tone: Tone }> = {
+  likely: { tone: "good", title: "You look eligible to apply", body: "You appear to meet the published criteria. DPIIT makes the final decision on your application." },
+  check: { tone: "warn", title: "Check one or two things first", body: "Nothing rules you out, but confirm the items marked with a question mark before applying." },
+  not_yet: { tone: "bad", title: "Not eligible as things stand", body: "At least one criterion isn't met. Each item below says what would need to change." },
 };
 
-const OVERALL = {
-  likely: { title: "You look eligible to apply", body: "You appear to meet the published criteria. DPIIT makes the final decision on your application." },
-  check: { title: "Check one or two things first", body: "Nothing rules you out, but confirm the items marked with a question mark before applying." },
-  not_yet: { title: "Not eligible as things stand", body: "At least one criterion isn't met. Each item below says what would need to change." },
-};
+const DPIIT_NOTE = "Based on the published criteria; DPIIT decides every application. Nothing you enter leaves your browser.";
 
 export function DpiitChecker({ applyUrl }: { applyUrl: string }) {
   const [entity, setEntity] = useState<EntityType>("pvt_ltd");
@@ -114,37 +110,36 @@ export function DpiitChecker({ applyUrl }: { applyUrl: string }) {
         <label className="consent-check"><input type="checkbox" checked={formedBySplitting} onChange={(e) => setSplitting(e.target.checked)} /> <span>The business was formed by splitting up or restructuring an existing business</span></label>
         <label className="consent-check"><input type="checkbox" checked={innovative} onChange={(e) => setInnovative(e.target.checked)} /> <span>We&rsquo;re building a new or improved product, process or service, or a scalable business model</span></label>
       </div>
-      <div className="tool-result" aria-live="polite">
-        {!result ? (
-          <p className="tool-empty">Add your incorporation date and turnover to see the result.</p>
-        ) : (
-          <>
-            <strong className={`tool-result-title tool-overall-${result.overall}`}>{OVERALL[result.overall].title}</strong>
-            <p>{OVERALL[result.overall].body}</p>
-            <ul className="tool-checks">
-              {result.checks.map((c) => (
-                <li key={c.key} className={`tool-check tool-check-${c.result}`}>
-                  <span className="tool-check-icon">{RESULT_ICON[c.result]}</span>
-                  <span><strong>{c.label}</strong>{c.note}</span>
-                </li>
-              ))}
-            </ul>
-            <a className="inline-link" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply on the official Startup India site<span className="visually-hidden"> (opens in a new tab)</span></a>
-          </>
-        )}
-        <p className="tool-footnote">Nothing you enter leaves your browser. Based on the published criteria; DPIIT decides every application.</p>
-      </div>
+      {!result ? (
+        <ResultPlaceholder label="DPIIT eligibility" hint="Add your incorporation date and turnover." tiles={["Company type", "Company age", "Annual turnover", "Original entity"]} note={DPIIT_NOTE} />
+      ) : (
+        <ResultCard label="DPIIT eligibility" value={OVERALL[result.overall].title} textValue status={`${result.checks.filter((c) => c.result === "pass").length} of ${result.checks.length} criteria met`} tone={OVERALL[result.overall].tone} note={DPIIT_NOTE}>
+          <p>{OVERALL[result.overall].body}</p>
+          <ResultBlock title="Criteria">
+            <MarkList items={result.checks.map((c) => ({ key: c.key, mark: c.result, title: c.label, text: c.note }))} />
+          </ResultBlock>
+          <a className="button button-red result-action" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply on the official Startup India site <ArrowUpRight size={16} aria-hidden="true" /><span className="visually-hidden"> (opens in a new tab)</span></a>
+        </ResultCard>
+      )}
     </ToolPanel>
   );
 }
 
 // ------------------------------------------------------------- runway
 
+const STATUS_LABEL: Record<"critical" | "watch" | "healthy", { label: string; tone: Tone }> = {
+  critical: { label: "Act now", tone: "bad" },
+  watch: { label: "Plan ahead", tone: "warn" },
+  healthy: { label: "Comfortable", tone: "good" },
+};
+
 const STATUS_COPY = {
   critical: "Under six months. Fundraising, cost cuts or revenue need attention now.",
   watch: "Six to twelve months. A good time to plan your next raise or path to profit.",
   healthy: "Over a year. Room to focus, as long as burn doesn't creep up.",
 };
+
+const RUNWAY_NOTE = "Assumes flat expenses and revenue. Nothing you enter leaves your browser.";
 
 export function RunwayCalculator() {
   const [cash, setCash] = useState("");
@@ -166,28 +161,24 @@ export function RunwayCalculator() {
         {field("Monthly expenses (₹)", expenses, setExpenses, "Salaries, rent, tools, everything")}
         {field("Monthly revenue (₹)", revenue, setRevenue, "Cash actually collected; leave blank if none")}
       </div>
-      <div className="tool-result" aria-live="polite">
-        {!result && <p className="tool-empty">Add your cash and monthly expenses to see your runway.</p>}
-        {result?.kind === "invalid" && <p className="field-error">{result.message}</p>}
-        {result?.kind === "positive" && (
-          <>
-            <strong className="tool-result-title tool-overall-likely">Cash-flow positive</strong>
-            <p>Revenue covers expenses, with {inr.format(result.surplus)} left over each month. Your runway isn&rsquo;t limited by burn.</p>
-          </>
-        )}
-        {result?.kind === "burning" && (
-          <>
-            <span className="tool-result-label">Runway</span>
-            <strong className={`tool-big-number tool-runway-${result.status}`}>{result.months} <small>months</small></strong>
-            <p>{STATUS_COPY[result.status]}</p>
-            <dl className="tool-facts">
-              <div><dt>Net burn</dt><dd>{inr.format(result.netBurn)} / month</dd></div>
-              <div><dt>Cash runs out around</dt><dd>{monthYear.format(result.cashOutDate)}</dd></div>
-            </dl>
-          </>
-        )}
-        <p className="tool-footnote">Assumes flat expenses and revenue. Nothing you enter leaves your browser.</p>
-      </div>
+      {!result ? (
+        <ResultPlaceholder label="Runway" hint="Add your cash and monthly expenses." tiles={["Net burn", "Cash runs out around"]} note={RUNWAY_NOTE} />
+      ) : result.kind === "invalid" ? (
+        <ResultError message={result.message} />
+      ) : result.kind === "positive" ? (
+        <ResultCard label="Runway" value="Cash-flow positive" textValue status="Not limited by burn" tone="good" note={RUNWAY_NOTE}>
+          <StatGrid items={[{ label: "Monthly surplus", value: inr.format(result.surplus), tone: "good" }, { label: "Cash runs out", value: "Not at this rate" }]} />
+          <p>Revenue covers expenses. Keep an eye on costs as you hire.</p>
+        </ResultCard>
+      ) : (
+        <ResultCard label="Runway" value={result.months} unit="months" status={STATUS_LABEL[result.status].label} tone={STATUS_LABEL[result.status].tone} note={RUNWAY_NOTE}>
+          <StatGrid items={[
+            { label: "Net burn", value: inr.format(result.netBurn), hint: "Per month, after revenue" },
+            { label: "Cash runs out around", value: monthYear.format(result.cashOutDate), tone: STATUS_LABEL[result.status].tone },
+          ]} />
+          <p>{STATUS_COPY[result.status]}</p>
+        </ResultCard>
+      )}
     </ToolPanel>
   );
 }

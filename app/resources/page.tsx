@@ -16,7 +16,7 @@ const RESOURCES: { Icon: typeof Newspaper; title: string; text: string; href?: s
   { Icon: TrendingUp, title: "Investor Readiness", text: "Prepare before you pitch, with feedback from founders who've raised.", href: "/resources/investors", status: "live", statusLabel: "Available now" },
   { Icon: GraduationCap, title: "Mentorship", text: "Ask for a mentor who has faced your problem — or offer to mentor yourself.", href: "/mentorship/get-a-mentor", status: "live", statusLabel: "Available now" },
   { Icon: Presentation, title: "Speakers", text: "Honest, practical sessions from founders and operators at Circle gatherings.", href: "/resources/speakers", status: "open", statusLabel: "Open for nominations" },
-  { Icon: Calculator, title: "Founder Tools", text: "Find your company type, check DPIIT eligibility and work out your runway, all in your browser.", href: "/resources/tools", status: "live", statusLabel: "Available now" },
+  { Icon: Calculator, title: "Founder Tools", text: "Score your idea, size your market, check unit economics, plan your launch and more, all in your browser.", href: "/resources/tools", status: "live", statusLabel: "Available now" },
   { Icon: FileText, title: "Founder Templates", text: "Copy-and-adapt drafts: investor updates, pitch outlines, interview scripts, hiring scorecards.", href: "/resources/templates", status: "live", statusLabel: "Available now" },
   { Icon: Rocket, title: "Pitch Ready", text: "Peer application reviews and mock pitches for founders applying to accelerators.", href: "/programs/pitch-ready", status: "soon", statusLabel: "Planned" },
 ];

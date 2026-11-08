@@ -39,6 +39,11 @@ All of these live in `lib/community.ts`. Add only true, consented entries.
 - [ ] Privacy and DPDP Act review, plus a consent ledger, before importing any existing member records.
 - [ ] Add CI on GitHub (typecheck, lint, test, build). The repo currently has no checks.
 
+- [ ] **Founder tools API keys.** Add `ANTHROPIC_API_KEY` (AI idea validator, competition analyzer, audience finder) and `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` / `REDDIT_USER_AGENT` (Reddit problem finder) to the server environment, then redeploy. Until then those four tools show "Coming soon". See `.env.example`.
+- [ ] **Reddit API terms.** Confirm our use fits Reddit's Data API terms (commercial use may need approval) before turning the problem finder on.
+- [ ] **AI tool limits.** Defaults are 5 analyses per member per day and 60 per hour site-wide, held in memory on one server. Move to the database before running more than one instance.
+- [ ] **Privacy notice.** Mention that text typed into the AI tools is sent to Anthropic to produce the result and isn't stored by us.
+
 ## 4. Code health (non-blocking)
 
 - [ ] 38 lint warnings, 0 errors: mostly `<img>` → `next/image` and unused imports (e.g. `components/HomeSections.tsx`).
