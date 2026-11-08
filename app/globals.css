@@ -387,3 +387,4 @@
 @media(max-width:1050px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.get-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-faq-grid{grid-template-columns:1fr;gap:18px}}
 @media(max-width:600px){.audience-grid,.get-grid{grid-template-columns:1fr}.header-greeting span:not(.header-avatar){display:none}.header-greeting{padding:5px}}
 @media(prefers-reduced-motion:reduce){.audience-card{transition:none}.audience-card:hover{transform:none}}
+.not-found{padding-top:40px}.not-found-links{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-bottom:30px}.not-found-links a{font-size:14px;font-weight:700;color:var(--red)}
