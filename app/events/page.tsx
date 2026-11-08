@@ -3,6 +3,7 @@ import { ArrowUpRight, BadgeCheck, CalendarDays, Coffee, Compass, GraduationCap,
 import EventsPreview from "@/components/EventsPreview";
 import EmptyState from "@/components/EmptyState";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
+import HouseRules from "@/components/HouseRules";
 import { programs } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
 
@@ -57,6 +58,7 @@ function EventsDetails() {
         items={INVITE_STEPS.map((step, i) => ({ Icon: [UsersRound, CalendarDays, BadgeCheck, Compass][i], ...step }))}
         columns={4}
       />
+      <HouseRules compact />
       <FaqSection
         id="events-faq-heading"
         title={<>About <span className="text-red">gatherings.</span></>}

@@ -1,24 +1,31 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Check, GraduationCap, Landmark, Mic, Newspaper, PenLine, Presentation, Rocket, UsersRound, Wrench } from "lucide-react";
+import { ArrowUpRight, BookOpen, Calculator, Check, Clock3, FileText, GraduationCap, HeartHandshake, Landmark, Mic, Newspaper, PenLine, Presentation, Rocket, TrendingUp } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import { ResourceHero } from "@/components/ResourcePage";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
-import { isPreviewMode } from "@/lib/preview";
 
 export const metadata = { title: "Founder Resources" };
 
-const RESOURCES = [
-  { Icon: Newspaper, title: "Startup News", text: "Useful founder ecosystem updates, once an editorial publishing workflow is established." },
-  { Icon: BookOpen, title: "Founder Blogs", text: "Actionable perspectives from builders and approved community contributors." },
-  { Icon: UsersRound, title: "Investor Connect", text: "Carefully managed introductions with privacy and eligibility safeguards." },
-  { Icon: GraduationCap, title: "Mentors", text: "Verified mentor profiles, office hours and practical guidance." },
-  { Icon: Presentation, title: "Speakers", text: "Event speaker profiles, invitations and session highlights." },
-  { Icon: Rocket, title: "Startup Toolkits", text: "Practical templates, learning resources and playbooks." },
+type Status = "live" | "open" | "soon";
+
+// Keep each status honest: "live" = usable now, "open" = page live and taking
+// contributions but no published content yet, "soon" = no page yet.
+const RESOURCES: { Icon: typeof Newspaper; title: string; text: string; href?: string; status: Status; statusLabel: string }[] = [
+  { Icon: Newspaper, title: "Startup News", text: "A short, sourced selection of developments that matter to founders — explained, not just repeated.", href: "/resources/startup-news", status: "open", statusLabel: "Open for suggestions" },
+  { Icon: BookOpen, title: "Founder Blogs", text: "First-hand stories and playbooks from founders who've actually done the thing.", href: "/resources/blogs", status: "open", statusLabel: "Open for pitches" },
+  { Icon: TrendingUp, title: "Investor Readiness", text: "Prepare before you pitch, with feedback from founders who've raised.", href: "/resources/investors", status: "live", statusLabel: "Available now" },
+  { Icon: GraduationCap, title: "Mentorship", text: "Ask for a mentor who has faced your problem — or offer to mentor yourself.", href: "/mentorship/get-a-mentor", status: "live", statusLabel: "Available now" },
+  { Icon: Presentation, title: "Speakers", text: "Honest, practical sessions from founders and operators at Circle gatherings.", href: "/resources/speakers", status: "open", statusLabel: "Open for nominations" },
+  { Icon: Calculator, title: "Founder Tools", text: "Find your company type, check DPIIT eligibility and work out your runway, all in your browser.", href: "/resources/tools", status: "live", statusLabel: "Available now" },
+  { Icon: FileText, title: "Founder Templates", text: "Copy-and-adapt drafts: investor updates, pitch outlines, interview scripts, hiring scorecards.", href: "/resources/templates", status: "live", statusLabel: "Available now" },
+  { Icon: Rocket, title: "Pitch Ready", text: "Peer application reviews and mock pitches for founders applying to accelerators.", href: "/programs/pitch-ready", status: "soon", statusLabel: "Planned" },
 ];
 
 const CONTRIBUTE = [
-  { Icon: PenLine, title: "Write a founder guide", body: "Turn something you learned the hard way into a short, practical guide for the next founder." },
-  { Icon: Wrench, title: "Share a template", body: "Hiring plans, pitch outlines, pricing sheets — the tools you wish you'd had on day one." },
+  { Icon: PenLine, title: "Pitch a founder story", body: "Turn something you learned the hard way into a piece for Founder Blogs." },
+  { Icon: Newspaper, title: "Suggest a news story", body: "Seen an announcement founders should understand? Suggest it for Startup News." },
   { Icon: GraduationCap, title: "Become a mentor", body: "Offer a little time to founders facing problems you've already solved." },
-  { Icon: Mic, title: "Speak at a gathering", body: "Lead a practical session at a breakfast, hot seat or workshop." },
+  { Icon: Mic, title: "Speak at a gathering", body: "Nominate yourself or someone else for a practical session." },
 ];
 
 const REVIEW_STEPS = [
@@ -28,19 +35,22 @@ const REVIEW_STEPS = [
   { title: "Kept up to date", body: "Outdated advice is updated or removed, so the library stays useful." },
 ];
 
+function StatusBadge({ status, label }: { status: Status; label: string }) {
+  const Icon = status === "soon" ? Clock3 : Check;
+  return <span className={`get-badge resource-badge ${status === "live" ? "get-badge-live" : status === "open" ? "badge-open" : ""}`}><Icon size={12} aria-hidden="true" /> {label}</span>;
+}
+
 export default function ResourcesPage() {
   return (
     <div className="page-shell page-shell-full">
+      <ResourceHero
+        current="/resources"
+        eyebrow="RESOURCES HUB"
+        title={<>Learn, share and <span>keep building.</span></>}
+        intro="Guides, mentorship and founder-written resources — built with members, reviewed by people, and honest about what's ready."
+      />
+
       <div className="container">
-        <div className="page-heading">
-          <span className="eyebrow">RESOURCES HUB</span>
-          <h1>Learn, share and <span>keep building.</span></h1>
-          <p>
-            {isPreviewMode
-              ? "Resources will be published after editorial review and member permissions are defined. These are proposed categories, not a live library."
-              : "We're building this library with members. Here's what's on the way — and how you can help shape it."}
-          </p>
-        </div>
         <Link href="/resources/government-support" className="featured-guide">
           <span className="featured-guide-icon"><Landmark size={26} aria-hidden="true" /></span>
           <span className="featured-guide-copy">
@@ -50,20 +60,38 @@ export default function ResourcesPage() {
           </span>
           <span className="featured-guide-cta">Read the guide <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>
-        <div className="values-grid resources-grid" id="guides">
-          {RESOURCES.map(({ Icon, title, text }) => (
-            <article key={title}>
-              <Icon size={27} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{text}</p>
-              {!isPreviewMode && <span className="get-badge resource-badge">Coming soon</span>}
-            </article>
-          ))}
+        <Link href="/mentorship/get-a-mentor" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><HeartHandshake size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <span className="get-badge get-badge-live"><Check size={12} aria-hidden="true" /> Available now</span>
+            <strong>Mentorship</strong>
+            <span>Stuck on something? Ask for a mentor who has faced the same problem — or apply to mentor other founders yourself.</span>
+          </span>
+          <span className="featured-guide-cta">Get a mentor <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+
+        <div className="resource-card-grid" id="guides">
+          {RESOURCES.map(({ Icon, title, text, href, status, statusLabel }, i) => {
+            const body = (
+              <>
+                <Icon size={27} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <span className="resource-card-foot">
+                  <StatusBadge status={status} label={statusLabel} />
+                  {href && <ArrowUpRight size={18} aria-hidden="true" className="resource-card-arrow" />}
+                </span>
+              </>
+            );
+            return (
+              <Reveal key={title} delay={i * 40}>
+                {href ? <Link href={href} className="resource-card">{body}</Link> : <article className="resource-card is-static">{body}</article>}
+              </Reveal>
+            );
+          })}
         </div>
-        {isPreviewMode && <div className="notice-box">The included <code>reference-html/resources/</code> folder preserves earlier multipage HTML resource designs for Claude to inspect and migrate.</div>}
       </div>
 
-      <div id="speakers" />
       <FeatureSection
         id="contribute-heading"
         eyebrow="CONTRIBUTE"
@@ -78,7 +106,7 @@ export default function ResourcesPage() {
         id="review-heading"
         eyebrow="OUR STANDARD"
         title="Practical, honest and credited."
-        description="How every guide, template and session in the library will be handled."
+        description="How every guide, story and session in the library is handled."
         steps={REVIEW_STEPS}
       />
 
@@ -86,9 +114,9 @@ export default function ResourcesPage() {
         id="resources-faq-heading"
         title={<>About <span className="text-red">resources.</span></>}
         items={[
-          { q: "When will the library open?", a: "Resources will be added as members contribute and organizers review them. Members hear about new ones first." },
+          { q: "Why are some sections still empty?", a: "We'd rather publish a few things that are checked and genuinely useful than fill pages for the sake of it. Each section opens for contributions first." },
+          { q: "How do I contribute?", a: <>Pick the section: <Link href="/resources/blogs">pitch a story</Link>, <Link href="/resources/startup-news">suggest news</Link>, <Link href="/resources/speakers">nominate a speaker</Link> or <Link href="/mentorship/become-a-mentor">apply to mentor</Link>. Each has a short form for members.</> },
           { q: "Will resources be free?", a: "The library is being built for members. Anything with a cost will be clearly marked before you use it." },
-          { q: "How do I contribute a guide or become a mentor?", a: "Join the Circle and tell an organizer what you'd like to share. They'll help shape it and handle the review." },
         ]}
       />
 

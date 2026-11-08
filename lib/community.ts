@@ -33,6 +33,13 @@ export interface CommunityPhoto {
   caption?: string;
 }
 
+/** A member's company, shown in the "Founders building at" logo strip. */
+export interface MemberCompany {
+  name: string;
+  logo: string; // "/assets/community/logos/<file>.svg" — use only with the company's written permission
+  url?: string;
+}
+
 export interface CommunityContact {
   email?: string;
   whatsappUrl?: string; // invite link or wa.me link
@@ -47,8 +54,11 @@ export const memberVoices: MemberVoice[] = [];
 /** Real numbers only. Leave empty rather than estimate. */
 export const communityStats: CommunityStat[] = [];
 
-/** Real photos from HSR Founders Circle gatherings, shared with consent. */
+/** Real photos from BLR Founders gatherings, shared with consent. */
 export const communityPhotos: CommunityPhoto[] = [];
+
+/** Member companies whose founders agreed to show their logo. Hidden while empty. */
+export const memberCompanies: MemberCompany[] = [];
 
 export const contact: CommunityContact = {};
 

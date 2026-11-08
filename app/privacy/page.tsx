@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <span className="eyebrow"><span className="short-red-line" />PRIVACY &amp; YOUR DATA</span>
         <h1 className="display-title">Your information, <em>handled with care.</em></h1>
         <p className="privacy-lede">
-          This page explains, in plain words, what HSR Founders Circle collects, why, and what you can ask us to do with it.
+          This page explains, in plain words, what BLR Founders collects, why, and what you can ask us to do with it.
         </p>
 
         <section>

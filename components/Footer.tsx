@@ -9,12 +9,11 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/hsr-logo.webp" alt="HSR Founders Circle" />
+          <span className="brand-wordmark footer-wordmark"><span className="brand-accent">BLR</span> Founders</span>
           <p>Good founders. Better together.</p>
           <span>From Bengaluru, building meaningful founder connections across India.</span>
           {hasContact() && (
-            <div className="footer-contact" aria-label="Contact HSR Founders Circle">
+            <div className="footer-contact" aria-label="Contact BLR Founders">
               {contact.email && <a href={`mailto:${contact.email}`}><Mail size={16} aria-hidden="true" />{contact.email}</a>}
               {contact.whatsappUrl && <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>}
               {contact.linkedinUrl && <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer"><Linkedin size={16} aria-hidden="true" />LinkedIn</a>}
@@ -22,13 +21,30 @@ export default function Footer() {
             </div>
           )}
         </div>
-        <div><strong>Explore</strong><Link href="/about">Our story</Link><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/programs">Programs</Link></div>
-        <div><strong>Join the Circle</strong><Link href="/join">Become a member</Link><Link href="/founders">Find founders</Link><Link href="/membership">Membership options</Link><Link href="/partners">Partner with us</Link></div>
+        <div><strong>Explore</strong><Link href="/about">Our story</Link><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/founders">Find founders</Link><Link href="/partners">Partner with us</Link></div>
+        <div>
+          <strong>Programs &amp; Circles</strong>
+          <Link href="/programs#circle-breakfast">Circle Breakfast</Link>
+          <Link href="/programs#founder-hot-seat">Founder Hot Seat</Link>
+          <Link href="/programs#founders-after-hours">Founders After Hours</Link>
+          <Link href="/programs/pitch-ready">Pitch Ready <span className="footer-tag">Planned</span></Link>
+          <Link href="/circles">Founder Circles <span className="footer-tag">Planned</span></Link>
+        </div>
+        <div>
+          <strong>Tools &amp; Templates</strong>
+          <Link href="/resources/tools#company-type">Company type finder</Link>
+          <Link href="/resources/tools#dpiit">DPIIT eligibility check</Link>
+          <Link href="/resources/tools#runway">Runway calculator</Link>
+          <Link href="/resources/templates">Founder templates</Link>
+          <Link href="/resources/government-support">Government support guide</Link>
+        </div>
+        <div><strong>Join the Circle</strong><Link href="/join">Become a member</Link><Link href="/membership">Membership options</Link><Link href="/login">Sign in</Link></div>
         <div>
           <strong>Members</strong>
           <Link href="/member">Member portal</Link>
           <Link href="/resources">Resources</Link>
-          <Link href="/resources/government-support">Government support guide</Link>
+          <Link href="/mentorship/get-a-mentor">Get a mentor</Link>
+          <Link href="/mentorship/become-a-mentor">Become a mentor</Link>
           <Link href="/privacy">Privacy &amp; your data</Link>
           {isPreviewMode && !hasContact() && (
             <span className="footer-legal">Preview: add official contact links in lib/community.ts.</span>
@@ -36,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {year} HSR Founders Circle</span>
+        <span>© {year} BLR Founders</span>
         <span>
           {isPreviewMode ? "Preview build · concept imagery and quotes are placeholders" : "Made with care for founders in Bengaluru"}
         </span>

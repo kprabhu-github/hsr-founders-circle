@@ -109,7 +109,7 @@ export function HomeFaq() {
 
   const items = [
     {
-      q: "Who can join HSR Founders Circle?",
+      q: "Who can join BLR Founders?",
       a: <>Founders and co-founders, people about to start something, and operators or mentors who want to help. The community is open; verified founder status is a separate, free review.</>,
     },
     {
@@ -123,6 +123,14 @@ export function HomeFaq() {
     {
       q: "What happens to my information?",
       a: <>Google shares your name, email and profile photo with us. We never show your phone or email publicly, and we never sell your data or hand member lists to sponsors. <Link href="/privacy">Read how we handle your data</Link>.</>,
+    },
+    {
+      q: "Do I need a registered company to join?",
+      a: <>No. Many members are still testing an idea. When you&rsquo;re ready, our <Link href="/resources/tools#company-type">company type finder</Link> and <Link href="/resources/government-support">government support guide</Link> help you choose and register.</>,
+    },
+    {
+      q: "How do I hear about events and programs?",
+      a: <>Members hear first. Once you <Link href="/join">join</Link>, organizers share confirmed gatherings, and you can choose separately whether to get email or WhatsApp updates.</>,
     },
     { q: "How do I talk to a real person?", a: reachUs },
   ];

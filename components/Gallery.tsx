@@ -18,10 +18,10 @@ export default function Gallery({preview=false}:{preview?:boolean}){
  return <>
  <div className="gallery-filter" role="group" aria-label="Filter gallery">{filters.map(f=><button key={f} className={filter===f?"active":""} onClick={()=>{setFilter(f);setSelected(null)}}>{f}</button>)}</div>
  <div className={`gallery-mosaic ${preview?"preview":""}`}>{items.map((image,i)=><button key={image.id} className={`gallery-photo photo-${i%6}`} onClick={()=>setSelected(image.id)} aria-label={`Open image: ${image.title}`}>
-  <img src={image.image} alt={`${image.title} — generated design concept, not historical HSR photography`} loading="lazy"/>
+  <img src={image.image} alt={`${image.title} — generated design concept, not historical BLR Founders photography`} loading="lazy"/>
   <span className="gallery-photo-caption"><span>{image.title}<small>{image.tag}</small></span><ArrowUpRight size={19}/></span>
  </button>)}</div>
- <p className="disclaimer"><Images size={14}/> Gallery currently contains AI-generated design placeholders. Replace with consented, authentic HSR Founders Circle event media before public launch.</p>
+ <p className="disclaimer"><Images size={14}/> Gallery currently contains AI-generated design placeholders. Replace with consented, authentic BLR Founders event media before public launch.</p>
  {active&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={()=>setSelected(null)}><div className="lightbox-content" onClick={e=>e.stopPropagation()}><button aria-label="Close photo viewer" className="lightbox-close" onClick={()=>setSelected(null)}><X size={22}/></button><img src={active.image} alt={active.title}/><div className="lightbox-bottom"><span>{active.title} · Concept image</span><div><button aria-label="Previous image" onClick={()=>move(-1)}><ChevronLeft size={18}/></button><button aria-label="Next image" onClick={()=>move(1)}><ChevronRight size={18}/></button></div></div></div></div>}
  </>
 }

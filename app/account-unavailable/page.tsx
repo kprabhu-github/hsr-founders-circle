@@ -12,8 +12,8 @@ export default function AccountUnavailablePage() {
           <CircleSlash size={28} aria-hidden="true" />
           <h1>Your account isn&rsquo;t available</h1>
           <p className="form-subtitle">
-            This membership is suspended or closed, or it couldn&rsquo;t be set up. Please contact the HSR Founders
-            Circle team if you think this is a mistake.
+            This membership is suspended or closed, or it couldn&rsquo;t be set up. Please contact the BLR Founders
+            team if you think this is a mistake.
           </p>
           <SignOutButton className="button button-red" showIcon={false} />
         </div>

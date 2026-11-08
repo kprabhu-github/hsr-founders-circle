@@ -83,7 +83,7 @@ export default function PartnersPage() {
     );
   }
   const mailto = contact.email
-    ? `mailto:${contact.email}?subject=${encodeURIComponent("Partnership with HSR Founders Circle")}`
+    ? `mailto:${contact.email}?subject=${encodeURIComponent("Partnership with BLR Founders")}`
     : null;
   return (
     <div className="page-shell page-shell-full">

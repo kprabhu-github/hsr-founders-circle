@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Clock3, HeartHandshake, PartyPopper, ShieldCheck } from "lucide-react";
 import type { CurrentMember, MemberStatus } from "@/lib/auth/session";
+import MemberHero from "@/components/MemberHero";
+import MemberProfileCard from "@/components/MemberProfileCard";
 
 const STATUS_COPY: Partial<Record<MemberStatus, { title: string; body: string }>> = {
   application: {
@@ -23,17 +25,13 @@ interface MemberWelcomeProps {
 
 /** Real, honest member home for the live site (the demo dashboard is preview-only). */
 export default function MemberWelcome({ member }: MemberWelcomeProps) {
-  const firstName = member.fullName.split(" ")[0] || "there";
   const status = STATUS_COPY[member.status] ?? STATUS_COPY.application!;
   const StatusIcon = member.status === "active" ? PartyPopper : Clock3;
 
   return (
-    <div className="page-shell member-home">
-      <div className="container">
-        <div className="page-heading">
-          <span className="eyebrow">YOUR CIRCLE</span>
-          <h1>Hi {firstName}, <span>good to see you.</span></h1>
-        </div>
+    <div className="member-home">
+      <MemberHero member={member} />
+      <div className="container member-home-body">
         <div className="member-status-card">
           <span className="trust-icon"><StatusIcon size={22} aria-hidden="true" /></span>
           <div>
@@ -41,6 +39,10 @@ export default function MemberWelcome({ member }: MemberWelcomeProps) {
             <p>{status.body}</p>
           </div>
         </div>
+        <section className="member-profile-section" aria-labelledby="my-profile-heading">
+          <h2 id="my-profile-heading">My profile</h2>
+          <MemberProfileCard fullName={member.fullName} memberSince={member.memberSince.toISOString()} chapterName={member.chapterName} status={member.status} />
+        </section>
         <div className="values-grid">
           <article>
             <ShieldCheck size={27} aria-hidden="true" />
