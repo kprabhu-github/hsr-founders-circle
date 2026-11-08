@@ -6,6 +6,7 @@ import {
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { contact } from "@/lib/community";
+import { FaqSection } from "@/components/PageSections";
 
 // ---------------------------------------------------------------- Who it's for
 
@@ -127,22 +128,11 @@ export function HomeFaq() {
   ];
 
   return (
-    <section className="section-pad home-faq-section" aria-labelledby="home-faq-heading">
-      <div className="container home-faq-grid">
-        <Reveal>
-          <SectionHeading eyebrow="QUESTIONS" description="Straight answers to what founders usually ask before joining.">
-            <span id="home-faq-heading">Before you <span className="text-red">join.</span></span>
-          </SectionHeading>
-        </Reveal>
-        <div className="faq home-faq">
-          {items.map((item) => (
-            <details key={item.q}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection
+      id="home-faq-heading"
+      title={<>Before you <span className="text-red">join.</span></>}
+      description="Straight answers to what founders usually ask before joining."
+      items={items}
+    />
   );
 }

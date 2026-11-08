@@ -32,7 +32,7 @@ const SAFETY_PROMISES = [
 
 const VERIFICATION_STEPS = [
   { Icon: UserRoundPlus, title: "Sign in with Google", body: "Your account starts with your Google-verified email." },
-  { Icon: ShieldCheck, title: "Tell us about your company", body: "Share your role, company website or LinkedIn so we can confirm you're building something." },
+  { Icon: ShieldCheck, title: "Share your company details", body: "An organizer asks for your role and company website or LinkedIn, to confirm you're building something." },
   { Icon: UserRoundCheck, title: "An organizer reviews it", body: "A real person from the Circle checks the details — no bots, no automatic approvals." },
   { Icon: BadgeCheck, title: "You're a verified founder", body: "Your profile shows the verified badge. It stays free and can be reviewed if details change." },
 ];
