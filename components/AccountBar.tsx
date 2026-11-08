@@ -38,7 +38,11 @@ export default function AccountBar({ member }: AccountBarProps) {
           {member.isSuperAdmin && (
             <Link href="/admin" className="account-admin-link"><ShieldCheck size={15} aria-hidden="true" />Admin</Link>
           )}
-          <SignOutButton />
+          {member.isDevBypass ? (
+            <span className="dev-bypass-pill" title="Remove AUTH_DEV_BYPASS from .env.local to use real Google sign-in">Dev login bypass</span>
+          ) : (
+            <SignOutButton />
+          )}
         </div>
       </div>
     </div>

@@ -2,7 +2,8 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
-import { findMemberById, isSuperAdmin, type MemberStatus } from "@/lib/members";
+import { ensureDevBypassMember, findMemberById, isSuperAdmin, type MemberStatus } from "@/lib/members";
+import { getDevBypassRole } from "@/lib/auth/dev-bypass";
 
 export type { MemberStatus };
 
@@ -13,10 +14,17 @@ export interface CurrentMember {
   avatarUrl: string | null;
   status: MemberStatus;
   isSuperAdmin: boolean;
+  /** True when signed in through the local-development bypass, not Google. */
+  isDevBypass: boolean;
 }
 
 /** Identity comes from the signed Auth.js session; status and roles from MySQL. */
 async function getSessionMemberId(): Promise<string | null> {
+  // Local development only: AUTH_DEV_BYPASS=admin|member skips Google sign-in.
+  // getDevBypassRole() always returns null in production builds.
+  const bypassRole = getDevBypassRole();
+  if (bypassRole) return ensureDevBypassMember(bypassRole);
+
   const session = await getServerSession(authOptions);
   return session?.user?.id ?? null;
 }
@@ -34,7 +42,7 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
   const [account, superAdmin] = await Promise.all([findMemberById(memberId), isSuperAdmin(memberId)]);
   if (!account) return null;
 
-  return { ...account, isSuperAdmin: superAdmin };
+  return { ...account, isSuperAdmin: superAdmin, isDevBypass: getDevBypassRole() !== null };
 }
 
 const BLOCKED_STATUSES: ReadonlySet<MemberStatus> = new Set(["suspended", "deleted"]);

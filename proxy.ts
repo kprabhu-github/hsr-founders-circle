@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getDevBypassRole } from "@/lib/auth/dev-bypass";
 
 // Auth.js (next-auth v4) session cookie names: plain on http, __Secure- on https.
 const SESSION_COOKIES = ["next-auth.session-token", "__Secure-next-auth.session-token"];
@@ -10,7 +11,8 @@ const SESSION_COOKIES = ["next-auth.session-token", "__Secure-next-auth.session-
  */
 export function proxy(request: NextRequest) {
   const hasSessionCookie = SESSION_COOKIES.some((name) => request.cookies.has(name));
-  if (hasSessionCookie) return NextResponse.next();
+  // Local-development bypass (never active in production builds).
+  if (hasSessionCookie || getDevBypassRole()) return NextResponse.next();
 
   const { pathname, search } = request.nextUrl;
   const loginUrl = request.nextUrl.clone();

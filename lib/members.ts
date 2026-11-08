@@ -92,6 +92,30 @@ export async function findMemberById(id: string): Promise<MemberAccount | null> 
   };
 }
 
+/**
+ * Local-development only (see lib/auth/dev-bypass.ts): makes sure a stand-in account
+ * exists for the bypass role and returns its id. "admin" is an active Super Admin;
+ * "member" is a plain applicant. Never called in production builds.
+ */
+export async function ensureDevBypassMember(role: "admin" | "member"): Promise<string> {
+  const id = await upsertGoogleMember({
+    sub: `dev-bypass-${role}`,
+    email: `dev-${role}@localhost`,
+    name: role === "admin" ? "Dev Admin" : "Dev Member",
+  });
+  if (role === "admin") {
+    const db = getDb();
+    await db.execute("UPDATE member_accounts SET status = 'active' WHERE id = ?", [id]);
+    await db.execute(
+      `INSERT INTO member_roles (id, member_id, role_slug)
+       SELECT ?, ?, 'super_admin' FROM DUAL
+       WHERE NOT EXISTS (SELECT 1 FROM member_roles WHERE member_id = ? AND role_slug = 'super_admin' AND revoked_at IS NULL)`,
+      [randomUUID(), id, id],
+    );
+  }
+  return id;
+}
+
 /** True if the member holds an active, unrevoked Super Admin grant. */
 export async function isSuperAdmin(memberId: string): Promise<boolean> {
   const [rows] = await getDb().execute<RowDataPacket[]>(
