@@ -14,6 +14,10 @@ export interface MemberAccount {
   fullName: string;
   avatarUrl: string | null;
   status: MemberStatus;
+  /** When the member first signed in (account created). */
+  memberSince: Date;
+  /** Name of the member's primary chapter, if one has been assigned. */
+  chapterName: string | null;
 }
 
 export interface GoogleProfileInput {
@@ -29,6 +33,8 @@ interface MemberRow extends RowDataPacket {
   full_name: string;
   avatar_url: string | null;
   status: MemberStatus;
+  created_at: Date;
+  chapter_name: string | null;
 }
 
 const MAX_NAME_LENGTH = 120;
@@ -78,7 +84,9 @@ export async function upsertGoogleMember(profile: GoogleProfileInput): Promise<s
 
 export async function findMemberById(id: string): Promise<MemberAccount | null> {
   const [rows] = await getDb().execute<MemberRow[]>(
-    "SELECT id, email_normalized, full_name, avatar_url, status FROM member_accounts WHERE id = ?",
+    `SELECT m.id, m.email_normalized, m.full_name, m.avatar_url, m.status, m.created_at, c.name AS chapter_name
+     FROM member_accounts m LEFT JOIN chapters c ON c.id = m.primary_chapter_id
+     WHERE m.id = ?`,
     [id],
   );
   const row = rows[0];
@@ -89,6 +97,8 @@ export async function findMemberById(id: string): Promise<MemberAccount | null> 
     fullName: row.full_name,
     avatarUrl: sanitizeAvatarUrl(row.avatar_url),
     status: row.status,
+    memberSince: new Date(row.created_at),
+    chapterName: row.chapter_name,
   };
 }
 

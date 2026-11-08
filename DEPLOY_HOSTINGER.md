@@ -94,3 +94,41 @@ once added. To show the placeholders on a staging site, set `NEXT_PUBLIC_SHOW_PR
 
 The design pages still use AI concept photos, placeholder testimonials and sample numbers
 (see `CLAUDE.md`). `app/layout.tsx` keeps `robots: { index: false }` until leadership approves launch.
+
+## Reviewing mentorship applications and requests
+
+Until there's an admin screen for this, organizers can read submissions in Hostinger
+**phpMyAdmin → SQL** (the `002_mentorship.sql` migration creates the tables automatically
+on the next deploy):
+
+```sql
+-- People who want to mentor (newest first)
+SELECT a.created_at, m.full_name, m.email_normalized, a.job_title, a.experience_years,
+       a.expertise, a.availability, a.formats, a.linkedin_url, a.about
+FROM mentor_applications a JOIN member_accounts m ON m.id = a.member_id
+WHERE a.status = 'pending' ORDER BY a.created_at DESC;
+
+-- Founders asking for a mentor (newest first)
+SELECT r.created_at, m.full_name, m.email_normalized, r.topic, r.company_stage,
+       r.preferred_format, r.challenge
+FROM mentorship_requests r JOIN member_accounts m ON m.id = r.member_id
+WHERE r.status = 'pending' ORDER BY r.created_at DESC;
+```
+
+When you've dealt with one, update its status so the member can submit again later:
+`UPDATE mentor_applications SET status = 'approved' WHERE id = '…';` (or `declined`),
+and `UPDATE mentorship_requests SET status = 'matched' WHERE id = '…';` (or `closed`).
+
+## Reviewing Resources submissions (news, blog pitches, speakers, investor support)
+
+The `003_resource_submissions.sql` migration adds one table for all four Resources forms:
+
+```sql
+SELECT s.created_at, s.kind, m.full_name, m.email_normalized, s.title, s.details, s.link_url
+FROM resource_submissions s JOIN member_accounts m ON m.id = s.member_id
+WHERE s.status = 'pending' ORDER BY s.kind, s.created_at DESC;
+```
+
+`kind` is `news`, `blog`, `speaker` or `investor`. Mark each one when handled —
+`UPDATE resource_submissions SET status = 'accepted' WHERE id = '…';` (or `declined` / `closed`).
+Members can have at most 3 open submissions of each kind at a time.

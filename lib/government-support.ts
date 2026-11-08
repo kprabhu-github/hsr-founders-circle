@@ -3,7 +3,9 @@
 // Every link below was opened and confirmed working on GUIDE_LAST_CHECKED.
 // Rules, limits and schemes change: re-check each link and the eligibility
 // wording against the official pages before updating the date.
-// Do not copy official logos or present HSR Founders Circle as affiliated.
+// Do not copy official logos or present BLR Founders as affiliated.
+
+import { DPIIT_MAX_AGE_YEARS, DPIIT_MAX_TURNOVER_CRORE } from "./founder-tools.ts";
 
 export const GUIDE_LAST_CHECKED = "9 November 2026";
 
@@ -17,9 +19,9 @@ export interface GuideLink {
 
 /** DPIIT "normal" recognition criteria, as listed on the official recognition page. */
 export const DPIIT_ELIGIBILITY = [
-  { label: "Company age", text: "Up to 10 years from the date of incorporation." },
+  { label: "Company age", text: `Up to ${DPIIT_MAX_AGE_YEARS} years from the date of incorporation.` },
   { label: "Company type", text: "Private limited company, registered partnership firm, LLP or cooperative society." },
-  { label: "Annual turnover", text: "Not above ₹200 crore in any financial year since incorporation." },
+  { label: "Annual turnover", text: `Not above ₹${DPIIT_MAX_TURNOVER_CRORE} crore in any financial year since incorporation.` },
   { label: "Original entity", text: "Not formed by splitting up or reconstructing an existing business." },
   { label: "Innovative & scalable", text: "Developing or improving a product, process or service, and/or a scalable business model." },
 ];

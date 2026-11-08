@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Coffee, GraduationCap, Lightbulb, MessageSquare, Presentation, Sparkles, Target, UsersRound } from "lucide-react";
+import { ArrowUpRight, Check, ClipboardCheck, Coffee, GraduationCap, Lightbulb, MessageSquare, Presentation, Sparkles, Target, UsersRound, Clock3 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { CtaBand, FaqSection, StepsSection } from "@/components/PageSections";
 import { programs } from "@/lib/content";
@@ -43,7 +43,16 @@ export default function ProgramsPage() {
             );
           })}
         </div>
-        {isPreviewMode && <div className="notice-box">All program dates, hosts, availability and eligibility remain to be approved by HSR Founders Circle leadership.</div>}
+        <Link href="/programs/pitch-ready" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><ClipboardCheck size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <span className="get-badge"><Clock3 size={12} aria-hidden="true" /> Planned</span>
+            <strong>Pitch Ready</strong>
+            <span>Peer application reviews, mock pitches and weekly working sessions for founders applying to accelerators or raising a first round.</span>
+          </span>
+          <span className="featured-guide-cta">See the plan <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+        {isPreviewMode && <div className="notice-box">All program dates, hosts, availability and eligibility remain to be approved by BLR Founders leadership.</div>}
       </div>
 
       <section className="section-pad page-section tone-paper" aria-label="Programs in detail">
@@ -51,8 +60,10 @@ export default function ProgramsPage() {
           {detailed.map((p, i) => {
             const Icon = ICONS[i] ?? UsersRound;
             return (
-              <Reveal key={p.slug}>
-                <article className="program-detail" id={p.slug} aria-labelledby={`${p.slug}-title`}>
+              // Anchor target sits outside the animated Reveal, so jump links land precisely.
+              <div key={p.slug} id={p.slug}>
+              <Reveal>
+                <article className="program-detail" aria-labelledby={`${p.slug}-title`}>
                   <div className="program-detail-head">
                     <span className="feature-icon"><Icon size={22} aria-hidden="true" /></span>
                     <span className="eyebrow">{p.category}</span>
@@ -75,6 +86,7 @@ export default function ProgramsPage() {
                   </div>
                 </article>
               </Reveal>
+              </div>
             );
           })}
         </div>

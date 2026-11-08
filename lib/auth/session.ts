@@ -13,6 +13,8 @@ export interface CurrentMember {
   fullName: string;
   avatarUrl: string | null;
   status: MemberStatus;
+  memberSince: Date;
+  chapterName: string | null;
   isSuperAdmin: boolean;
   /** True when signed in through the local-development bypass, not Google. */
   isDevBypass: boolean;

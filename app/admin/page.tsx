@@ -5,6 +5,8 @@ import AccountBar from "@/components/AccountBar";
 import { requireMember } from "@/lib/auth/session";
 
 export const metadata = { title: "Super Admin" };
+// Per-member page: never cache.
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const member = await requireMember("/admin");
