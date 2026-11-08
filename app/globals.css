@@ -954,6 +954,82 @@ a.thread-title:hover,a.thread-title:focus-visible{color:var(--red-dark);text-dec
 .thread-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
 .thread-meta span{display:inline-flex;align-items:center;gap:4px}
 .thread .chip-list li{font-size:12px;padding:3px 8px}
+/* Funding directory */
+.funding-source-note{display:flex;gap:10px;align-items:flex-start;background:#eef8f2;border-left:3px solid #2f9e5c;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#14532d;margin:0 0 22px}
+.funding-source-note svg{flex:none;margin-top:3px}
+.funding{display:grid;gap:22px;padding-bottom:56px}
+.closing-soon{background:var(--dark);color:#fff;padding:20px 22px;border-top:4px solid #e0a21a}
+.closing-soon h2{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:-.01em;margin:0 0 14px;color:#fff}
+.closing-soon h2 svg{color:#e0a21a}
+.closing-soon ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.closing-soon a{display:grid;gap:3px;background:#2f2e33;border:1px solid #3d3b40;padding:12px 14px;color:#fff;height:100%;transition:border-color var(--dur-2,.2s)}
+.closing-soon a:hover,.closing-soon a:focus-visible{border-color:#e0a21a}
+.closing-days{font-size:12px;color:#ffd27a;font-weight:700}.closing-days strong{font-size:22px;font-weight:900;letter-spacing:-.03em;color:#fff;margin-right:2px}
+.closing-name{font-weight:800;font-size:15px;line-height:1.3}
+.closing-date{font-size:12px;color:#b9b5bb}
+.funding-controls{display:grid;gap:14px;position:sticky;top:78px;z-index:5;background:#fff;padding:12px 0;border-bottom:1px solid var(--line)}
+.funding-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.funding-tabs button{flex:none;border:1px solid var(--line);background:#fff;padding:8px 12px;font-size:13px;font-weight:750;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.funding-tabs button span{font-size:11px;color:var(--muted);font-weight:800}
+.funding-tabs button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.funding-tabs button[aria-pressed=true] span{color:#cfcbd0}
+.funding-tabs button:hover{border-color:var(--ink)}
+.funding-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.funding-filters label{display:grid;gap:5px;font-size:12px;font-weight:800;color:var(--muted)}
+.funding-filters select,.funding-search input{font:inherit;font-size:14px;border:1px solid var(--line);background:#fcfbfa;padding:10px 12px;width:100%;min-width:0;color:var(--ink)}
+.funding-search{position:relative}
+.funding-search svg{position:absolute;left:12px;bottom:12px;color:var(--muted)}
+.funding-search input{padding-left:36px}
+.funding-count{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.funding-clear{border:0;background:none;color:var(--red-dark);font-weight:800;font-size:13px;display:inline-flex;gap:4px;align-items:center;padding:4px}
+.funding-empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);color:var(--muted)}
+.funder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.funder-card{border:1px solid var(--line);background:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:border-color var(--dur-2,.2s),box-shadow var(--dur-2,.2s)}
+.funder-card:hover{border-color:#cfcbcd;box-shadow:0 12px 28px #1c18180a}
+.funder-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.funder-type{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.funder-card h3{font-size:18px;letter-spacing:-.025em;margin:0;line-height:1.25}
+.funder-card h3 a:hover,.funder-card h3 a:focus-visible{color:var(--red-dark)}
+.funder-summary{font-size:13.5px;line-height:1.6;color:var(--body-text);margin:0;flex:1}
+.funder-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.funder-facts div{background:var(--paper);padding:8px 10px;display:grid;gap:2px}
+.funder-facts dt{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.funder-facts dd{margin:0;font-size:13px;font-weight:700;line-height:1.35}
+.funder-sectors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.funder-sectors li{font-size:12px;font-weight:700;padding:3px 8px;background:var(--soft);color:var(--red-dark)}
+.funder-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.funder-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.funder-meta span{display:inline-flex;gap:4px;align-items:center}
+.funder-actions{display:flex;gap:6px;margin-left:auto}
+.funder-link{font-size:13px;font-weight:800;padding:6px 10px;border:1px solid var(--line);display:inline-flex;gap:4px;align-items:center}
+.funder-link:hover,.funder-link:focus-visible{border-color:var(--ink)}
+.funder-apply{background:var(--red);border-color:var(--red);color:#fff}
+.funder-apply:hover,.funder-apply:focus-visible{background:var(--red-dark);border-color:var(--red-dark)}
+.status-pill{font-size:12px;font-weight:800;padding:3px 9px;white-space:nowrap}
+.status-pill.tone-good{background:#e8f6ee;color:#14532d}.status-pill.tone-warn{background:#ffecc2;color:#6b4700}
+.status-pill.tone-muted{background:#f1eeec;color:#6b6870}.status-pill.tone-neutral{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.funder-page{padding-bottom:56px}
+.funder-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start;margin:18px 0 48px}
+.funder-hero h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.05em;margin:12px 0 14px}
+.funder-hero p{font-size:16px;line-height:1.7;color:var(--body-text);max-width:60ch}
+.funder-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.funder-panel{border:1px solid var(--line);box-shadow:0 18px 44px #1c18180d;background:#fff}
+.funder-panel-head{display:flex;justify-content:space-between;align-items:center;background:var(--dark);color:#fff;padding:16px 20px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.funder-panel dl{margin:0;padding:6px 20px}
+.funder-panel dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.funder-panel dl div:last-child{border-bottom:0}
+.funder-panel dt{color:var(--muted);font-weight:700}.funder-panel dd{margin:0;font-weight:750}
+.funder-cohort{margin:0 20px 12px;padding:10px 12px;background:#fff7e6;border-left:3px solid #e0a21a;font-size:13px;line-height:1.55}
+.funder-source{display:flex;gap:8px;margin:0;padding:12px 20px 14px;background:var(--paper);border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--muted)}
+.funder-source svg{flex:none;margin-top:2px;color:#2f9e5c}
+.funder-source a{color:var(--ink);text-decoration:underline}
+.funder-related h2{font-size:22px;letter-spacing:-.03em;margin:0 0 14px}
+.funding-crosslink{margin:28px auto}
+.funding-crosslink-text{font-size:14px;color:var(--body-text);margin:0;padding:12px 16px;border:1px solid var(--line);background:#fff}
+.funding-crosslink-text a{color:var(--red-dark);font-weight:800;text-decoration:underline}
+@media(max-width:1080px){.funder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.funding-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.funding-search{grid-column:1/-1}}
+@media(max-width:860px){.funder-hero{grid-template-columns:1fr;gap:24px}.funding-controls{position:static}}
+@media(max-width:620px){.funder-grid{grid-template-columns:1fr}.funding-filters{grid-template-columns:1fr 1fr}.funder-panel dl div{grid-template-columns:1fr;gap:2px}.closing-soon{padding:16px}}
 /* Templates */
 .template-list{display:grid;gap:18px;margin:18px 0 60px}
 .template-list>div{scroll-margin-top:110px}

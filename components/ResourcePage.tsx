@@ -8,6 +8,7 @@ import type { SubmissionKind } from "@/lib/resource-submissions-options";
 
 export const RESOURCE_NAV = [
   { href: "/resources", label: "Overview" },
+  { href: "/resources/funding", label: "Funding directory" },
   { href: "/resources/government-support", label: "Government support" },
   { href: "/resources/tools", label: "Founder tools" },
   { href: "/resources/templates", label: "Templates" },

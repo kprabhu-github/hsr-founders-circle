@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ban, Check, Handshake, Lightbulb, MessagesSquare, ShieldCheck, Target } from "lucide-react";
+import { ArrowUpRight, Ban, Check, Handshake, Landmark, Lightbulb, MessagesSquare, ShieldCheck, Target } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { ContributeSection, ResourceHero } from "@/components/ResourcePage";
 import { CtaBand, FaqSection, StepsSection } from "@/components/PageSections";
@@ -99,6 +99,17 @@ export default function InvestorsPage() {
           </div>
         </div>
       </section>
+
+      <div className="container funding-crosslink">
+        <Link href="/resources/funding" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><Landmark size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>Funding directory</strong>
+            <span>VCs, angel networks, accelerators and government schemes for Indian founders, with what each funds and when applications close.</span>
+          </span>
+          <span className="featured-guide-cta">Browse funders <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+      </div>
 
       <ContributeSection
         kind="investor"

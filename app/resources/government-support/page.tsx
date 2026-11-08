@@ -125,6 +125,9 @@ export default function GovernmentSupportPage() {
         items={FUNDING_SCHEMES}
         tone="paper"
       />
+      <div className="container funding-crosslink">
+        <p className="funding-crosslink-text">Looking beyond government schemes? The <Link href="/resources/funding">funding directory</Link> lists VCs, angel networks, accelerators and incubators too, with deadlines.</p>
+      </div>
 
       <GuideGrid
         id="networks-heading"

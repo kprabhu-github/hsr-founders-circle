@@ -13,6 +13,7 @@ type Status = "live" | "open" | "soon";
 const RESOURCES: { Icon: typeof Newspaper; title: string; text: string; href?: string; status: Status; statusLabel: string }[] = [
   { Icon: Newspaper, title: "Startup News", text: "A short, sourced selection of developments that matter to founders — explained, not just repeated.", href: "/resources/startup-news", status: "open", statusLabel: "Open for suggestions" },
   { Icon: BookOpen, title: "Founder Blogs", text: "First-hand stories and playbooks from founders who've actually done the thing.", href: "/resources/blogs", status: "open", statusLabel: "Open for pitches" },
+  { Icon: Landmark, title: "Funding Directory", text: "Investors, angel networks, accelerators and government schemes, with deadlines. Checked against each funder's own site.", href: "/resources/funding", status: "live", statusLabel: "Available now" },
   { Icon: TrendingUp, title: "Investor Readiness", text: "Prepare before you pitch, with feedback from founders who've raised.", href: "/resources/investors", status: "live", statusLabel: "Available now" },
   { Icon: GraduationCap, title: "Mentorship", text: "Ask for a mentor who has faced your problem — or offer to mentor yourself.", href: "/mentorship/get-a-mentor", status: "live", statusLabel: "Available now" },
   { Icon: Presentation, title: "Speakers", text: "Honest, practical sessions from founders and operators at Circle gatherings.", href: "/resources/speakers", status: "open", statusLabel: "Open for nominations" },

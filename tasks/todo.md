@@ -95,3 +95,26 @@ Built: `/resources/tools/idea-validator`, `competition-analyzer`, `audience-find
 
 Verified: typecheck, lint, tests 64/64, build (12 tool pages); no server secrets or API hosts in the client bundle; all four pages show "Coming soon" without keys, no overflow at 390/1440, no console errors.
 Not verified (needs keys): a real Claude response and a real Reddit search, and the signed-out state (dev bypass signs you in locally). Do these once keys are added.
+
+---
+
+# Funding directory + closing soon (2026-11-09)
+
+Idea from noranow.in (studied 2026-11-09): a filterable directory of Indian funders with deadlines. We build our own: **no data copied from Nora**. Every entry comes from the funder's own official page, records its source URL and a last-checked date, and states only what that page states ("Not published" otherwise). Free, no paywall.
+
+- [x] 1. Research a verified seed set (VCs with open applications, angel networks, accelerators, government schemes, incubators, corporate programmes) from official pages
+- [x] 2. `lib/funding/`: typed data, filters, sorting, closing-soon logic + tests
+- [x] 3. `/resources/funding`: closing-soon strip, type tabs, stage/sector/status/location filters, search, card grid (cards on mobile, not a dense table)
+- [x] 4. `/resources/funding/[slug]`: funder page with facts, source + last-checked line, apply link, related funders
+- [x] 5. Navigation: resources sub-nav, header menu, footer, hub card, investor-readiness and government-guide cross-links
+- [x] 6. Extend `check:guide-links` to cover directory URLs
+- [x] 7. typecheck, lint, test, build; browser check 390/768/1440
+
+## Review (2026-11-09)
+
+Built `/resources/funding` (closing-soon strip, type tabs, stage/sector/status/location filters, search, filters in the URL) and 24 funder pages at `/resources/funding/<slug>`, revalidated daily so deadlines stay current. Linked from the resources sub-nav, header, footer, hub, investor-readiness page and government guide. `check:guide-links` now covers directory URLs.
+
+Data: 24 entries researched from each funder's own site (no aggregator data). Editorial rules applied: every entry needs a working apply route (dropped 100X.VC, BIRAC BIG, CGSS, Axilor whose apply form is deleted); no inferred facts (Titan stages, Accel offer type, two cities set to unpublished). Karnataka ELEVATE deadline (13 Nov 2026, 5 PM) confirmed on the official page; Accel Atoms 2026 cohort confirmed closed.
+
+Verified: typecheck, lint, tests 73/73, build (57 pages); filters + URL restore, funder page, no overflow at 390, no console errors. Link check 70/72: the two failures are eitbt.karnataka.gov.in (incomplete TLS chain; opens in a browser).
+Ongoing: someone must re-check entries monthly; ELEVATE will show "Closed" after 13 Nov.
