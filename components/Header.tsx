@@ -32,6 +32,6 @@ export default function Header() {
       </nav>
       <div className="header-actions"><Link href="/member" className="header-signin">Member portal <ArrowUpRight size={14}/></Link><Link href="/join" className="button button-red header-join">Join the Circle <ArrowUpRight size={15}/></Link><button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
     </div></header>
-    {open && <div className="mobile-nav"><nav aria-label="Mobile navigation">{[...pages,{href:"/resources",label:"Resources"},{href:"/member",label:"Member portal"},{href:"/admin",label:"Admin preview"}].map(p=><Link key={p.href} href={p.href} onClick={()=>setOpen(false)} className={pathname===p.href?"active":""}>{p.label}<ArrowUpRight size={14}/></Link>)}</nav></div>}
+    {open && <div className="mobile-nav"><nav aria-label="Mobile navigation">{[...pages,{href:"/resources",label:"Resources"},{href:"/member",label:"Member portal"}].map(p=><Link key={p.href} href={p.href} onClick={()=>setOpen(false)} className={pathname===p.href?"active":""}>{p.label}<ArrowUpRight size={14}/></Link>)}</nav></div>}
   </>;
 }

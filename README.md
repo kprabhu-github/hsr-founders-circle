@@ -4,7 +4,7 @@
 
 The project carries forward the approved design: original HSR logo asset, red/white/charcoal palette, DM Sans, custom editorial homepage, controlled motion, featured event slider, founder gallery, testimonial concepts, founder discovery, Ask & Offer, recurring programs, founder stories, free/premium membership, member onboarding, member portal and Super Admin preview.
 
-> **Status:** front-end/UI prototype with fictional demo data. Not a production membership platform. Google sign-in (Supabase Auth) now protects `/member` and `/admin` — see `docs/AUTH_SETUP.md`. No verified profiles, WhatsApp/email sending, AI-generation API, payments, or actual event reservations are connected. Concept photographs are AI-generated; all testimonial text is placeholder. Read `CLAUDE.md` before implementing live features.
+> **Status:** front-end/UI prototype with fictional demo data. Not a production membership platform. Google sign-in (Auth.js) with members stored in Hostinger MySQL now protects `/member` and `/admin` — see `docs/AUTH_SETUP.md` and `DEPLOY_HOSTINGER.md`. No verified profiles, WhatsApp/email sending, AI-generation API, payments, or actual event reservations are connected. Concept photographs are AI-generated; all testimonial text is placeholder. Read `CLAUDE.md` before implementing live features.
 
 ## Quick start
 
@@ -19,12 +19,13 @@ npm run dev
 
 Open **http://localhost:3000**.
 
-Copy `.env.example` to `.env.local` and fill in the Supabase values first.
+Copy `.env.example` to `.env.local` and fill in the Google and MySQL values, then create the tables with `npm run db:migrate`.
 
 To production-build after installing dependencies:
 
 ```bash
 npm test
+npm run test:db     # needs the DB_* database
 npm run typecheck
 npm run lint
 npm run build
@@ -47,7 +48,7 @@ npm run start
 | `/membership` | Free vs Premium, founder verification separation |
 | `/partners` | Sponsor/partner offer pages |
 | `/resources` | Resource library categories and mentoring/speaker plans |
-| `/login` | Google sign-in (Supabase Auth) |
+| `/login` | Google sign-in (Auth.js) |
 | `/member` | Member dashboard concept, intros, Ask & Offer and profile — requires sign-in |
 | `/admin` | Super Admin dashboard concept: membership CRM, events, communications and sponsors — requires the `super_admin` role |
 
@@ -76,7 +77,7 @@ This is an interactive UX prototype, not a connected SaaS. Buttons that demo app
 ### Recommended next work
 
 1. Confirm logo, exact brand tokens, copy, current WhatsApp/community record ownership and leadership sign-off.
-2. Connect Supabase/PostgreSQL with secure roles and RLS; add real authentication and OTP-based account claims.
+2. ~~Real authentication~~ (done: Google sign-in + Hostinger MySQL). Next: OTP-based account claims for existing members and an admin CRM for approvals.
 3. Introduce founder verification and a consent ledger, then build event registration, invitations and communications safely.
 4. Build the data-backed admin workflow; integrate official WhatsApp Business Platform/email only with opt-in.
 5. Replace demo photographs, event dates and testimonials with verified, consented community content.

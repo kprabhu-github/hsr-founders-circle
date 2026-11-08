@@ -1,74 +1,54 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth/options";
+import { findMemberById, isSuperAdmin, type MemberStatus } from "@/lib/members";
 
-export type MemberStatus = "application" | "active" | "waitlisted" | "suspended" | "deleted";
+export type { MemberStatus };
 
 export interface CurrentMember {
   id: string;
   email: string;
   fullName: string;
   avatarUrl: string | null;
-  /** False when the sign-up trigger did not create a member_accounts row. */
-  hasAccount: boolean;
   status: MemberStatus;
   isSuperAdmin: boolean;
 }
 
-/**
- * Returns the signed-in member, or null. Identity comes from getUser(), which
- * validates the session with Supabase Auth rather than trusting the cookie.
- */
-export async function getCurrentMember(): Promise<CurrentMember | null> {
-  const supabase = await createSupabaseServerClient();
-  const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) return null;
-  const user = userData.user;
-
-  const [accountResult, adminResult] = await Promise.all([
-    supabase.from("member_accounts").select("full_name, avatar_url, status").eq("id", user.id).maybeSingle(),
-    supabase.rpc("has_role", { p_role: "super_admin" }),
-  ]);
-
-  if (accountResult.error) {
-    console.error("[auth] failed to load member account", { userId: user.id, error: accountResult.error.message });
-  }
-  if (adminResult.error) {
-    console.error("[auth] failed to check admin role", { userId: user.id, error: adminResult.error.message });
-  }
-
-  const account = accountResult.data;
-  return {
-    id: user.id,
-    email: user.email ?? "",
-    fullName: account?.full_name || (user.user_metadata?.full_name as string | undefined) || user.email || "Member",
-    avatarUrl: safeAvatarUrl(account?.avatar_url),
-    hasAccount: Boolean(account),
-    status: (account?.status as MemberStatus | undefined) ?? "application",
-    // Fail closed: any error checking the role means no admin access.
-    isSuperAdmin: adminResult.error ? false : adminResult.data === true,
-  };
+/** Identity comes from the signed Auth.js session; status and roles from MySQL. */
+async function getSessionMemberId(): Promise<string | null> {
+  const session = await getServerSession(authOptions);
+  return session?.user?.id ?? null;
 }
 
-/** Only https avatars; metadata is user-writable for non-OAuth sign-ups. */
-function safeAvatarUrl(url: string | null | undefined): string | null {
-  if (!url) return null;
-  try {
-    return new URL(url).protocol === "https:" ? url : null;
-  } catch {
-    return null;
-  }
+/** True when a valid session exists, even if the member record is missing or blocked. */
+export async function hasSession(): Promise<boolean> {
+  return (await getSessionMemberId()) !== null;
+}
+
+/** The signed-in member, or null if signed out or the account no longer exists. */
+export async function getCurrentMember(): Promise<CurrentMember | null> {
+  const memberId = await getSessionMemberId();
+  if (!memberId) return null;
+
+  const [account, superAdmin] = await Promise.all([findMemberById(memberId), isSuperAdmin(memberId)]);
+  if (!account) return null;
+
+  return { ...account, isSuperAdmin: superAdmin };
 }
 
 const BLOCKED_STATUSES: ReadonlySet<MemberStatus> = new Set(["suspended", "deleted"]);
 
 /**
  * For pages that need a signed-in member in good standing. Signed-out visitors go
- * to /login; suspended, closed or incomplete accounts go to /account-unavailable.
+ * to /login; suspended, closed or missing accounts go to /account-unavailable.
+ * Database errors propagate to the error boundary instead of granting access.
  */
 export async function requireMember(returnTo: string): Promise<CurrentMember> {
+  const memberId = await getSessionMemberId();
+  if (!memberId) redirect(`/login?next=${encodeURIComponent(returnTo)}`);
+
   const member = await getCurrentMember();
-  if (!member) redirect(`/login?next=${encodeURIComponent(returnTo)}`);
-  if (!member.hasAccount || BLOCKED_STATUSES.has(member.status)) redirect("/account-unavailable");
+  if (!member || BLOCKED_STATUSES.has(member.status)) redirect("/account-unavailable");
   return member;
 }

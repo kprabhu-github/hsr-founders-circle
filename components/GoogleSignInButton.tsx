@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { signIn } from "next-auth/react";
 
 interface GoogleSignInButtonProps {
   next: string;
@@ -21,18 +21,13 @@ export default function GoogleSignInButton({ next }: GoogleSignInButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function signIn() {
+  async function handleClick() {
     setIsLoading(true);
     setError("");
     try {
-      const supabase = createSupabaseBrowserClient();
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
-      const { error: oauthError } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo, queryParams: { prompt: "select_account" } },
-      });
-      if (oauthError) throw oauthError;
-      // On success the browser is redirected to Google; keep the loading state.
+      // Auth.js only redirects to same-site callback URLs; `next` is also pre-validated.
+      await signIn("google", { callbackUrl: next });
+      // On success the browser leaves for Google; keep the loading state.
     } catch (err) {
       console.error("[auth] could not start Google sign-in", err);
       setError("We couldn't reach Google sign-in. Please try again in a moment.");
@@ -42,7 +37,7 @@ export default function GoogleSignInButton({ next }: GoogleSignInButtonProps) {
 
   return (
     <div className="oauth-block">
-      <button type="button" className="button oauth-google" onClick={signIn} disabled={isLoading} aria-busy={isLoading}>
+      <button type="button" className="button oauth-google" onClick={handleClick} disabled={isLoading} aria-busy={isLoading}>
         <GoogleMark />
         {isLoading ? "Opening Google…" : "Continue with Google"}
       </button>

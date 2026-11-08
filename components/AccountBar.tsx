@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import SignOutButton from "@/components/SignOutButton";
 import type { CurrentMember, MemberStatus } from "@/lib/auth/session";
 
 const STATUS_LABELS: Record<MemberStatus, string> = {
@@ -37,9 +38,7 @@ export default function AccountBar({ member }: AccountBarProps) {
           {member.isSuperAdmin && (
             <Link href="/admin" className="account-admin-link"><ShieldCheck size={15} aria-hidden="true" />Admin</Link>
           )}
-          <form action="/auth/signout" method="post">
-            <button type="submit" className="account-signout"><LogOut size={15} aria-hidden="true" />Sign out</button>
-          </form>
+          <SignOutButton />
         </div>
       </div>
     </div>

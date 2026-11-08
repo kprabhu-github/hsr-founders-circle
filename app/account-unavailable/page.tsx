@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CircleSlash } from "lucide-react";
+import SignOutButton from "@/components/SignOutButton";
 
 export const metadata: Metadata = { title: "Account unavailable" };
 
@@ -14,9 +15,7 @@ export default function AccountUnavailablePage() {
             This membership is suspended or closed, or it couldn&rsquo;t be set up. Please contact the HSR Founders
             Circle team if you think this is a mistake.
           </p>
-          <form action="/auth/signout" method="post">
-            <button type="submit" className="button button-red">Sign out</button>
-          </form>
+          <SignOutButton className="button button-red" showIcon={false} />
         </div>
       </div>
     </div>

@@ -1,15 +1,52 @@
-"use client";
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Image as ImageIcon, MapPin } from "lucide-react";
 import Link from "next/link";
-import { events } from "@/lib/content";
-import type { CommunityEvent } from "@/lib/content";
+import { ArrowUpRight, CalendarDays, Coffee, Lightbulb, UsersRound } from "lucide-react";
+import EventsPreview from "@/components/EventsPreview";
+import EmptyState from "@/components/EmptyState";
+import { programs } from "@/lib/content";
+import { isPreviewMode } from "@/lib/preview";
 
-const filters=["All","Networking","Workshop","Mentorship","Highlights"] as const;
-export default function EventsPage(){
- const [filter,setFilter]=useState<typeof filters[number]>("All"),[active,setActive]=useState<CommunityEvent|null>(null);
- const visible=events.filter(e=>filter==="All"||e.category===filter);
- return <div className="page-shell"><div className="container"><div className="page-heading"><span className="eyebrow">CIRCLE EXPERIENCES</span><h1>Good things happen <span>in good company.</span></h1><p>Explore the kinds of founder experiences the Circle can host. These are planning concepts, not confirmed events or registrations.</p></div><div className="event-feature-banner"><div><span className="pill-dark">EVENT MANAGEMENT · PROTOTYPE</span><h2>Every gathering should create something valuable.</h2><p>Discover, register, receive a venue link, check in, and revisit approved recaps—all within the community.</p></div><img src="/assets/founder-networking-wide.webp" alt="Event networking concept"/></div><div className="filter-row" role="group" aria-label="Filter events">{filters.map(f=><button key={f} className={filter===f?"active":""} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="event-page-grid">{visible.map(event=><article className="event-list-card" key={event.id}><div className="event-list-photo"><img src={event.image} alt={`Concept image for ${event.title}`}/><span>{event.type}</span></div><div className="event-list-body"><span className="eyebrow">{event.eyebrow}</span><h3>{event.title}</h3><p>{event.summary}</p><div className="event-list-meta"><span><CalendarDays size={15}/>{event.dateLabel}</span><span><MapPin size={15}/>{event.location}</span></div><button className="button button-light" onClick={()=>setActive(event)}>View details <ArrowRight size={16}/></button></div></article>)}</div><div className="event-archive-strip"><ImageIcon size={28}/><div><strong>Remember the experience after it ends.</strong><p>Past events should include a consented gallery, highlights, notes, approved speaker content and next-step connections.</p></div><Link href="/gallery" className="button button-light">View gallery <ArrowUpRight size={16}/></Link></div></div>
- {active&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Event details" onClick={()=>setActive(null)}><div className="event-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setActive(null)}>Close ✕</button><img src={active.image} alt="Illustrative event visual"/><div><span className="eyebrow">{active.category} · EVENT PREVIEW</span><h2>{active.title}</h2><p>{active.summary}</p><p><CalendarDays size={16}/> {active.dateLabel}</p><p><MapPin size={16}/> {active.location}</p><div className="notice-box">Event registration is not active. This concept will become a database-backed event page with RSVP, reminders and Google Maps integration.</div></div></div></div>}
- </div>
+export const metadata = { title: "Events" };
+
+const FORMAT_ICONS = [Coffee, Lightbulb, UsersRound];
+
+export default function EventsPage() {
+  if (isPreviewMode) return <EventsPreview />;
+
+  const formats = programs.filter((p) => p.launch);
+  return (
+    <div className="page-shell">
+      <div className="container">
+        <div className="page-heading">
+          <span className="eyebrow">CIRCLE GATHERINGS</span>
+          <h1>Good things happen <span>in good company.</span></h1>
+          <p>Small, purposeful gatherings where founders meet, solve real problems and help each other move forward.</p>
+        </div>
+        <EmptyState
+          Icon={CalendarDays}
+          title="The next gathering will be announced soon."
+          body="Dates, venues and sign-up details are shared with members first. Join the Circle so you don't miss it."
+          actionHref="/join"
+          actionLabel="Join the Circle"
+        />
+        <div className="split-section-heading event-formats-heading">
+          <div className="section-heading"><span className="eyebrow">WHAT WE HOST</span><h2>Formats built for <span className="text-red">real conversations.</span></h2></div>
+          <Link href="/programs" className="inline-link">All programs <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className="program-card-grid">
+          {formats.map((p, i) => {
+            const Icon = FORMAT_ICONS[i] ?? UsersRound;
+            return (
+              <Link href="/programs" className="program-card" key={p.slug}>
+                <div className="program-card-top"><span>{p.category}</span><ArrowUpRight size={18} aria-hidden="true" /></div>
+                <div className="program-icon"><Icon size={27} aria-hidden="true" /></div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <small>{p.publicFormat}</small>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }

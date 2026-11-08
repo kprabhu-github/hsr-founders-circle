@@ -3,15 +3,19 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
-import { getCurrentMember } from "@/lib/auth/session";
+import { hasSession } from "@/lib/auth/session";
 import { safeRedirectPath } from "@/lib/auth/safe-redirect";
 
 export const metadata: Metadata = { title: "Sign in" };
 
+// Error codes Auth.js appends as ?error= when sign-in fails.
 const ERROR_MESSAGES: Record<string, string> = {
-  provider: "Google sign-in was cancelled or refused. Please try again.",
-  missing_code: "The sign-in link was incomplete. Please start again.",
-  exchange: "Your sign-in link expired or was already used. Please start again.",
+  AccessDenied: "That Google account can't be used. Please use an account with a verified email address.",
+  OAuthSignin: "We couldn't start Google sign-in. Please try again.",
+  OAuthCallback: "Google sign-in was cancelled or didn't complete. Please try again.",
+  Callback: "We couldn't finish signing you in. Please try again in a moment.",
+  Configuration: "Sign-in isn't configured correctly yet. Please contact the Circle team.",
+  Default: "Something went wrong while signing in. Please try again.",
 };
 
 interface LoginPageProps {
@@ -22,9 +26,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const next = safeRedirectPath(params.next);
 
-  if (await getCurrentMember()) redirect(next);
+  if (await hasSession()) redirect(next);
 
-  const errorMessage = params.error ? ERROR_MESSAGES[params.error] ?? ERROR_MESSAGES.exchange : "";
+  const errorMessage = params.error ? ERROR_MESSAGES[params.error] ?? ERROR_MESSAGES.Default : "";
 
   return (
     <div className="join-page">

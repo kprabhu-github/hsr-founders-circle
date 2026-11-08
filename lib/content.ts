@@ -101,12 +101,20 @@ export const spotlight = [
 ];
 
 export const programs = [
-  { slug: "circle-breakfast", name: "Circle Breakfast", category: "CONNECT", icon: "Coffee", description: "A focused breakfast with a small group of founders and useful introductions.", format: "Monthly concept · 12–20 members", audience: "Founders seeking deeper relationships" },
-  { slug: "founder-hot-seat", name: "Founder Hot Seat", category: "SOLVE", icon: "Lightbulb", description: "One founder shares a real business challenge and peers offer practical perspectives.", format: "Focused working session", audience: "Founders with a defined challenge" },
-  { slug: "founders-after-hours", name: "Founders After Hours", category: "BELONG", icon: "Users", description: "Relaxed meetups that create lasting community relationships.", format: "Community social format", audience: "Open community and verified founders" },
+  { slug: "circle-breakfast", name: "Circle Breakfast", category: "CONNECT", icon: "Coffee", description: "A focused breakfast with a small group of founders and useful introductions.", format: "Monthly concept · 12–20 members", publicFormat: "Small group · 12–20 founders", launch: true, audience: "Founders seeking deeper relationships" },
+  { slug: "founder-hot-seat", name: "Founder Hot Seat", category: "SOLVE", icon: "Lightbulb", description: "One founder shares a real business challenge and peers offer practical perspectives.", format: "Focused working session", publicFormat: "Focused working session", launch: true, audience: "Founders with a defined challenge" },
+  { slug: "founders-after-hours", name: "Founders After Hours", category: "BELONG", icon: "Users", description: "Relaxed meetups that create lasting community relationships.", format: "Community social format", publicFormat: "Relaxed social evening", launch: true, audience: "Open community and verified founders" },
   { slug: "circle-tables", name: "Circle Tables", category: "GROW", icon: "MessageSquare", description: "Small recurring peer groups for honest conversations and accountability.", format: "Proposed Phase 2 · 6–8 founders", audience: "Curated verified founders" },
   { slug: "mentor-office-hours", name: "Mentor Office Hours", category: "LEARN", icon: "GraduationCap", description: "Practical expert guidance for startup growth, hiring, sales and operations.", format: "Proposed Phase 2", audience: "Verified and Premium members" },
   { slug: "build-and-show", name: "Build & Show", category: "SHARE", icon: "Presentation", description: "Short founder demos, useful feedback and product discovery.", format: "Proposed Phase 2", audience: "Builders and product founders" },
+];
+
+/** What a free member actually gets today. Shown on the live site; keep it true. */
+export const liveMemberFeatures = [
+  "A member account with secure Google sign-in",
+  "Free founder verification, reviewed by organizers",
+  "A place in the HSR founder community and its gatherings",
+  "New member features as they launch",
 ];
 
 export const memberFeatures = [

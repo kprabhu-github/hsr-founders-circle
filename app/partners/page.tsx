@@ -1,5 +1,56 @@
-"use client";
-import { useState } from "react";
-import { ArrowUpRight, Building2, Handshake, Megaphone, ShieldCheck } from "lucide-react";
-const options=[{Icon:Megaphone,title:"Event sponsorship",desc:"Support valuable founder gatherings with agreed branding and deliverables."},{Icon:Handshake,title:"Ecosystem partnership",desc:"Offer approved, relevant benefits and practical services to community members."},{Icon:Building2,title:"Venue & knowledge partner",desc:"Host curated conversations, workshops and expert sessions."}];
-export default function PartnersPage(){const [submitted,setSubmitted]=useState(false);return <div className="page-shell"><div className="container"><div className="page-heading"><span className="eyebrow">PARTNERSHIPS & SPONSORSHIP</span><h1>Partner with <span>purpose.</span></h1><p>Support experiences, learning and shared opportunities that deliver genuine value to the founder community.</p></div><div className="values-grid">{options.map(({Icon,title,desc})=><article key={title}><Icon size={27}/><h3>{title}</h3><p>{desc}</p></article>)}</div><div className="partner-form-row"><div><span className="eyebrow">WORK WITH THE CIRCLE</span><h2>Let&rsquo;s create something useful for founders.</h2><p>Sponsor access is scoped to approved activities. Membership contact details are never automatically shared with sponsors or advertisers.</p><div className="notice-box"><ShieldCheck size={19}/> This is a local form prototype; no inquiry is transmitted.</div></div><div className="form-paper"><h3>Partnership interest</h3>{submitted?<div className="success-box">Thank you — this is only a form demonstration, and no inquiry has been submitted.</div>:<form onSubmit={e=>{e.preventDefault();setSubmitted(true)}}><label>Contact name<input required placeholder="Your name"/></label><label>Organization<input required placeholder="Company or organization"/></label><label>Email<input required type="email" placeholder="you@company.com"/></label><label>Partnership type<select><option>Event sponsorship</option><option>Ecosystem partner</option><option>Venue partner</option><option>Speaker / knowledge partner</option></select></label><label>Brief description<textarea rows={3} placeholder="What would you like to collaborate on?"/></label><button className="button button-red" type="submit">Preview submission <ArrowUpRight size={16}/></button></form>}</div></div></div></div>}
+import Link from "next/link";
+import { ArrowUpRight, Building2, Handshake, Mail, Megaphone, ShieldCheck } from "lucide-react";
+import PartnersPreview from "@/components/PartnersPreview";
+import { contact } from "@/lib/community";
+import { isPreviewMode } from "@/lib/preview";
+
+export const metadata = { title: "Partner with the Circle" };
+
+const OPTIONS = [
+  { Icon: Megaphone, title: "Event sponsorship", desc: "Support valuable founder gatherings with agreed branding and deliverables." },
+  { Icon: Handshake, title: "Ecosystem partnership", desc: "Offer approved, relevant benefits and practical services to community members." },
+  { Icon: Building2, title: "Venue & knowledge partner", desc: "Host curated conversations, workshops and expert sessions." },
+];
+
+export default function PartnersPage() {
+  if (isPreviewMode) return <PartnersPreview />;
+  const mailto = contact.email
+    ? `mailto:${contact.email}?subject=${encodeURIComponent("Partnership with HSR Founders Circle")}`
+    : null;
+  return (
+    <div className="page-shell">
+      <div className="container">
+        <div className="page-heading">
+          <span className="eyebrow">PARTNERSHIPS & SPONSORSHIP</span>
+          <h1>Partner with <span>purpose.</span></h1>
+          <p>Support experiences, learning and shared opportunities that deliver genuine value to the founder community.</p>
+        </div>
+        <div className="values-grid">
+          {OPTIONS.map(({ Icon, title, desc }) => (
+            <article key={title}><Icon size={27} aria-hidden="true" /><h3>{title}</h3><p>{desc}</p></article>
+          ))}
+        </div>
+        <div className="partner-form-row">
+          <div>
+            <span className="eyebrow">WORK WITH THE CIRCLE</span>
+            <h2>Let&rsquo;s create something useful for founders.</h2>
+            <p>Sponsor access is scoped to agreed activities. Member contact details are never shared with sponsors or advertisers.</p>
+            <div className="notice-box"><ShieldCheck size={19} aria-hidden="true" /> We say no to partnerships that would spam members or sell their data.</div>
+          </div>
+          <div className="form-paper partner-contact">
+            <h3>Start a conversation</h3>
+            <p className="form-subtitle">Tell us who you are, what you&rsquo;d like to offer founders, and the kind of partnership you have in mind.</p>
+            {mailto ? (
+              <a href={mailto} className="button button-red"><Mail size={16} aria-hidden="true" /> Email {contact.email}</a>
+            ) : (
+              <>
+                <p className="form-subtitle">The best way in today is through a Circle organizer — join the community and mention you&rsquo;re interested in partnering.</p>
+                <Link href="/join" className="button button-red">Join the Circle <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,6 +1,39 @@
-"use client";
-import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, BadgeCheck, Search, ShieldCheck, UsersRound } from "lucide-react";
-import { spotlight } from "@/lib/content";
-export default function FoundersPage(){const [query,setQuery]=useState(""),[requested,setRequested]=useState<number[]>([]);const shown=spotlight.filter(s=>(s.role+" "+s.theme).toLowerCase().includes(query.toLowerCase()));return <div className="page-shell"><div className="container"><div className="page-heading"><span className="eyebrow">CIRCLE CONNECT</span><h1>Meet people who <span>get the journey.</span></h1><p>Discover founders by expertise, stage and what they need. The real directory will be accessible only with appropriate permissions and consent.</p></div><div className="founder-searchbar"><Search size={20}/><input value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search sample founders" placeholder="Try SaaS, commerce or technology..."/></div><div className="founder-grid">{shown.map(s=><article className="founder-card" key={s.id}><img src={s.image} alt="AI-generated placeholder person"/><div className="founder-card-copy"><span className="pill-soft"><BadgeCheck size={13}/> Profile concept</span><h3>{s.name}</h3><p>{s.role} · Bengaluru</p><strong>{s.theme}</strong><small>{s.story}</small><button className="button button-light" onClick={()=>setRequested(a=>a.includes(s.id)?a:[...a,s.id])} disabled={requested.includes(s.id)}>{requested.includes(s.id)?"Request noted locally":"Request an introduction"}<ArrowRight size={15}/></button></div></article>)}</div>{shown.length===0&&<div className="notice-box">No sample profile matches that search. In production, connect this interface to the approved, visibility-controlled member directory.</div>}<div className="notice-box"><ShieldCheck size={18}/> All people shown are concept placeholders. In production, identity verification, profile visibility, introduction consent and anti-spam safeguards are required.</div><div className="center-actions"><Link href="/join" className="button button-red">Join the Circle <ArrowRight size={16}/></Link></div></div></div>}
+import { BadgeCheck, EyeOff, Handshake, UsersRound } from "lucide-react";
+import FoundersPreview from "@/components/FoundersPreview";
+import EmptyState from "@/components/EmptyState";
+import { isPreviewMode } from "@/lib/preview";
+
+export const metadata = { title: "Find Founders" };
+
+const DIRECTORY_RULES = [
+  { Icon: BadgeCheck, title: "Verified members only", text: "Only signed-in, verified founders can browse the directory." },
+  { Icon: EyeOff, title: "You choose what's visible", text: "Your profile shows what you choose. Phone numbers and emails are never listed." },
+  { Icon: Handshake, title: "Introductions need a yes", text: "Contact details are shared only after both founders accept an introduction." },
+];
+
+export default function FoundersPage() {
+  if (isPreviewMode) return <FoundersPreview />;
+  return (
+    <div className="page-shell">
+      <div className="container">
+        <div className="page-heading">
+          <span className="eyebrow">CIRCLE CONNECT</span>
+          <h1>Meet people who <span>get the journey.</span></h1>
+          <p>Find founders by expertise, stage and what they need — with privacy built in from the start.</p>
+        </div>
+        <div className="values-grid">
+          {DIRECTORY_RULES.map(({ Icon, title, text }) => (
+            <article key={title}><Icon size={27} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>
+          ))}
+        </div>
+        <EmptyState
+          Icon={UsersRound}
+          title="The member directory is opening soon."
+          body="Join now and get verified, so you're among the first founders others can find."
+          actionHref="/join"
+          actionLabel="Join the Circle"
+        />
+      </div>
+    </div>
+  );
+}
