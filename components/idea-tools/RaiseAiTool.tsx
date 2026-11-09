@@ -36,7 +36,7 @@ type State = { kind: "idle" } | { kind: "done"; result: ToolActionResult<RaiseAi
 
 function TextField({ label, value, onChange, max, rows, hint, required }: { label: string; value: string; onChange: (v: string) => void; max: number; rows: number; hint?: string; required?: boolean }) {
   return (
-    <label className="form-field">{label}{required && <span className="required-mark" aria-hidden="true"> *</span>}
+    <label className="form-field"><span>{label}{required && <span className="required-mark" aria-hidden="true"> *</span>}</span>
       {hint && <small>{hint}</small>}
       {rows > 0
         ? <textarea rows={rows} maxLength={max} value={value} onChange={(e) => onChange(e.target.value)} required={required} />

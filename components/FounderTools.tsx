@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { MarkList, ResultBlock, ResultCard, ResultError, ResultPlaceholder, StatGrid, type Tone } from "@/components/idea-tools/result";
 import {
@@ -29,9 +29,22 @@ export function Choice<T extends string>({ name, legend, value, options, onChang
   );
 }
 
-export function ToolPanel({ id, eyebrow, title, intro, children, heading: Heading = "h2" }: { id: string; eyebrow: string; title: string; intro: string; children: ReactNode; heading?: "h1" | "h2" }) {
+/**
+ * When a tool is shown inside another page (the Raise Kit on /resources/investors), its panel
+ * must not render a second <h1> or reuse the standalone page's `id="tool"`.
+ */
+const EmbeddedToolContext = createContext<{ heading: "h2" | "h3"; idPrefix: string } | null>(null);
+
+export function EmbeddedTool({ heading, idPrefix, children }: { heading: "h2" | "h3"; idPrefix: string; children: ReactNode }) {
+  return <EmbeddedToolContext.Provider value={{ heading, idPrefix }}>{children}</EmbeddedToolContext.Provider>;
+}
+
+export function ToolPanel({ id: ownId, eyebrow, title, intro, children, heading = "h2" }: { id: string; eyebrow: string; title: string; intro: string; children: ReactNode; heading?: "h1" | "h2" }) {
+  const embedded = useContext(EmbeddedToolContext);
+  const Heading = embedded?.heading ?? heading;
+  const id = embedded ? `${embedded.idPrefix}-${ownId}` : ownId;
   return (
-    <section className="tool-panel" id={id} aria-labelledby={`${id}-title`}>
+    <section className={`tool-panel${embedded ? " is-embedded" : ""}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="tool-panel-intro">
         <span className="eyebrow">{eyebrow}</span>
         <Heading id={`${id}-title`}>{title}</Heading>
