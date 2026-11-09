@@ -7,7 +7,8 @@ import { requireMember } from "@/lib/auth/session";
 import { isDatabaseConfigured } from "@/lib/db";
 import { HOUR_MS, RateLimiter } from "@/lib/idea-tools/rate-limit";
 import { getMemberAccess } from "@/lib/plans";
-import { getFacets, listStartups, type DirectoryFilters } from "@/lib/startups/directory";
+import { getFacets, listStartups, PAGE_SIZE, type DirectoryFilters } from "@/lib/startups/directory";
+import { pageRange } from "@/lib/startups/display";
 
 export const metadata = { title: "Startup directory", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -44,7 +45,9 @@ export default async function StartupDirectoryPage({ searchParams }: { searchPar
             <>
               {access.endsAt && <p className="sd-plan-note"><Crown size={14} aria-hidden="true" /> Premium until {new Date(access.endsAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>}
               <DirectoryFilterBar facets={facets} f={f} />
-              <p className="search-page-count">{result.total.toLocaleString("en-IN")} startup{result.total === 1 ? "" : "s"}{result.total > 0 && result.pages > 1 ? ` · page ${result.page} of ${result.pages}` : ""}</p>
+              <p className="search-page-count" aria-live="polite">{result.pages > 1
+                ? <>Showing <strong>{pageRange(result.page, PAGE_SIZE, result.total).from.toLocaleString("en-IN")}–{pageRange(result.page, PAGE_SIZE, result.total).to.toLocaleString("en-IN")}</strong> of {result.total.toLocaleString("en-IN")} startups</>
+                : <>{result.total.toLocaleString("en-IN")} startup{result.total === 1 ? "" : "s"}</>}</p>
               {result.cards.length === 0 ? <div className="cc-empty-inline"><p>No startups match these filters. Try fewer filters or a shorter search.</p></div> : (
                 <div className="sd-grid">{result.cards.map((c) => <StartupCardView key={c.slug} c={c} />)}</div>
               )}

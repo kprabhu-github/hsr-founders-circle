@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Crown, Lock, MapPin, Search, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Crown, Lock, MapPin, Search, Users } from "lucide-react";
 import type { DirectoryFilters, Facets, StartupCard } from "@/lib/startups/directory";
-import { editionLabel, STAGE_LABEL } from "@/lib/startups/directory";
+import { STAGE_LABEL } from "@/lib/startups/directory";
+import { normalizeShortlist, pageItems, shortlistLabels } from "@/lib/startups/display";
 
 // Server-rendered views for the startup directory. The teaser shows aggregates only:
 // no startup names or details are sent to members without access.
@@ -18,14 +19,14 @@ export function DirectoryFilterBar({ facets, f }: { facets: Facets; f: Directory
       <label>City<select name="city" defaultValue={f.city ?? ""}><option value="">All cities</option>{facets.cities.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}</select></label>
       <label>Stage<select name="stage" defaultValue={f.stage ?? ""}><option value="">Any stage</option>{facets.stages.map(([s, n]) => <option key={s} value={s}>{STAGE_LABEL[s]} ({n})</option>)}</select></label>
       <label>Model<select name="model" defaultValue={f.model ?? ""}><option value="">Any model</option>{MODELS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
-      <label>Shortlist<select name="tag" defaultValue={f.tag ?? ""}><option value="">All applicants</option>{facets.tags.map(([t, n]) => <option key={t} value={t}>{editionLabel(t)} ({n})</option>)}</select></label>
+      <label>Shortlist<select name="tag" defaultValue={normalizeShortlist(f.tag) ?? ""}><option value="">All startups</option>{facets.tags.map(([t, n]) => <option key={t} value={t}>{t} ({n})</option>)}</select></label>
       <div className="sd-filter-actions"><button type="submit" className="button button-red">Apply</button><Link href="/member/startups" className="text-button">Reset</Link></div>
     </form>
   );
 }
 
 export function StartupCardView({ c }: { c: StartupCard }) {
-  const tag = c.editions.find((e) => e.includes("·"));
+  const tag = shortlistLabels(c.editions)[0];
   return (
     <Link href={`/member/startups/${c.slug}`} className="sd-card">
       <div className="sd-card-head">
@@ -36,7 +37,7 @@ export function StartupCardView({ c }: { c: StartupCard }) {
       <div className="sd-chips">
         {c.stage && <span>{STAGE_LABEL[c.stage]}</span>}
         {c.businessModel && <span>{c.businessModel}</span>}
-        {tag && <span className="is-tag">{editionLabel(tag)}</span>}
+        {tag && <span className="is-tag">{tag}</span>}
       </div>
       <span className="sd-card-go">View profile <ArrowRight size={14} aria-hidden="true" /></span>
     </Link>
@@ -45,12 +46,26 @@ export function StartupCardView({ c }: { c: StartupCard }) {
 
 export function Pager({ page, pages, f }: { page: number; pages: number; f: DirectoryFilters }) {
   if (pages <= 1) return null;
-  const href = (p: number) => `?${new URLSearchParams({ ...Object.fromEntries(Object.entries(f).filter(([k, v]) => v && k !== "page").map(([k, v]) => [k, String(v)])), page: String(p) })}`;
+  const keep = Object.entries(f).filter(([k, v]) => v && k !== "page").map(([k, v]) => [k, String(v)]);
+  const href = (p: number) => `?${new URLSearchParams([...keep, ...(p > 1 ? [["page", String(p)]] : [])])}`;
   return (
-    <nav className="cc-pager" aria-label="Pages">
-      {page > 1 && <Link href={href(page - 1)}>Previous</Link>}
-      <span>Page {page} of {pages}</span>
-      {page < pages && <Link href={href(page + 1)}>Next</Link>}
+    <nav className="sd-pager" aria-label="Startup pages">
+      {page > 1
+        ? <Link className="sd-pager-step" href={href(page - 1)} rel="prev"><ArrowLeft size={15} aria-hidden="true" /><span>Previous</span></Link>
+        : <span className="sd-pager-step is-disabled" aria-hidden="true"><ArrowLeft size={15} /><span>Previous</span></span>}
+      <ol className="sd-pager-pages">
+        {pageItems(page, pages).map((p, i) => (
+          <li key={p === "gap" ? `gap-${i}` : p}>
+            {p === "gap" ? <span className="sd-pager-gap" aria-hidden="true">…</span>
+              : p === page ? <span className="sd-pager-num is-current" aria-current="page" aria-label={`Page ${p}`}>{p}</span>
+              : <Link className="sd-pager-num" href={href(p)} aria-label={`Page ${p}`}>{p}</Link>}
+          </li>
+        ))}
+      </ol>
+      <span className="sd-pager-compact" aria-hidden="true">{page} / {pages}</span>
+      {page < pages
+        ? <Link className="sd-pager-step" href={href(page + 1)} rel="next"><span>Next</span><ArrowRight size={15} aria-hidden="true" /></Link>
+        : <span className="sd-pager-step is-disabled" aria-hidden="true"><span>Next</span><ArrowRight size={15} /></span>}
     </nav>
   );
 }
