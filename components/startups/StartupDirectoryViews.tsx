@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Building2, Crown, Lock, MapPin, Search, Users } from "lucide-react";
 import type { DirectoryFilters, Facets, StartupCard } from "@/lib/startups/directory";
-import { STAGE_LABEL } from "@/lib/startups/directory";
+import { editionLabel, STAGE_LABEL } from "@/lib/startups/directory";
 
 // Server-rendered views for the startup directory. The teaser shows aggregates only:
 // no startup names or details are sent to members without access.
@@ -18,7 +18,7 @@ export function DirectoryFilterBar({ facets, f }: { facets: Facets; f: Directory
       <label>City<select name="city" defaultValue={f.city ?? ""}><option value="">All cities</option>{facets.cities.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}</select></label>
       <label>Stage<select name="stage" defaultValue={f.stage ?? ""}><option value="">Any stage</option>{facets.stages.map(([s, n]) => <option key={s} value={s}>{STAGE_LABEL[s]} ({n})</option>)}</select></label>
       <label>Model<select name="model" defaultValue={f.model ?? ""}><option value="">Any model</option>{MODELS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
-      <label>Shortlist<select name="tag" defaultValue={f.tag ?? ""}><option value="">All applicants</option>{facets.tags.map(([t, n]) => <option key={t} value={t}>{t} ({n})</option>)}</select></label>
+      <label>Shortlist<select name="tag" defaultValue={f.tag ?? ""}><option value="">All applicants</option>{facets.tags.map(([t, n]) => <option key={t} value={t}>{editionLabel(t)} ({n})</option>)}</select></label>
       <div className="sd-filter-actions"><button type="submit" className="button button-red">Apply</button><Link href="/member/startups" className="text-button">Reset</Link></div>
     </form>
   );
@@ -36,7 +36,7 @@ export function StartupCardView({ c }: { c: StartupCard }) {
       <div className="sd-chips">
         {c.stage && <span>{STAGE_LABEL[c.stage]}</span>}
         {c.businessModel && <span>{c.businessModel}</span>}
-        {tag && <span className="is-tag">{tag.replace(/^Conquest /, "")}</span>}
+        {tag && <span className="is-tag">{editionLabel(tag)}</span>}
       </div>
       <span className="sd-card-go">View profile <ArrowRight size={14} aria-hidden="true" /></span>
     </Link>
@@ -75,7 +75,7 @@ export function DirectoryTeaser({ facets }: { facets: Facets }) {
     <div className="sd-teaser">
       <div className="sd-teaser-hero">
         <span className="sd-badge"><Crown size={14} aria-hidden="true" /> Premium</span>
-        <h2>{facets.total.toLocaleString("en-IN")} startups from Conquest {facets.years.length ? facets.years.slice().reverse().map((y) => `'${String(y).slice(2)}`).join(", ") : ""}</h2>
+        <h2>{facets.total.toLocaleString("en-IN")} Bharat startups</h2>
         <p>Browse company profiles, what each startup does, the problem it solves, its stage and its founders, filtered by sector, city and shortlist. Listed with the founders&rsquo; written consent.</p>
         <div className="sd-teaser-cta">
           <Link href="/membership" className="button button-red">See Premium <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -97,7 +97,7 @@ export function DirectoryTeaser({ facets }: { facets: Facets }) {
       </div>
       <ul className="sd-teaser-points">
         <li><Search size={16} aria-hidden="true" /> Search by name, problem or sector</li>
-        <li><MapPin size={16} aria-hidden="true" /> Filter by city, stage, model and Conquest shortlist</li>
+        <li><MapPin size={16} aria-hidden="true" /> Filter by city, stage, model and shortlist</li>
         <li><Users size={16} aria-hidden="true" /> Founder names and LinkedIn, never personal emails or phone numbers</li>
       </ul>
     </div>

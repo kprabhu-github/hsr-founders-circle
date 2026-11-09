@@ -34,8 +34,8 @@ export default async function StartupDirectoryPage({ searchParams }: { searchPar
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/member">Member portal</Link><ChevronRight size={13} aria-hidden="true" /><span aria-current="page">Startup directory</span></nav>
           <header className="cc-header">
             <span className="eyebrow">STARTUP DIRECTORY{access.premium ? ` · ${access.reason === "staff" ? "STAFF ACCESS" : "PREMIUM"}` : ""}</span>
-            <h1>Startups from Conquest</h1>
-            <p>Applicants to Conquest &rsquo;24, &rsquo;25 and &rsquo;26, listed with their founders&rsquo; written consent. Use it to find peers, customers and partners, then reach out thoughtfully. No bulk outreach.</p>
+            <h1>Bharat Startups</h1>
+            <p>Startups from across Bharat, listed with their founders&rsquo; written consent. Use it to find peers, customers and partners, then reach out thoughtfully. No bulk outreach.</p>
           </header>
 
           {!access.premium ? <DirectoryTeaser facets={facets} /> : limited ? (
