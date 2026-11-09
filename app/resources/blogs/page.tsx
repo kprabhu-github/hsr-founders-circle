@@ -3,6 +3,8 @@ import { BookOpenText, ClipboardList, Mic, NotebookPen, PenLine } from "lucide-r
 import Reveal from "@/components/Reveal";
 import { ContributeSection, ResourceHero } from "@/components/ResourcePage";
 import { CtaBand, FaqSection, FeatureSection, StepsSection, StorySection } from "@/components/PageSections";
+import { CategoryNav, PostGrid, categoryCounts } from "@/components/blog/BlogParts";
+import { SITE_POSTS } from "@/lib/blog/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -42,6 +44,19 @@ export default function BlogsPage() {
         intro="Stories and playbooks from founders who've actually done the thing — specific enough that you can use them tomorrow."
         ctaLabel="Pitch a story"
       />
+
+      <section id="stories" className="page-section tone-white blog-latest" aria-labelledby="stories-heading">
+        <div className="container">
+          <div className="blog-latest-head">
+            <span className="eyebrow">LATEST STORIES</span>
+            <h2 id="stories-heading">Read by <span className="text-red">category.</span></h2>
+          </div>
+          <CategoryNav current={null} counts={categoryCounts(SITE_POSTS)} />
+          {SITE_POSTS.length > 0
+            ? <PostGrid posts={SITE_POSTS} />
+            : <p className="blog-none">No stories are published yet. The first ones appear here once their authors approve them.</p>}
+        </div>
+      </section>
 
       <FeatureSection id="writing-heading" eyebrow="WHAT WE PUBLISH" title={<>Writing that <span className="text-red">earns its place.</span></>} items={WRITING_WE_WANT} columns={4} tone="paper" />
 
