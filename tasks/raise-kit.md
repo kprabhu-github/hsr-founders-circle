@@ -84,3 +84,7 @@ Six more tools under "Prepare the raise" (nine in all), plus a Raise Kit guide o
 - One company profile is written once and shared by plan, coach and deck (workspace `profile` section). Term-sheet text is deliberately not saved.
 - Verified: 116/116 tests, typecheck, lint, build (355 pages); browser check of the investor-fit brief, profile saving, the investors-page guide, the Hot Seat anchor, and deck/term layouts rendered from sample data on a temporary page, since deleted.
 - **Not verified end to end:** a real AI run. There's no `ANTHROPIC_API_KEY` locally, and production needs a signed-in member to run them.
+
+## Deploys
+
+As of 2026-11-09, pushes to `main` deploy to production automatically. The project was already linked to GitHub, but Git deployments were switched off in the project settings, so deploys had been done with `vercel deploy --prod`.
