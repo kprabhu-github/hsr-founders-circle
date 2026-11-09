@@ -7,11 +7,11 @@ import { DPIIT_LINKS } from "@/lib/government-support";
 import { IDEA_TOOLS, type IdeaToolMeta } from "@/lib/idea-tools/registry";
 import { ArrowUpRight } from "lucide-react";
 
-const GROUPS: IdeaToolMeta["group"][] = ["Test the idea", "Research the market", "Do the numbers", "Plan the build"];
+const GROUPS: IdeaToolMeta["group"][] = ["Test the idea", "Research the market", "Do the numbers", "Plan the build", "Prepare the raise"];
 
 export const metadata: Metadata = {
   title: "Founder Tools",
-  description: "Free tools for Indian founders: score your idea, size your market, check unit economics, estimate MVP cost, plan your launch, find your company type and check DPIIT eligibility. Nothing you enter leaves your browser.",
+  description: "Free tools for Indian founders: score your idea, size your market, check unit economics, estimate MVP cost, plan your launch, model your runway and round dilution, prepare a data room, find your company type and check DPIIT eligibility.",
 };
 
 export default function ToolsPage() {
@@ -57,7 +57,7 @@ export default function ToolsPage() {
         id="tools-faq-heading"
         title={<>About the <span className="text-red">tools.</span></>}
         items={[
-          { q: "Is my data saved anywhere?", a: "No. Every calculation runs in your browser. We don't store, send or see what you enter." },
+          { q: "Is my data saved anywhere?", a: "Not by us. The calculators run in your browser and we don't see what you enter. The raise tools remember your numbers in this browser so they can share them, and you can clear them any time. The AI and Reddit tools send what you type to our server, and on to the AI provider or Reddit, for that one request. Each one says so on the page." },
           { q: "Can I rely on the result?", a: <>Use it as a starting point. Company structure and tax are worth confirming with a CA or company secretary, and DPIIT decides every recognition application. Our <Link href="/resources/government-support">government support guide</Link> links to the official sources.</> },
           { q: "Can you add a tool for something else?", a: <>Tell us. <Link href="/join">Join the Circle</Link> and suggest it to an organizer; the most-requested tools get built next.</> },
         ]}

@@ -7,6 +7,8 @@ import { LaunchTimelineTool, MvpCostTool } from "./BuildTools";
 import { IdeaScoreTool, ProblemFitTool, RiskCheckTool } from "./IdeaChecks";
 import { AiTool } from "./AiTools";
 import { RedditProblemFinder } from "./RedditTool";
+import { DilutionTool, RaiseModelTool } from "./RaiseTools";
+import { DataRoomTool } from "./DataRoomTool";
 
 type CalcSlug = Exclude<IdeaToolSlug, "idea-validator" | "competition-analyzer" | "audience-finder" | "reddit-problem-finder">;
 
@@ -19,6 +21,9 @@ const TOOLS: Record<CalcSlug, ComponentType<{ meta: IdeaToolMeta }>> = {
   "revenue-projection": RevenueProjectionTool,
   "mvp-cost": MvpCostTool,
   "launch-timeline": LaunchTimelineTool,
+  "raise-model": RaiseModelTool,
+  "dilution": DilutionTool,
+  "data-room": DataRoomTool,
 };
 
 /** `aiReady` / `redditReady` say whether the server has the keys; they carry no secrets. */
