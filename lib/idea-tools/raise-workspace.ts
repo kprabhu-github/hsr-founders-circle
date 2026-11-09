@@ -16,27 +16,30 @@ export interface RaiseWorkspace {
   dilution: FieldValues;
   dataRoom: Record<string, DataRoomStatus>;
   stage: RoundStage;
+  profile: FieldValues; // the company story the AI tools share: problem, traction, team…
+  brief: FieldValues; // investor-fit brief answers
 }
 
 export type RoundStage = "pre_seed" | "seed";
-export type WorkspaceSection = "model" | "dilution" | "dataRoom" | "stage";
+export type WorkspaceSection = "model" | "dilution" | "dataRoom" | "stage" | "profile" | "brief";
 
 export function emptyWorkspace(): RaiseWorkspace {
-  return { version: WORKSPACE_VERSION, model: {}, dilution: {}, dataRoom: {}, stage: "pre_seed" };
+  return { version: WORKSPACE_VERSION, model: {}, dilution: {}, dataRoom: {}, stage: "pre_seed", profile: {}, brief: {} };
 }
 
 const MAX_KEYS = 100;
 const MAX_KEY_LENGTH = 64;
-const MAX_VALUE_LENGTH = 32;
+const MAX_NUMBER_LENGTH = 32; // numeric fields
+export const MAX_TEXT_LENGTH = 1500; // profile and brief text
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Keeps only short string values under short keys; anything else is dropped, not trusted. */
-function cleanFields(raw: unknown): FieldValues {
+function cleanFields(raw: unknown, maxLength: number): FieldValues {
   if (!isRecord(raw)) return {};
   const out: FieldValues = {};
   for (const [key, value] of Object.entries(raw).slice(0, MAX_KEYS)) {
-    if (key !== "__proto__" && key.length <= MAX_KEY_LENGTH && typeof value === "string" && value.length <= MAX_VALUE_LENGTH) out[key] = value;
+    if (key !== "__proto__" && key.length <= MAX_KEY_LENGTH && typeof value === "string" && value.length <= maxLength) out[key] = value;
   }
   return out;
 }
@@ -63,7 +66,15 @@ export function parseWorkspace(text: string | null | undefined): RaiseWorkspace 
     return emptyWorkspace();
   }
   if (!isRecord(raw) || raw.version !== WORKSPACE_VERSION) return emptyWorkspace();
-  return { version: WORKSPACE_VERSION, model: cleanFields(raw.model), dilution: cleanFields(raw.dilution), dataRoom: cleanStatuses(raw.dataRoom), stage: raw.stage === "seed" ? "seed" : "pre_seed" };
+  return {
+    version: WORKSPACE_VERSION,
+    model: cleanFields(raw.model, MAX_NUMBER_LENGTH),
+    dilution: cleanFields(raw.dilution, MAX_NUMBER_LENGTH),
+    dataRoom: cleanStatuses(raw.dataRoom),
+    stage: raw.stage === "seed" ? "seed" : "pre_seed",
+    profile: cleanFields(raw.profile, MAX_TEXT_LENGTH),
+    brief: cleanFields(raw.brief, MAX_TEXT_LENGTH),
+  };
 }
 
 /** Returns a new workspace with one section replaced. */
@@ -72,5 +83,5 @@ export function withSection<S extends WorkspaceSection>(ws: RaiseWorkspace, sect
 }
 
 export function isWorkspaceEmpty(ws: RaiseWorkspace): boolean {
-  return [ws.model, ws.dilution, ws.dataRoom].every((s) => Object.keys(s).length === 0);
+  return [ws.model, ws.dilution, ws.dataRoom, ws.profile, ws.brief].every((s) => Object.keys(s).length === 0);
 }

@@ -157,7 +157,9 @@ test("workspace: round-trips and drops anything it doesn't trust", () => {
   assert.equal(isWorkspaceEmpty(ws), false);
 
   const dirty = { version: 1, model: { ok: "1", bad: 5, long: "x".repeat(200) }, dataRoom: { deck: "ready", cap: "sure" }, stage: "series_z", extra: true };
-  assert.deepEqual(parseWorkspace(JSON.stringify(dirty)), { version: 1, model: { ok: "1" }, dilution: {}, dataRoom: { deck: "ready" }, stage: "pre_seed" });
+  const story = withSection(emptyWorkspace(), "profile", { problem: "p".repeat(800) });
+  assert.equal(parseWorkspace(JSON.stringify(story)).profile.problem.length, 800); // long text is fine in the profile
+  assert.deepEqual(parseWorkspace(JSON.stringify(dirty)), { version: 1, model: { ok: "1" }, dilution: {}, dataRoom: { deck: "ready" }, stage: "pre_seed", profile: {}, brief: {} });
 });
 
 test("workspace: bad JSON or another version gives an empty workspace", () => {

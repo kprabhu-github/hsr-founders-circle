@@ -1,7 +1,9 @@
 "use server";
 
 import { getCurrentMember } from "@/lib/auth/session";
-import { AiToolError, isAiConfigured, runAiTool } from "@/lib/idea-tools/ai/claude.server";
+import { AiToolError, isAiConfigured, runAiTool, runStructured } from "@/lib/idea-tools/ai/claude.server";
+import { RAISE_SCHEMAS, validateRaiseInput, type RaiseAiKind, type RaiseAiOutput } from "@/lib/idea-tools/raise-ai/schemas";
+import { raiseSystemPrompt, raiseUserPrompt } from "@/lib/idea-tools/raise-ai/prompts";
 import { validateAiInput, type AiToolKind, type AiToolOutput } from "@/lib/idea-tools/ai/schemas";
 import { DAY_MS, HOUR_MS, RateLimiter, readLimit } from "@/lib/idea-tools/rate-limit";
 import { RedditError, isRedditConfigured, searchReddit } from "@/lib/idea-tools/reddit/reddit.server";
@@ -41,6 +43,30 @@ export async function runAiToolAction(kind: AiToolKind, raw: Record<string, unkn
   const input = validateAiInput(raw);
   if (!input.ok) return { status: "invalid", message: input.message };
 
+  return withAiQuota(memberId, kind, () => runAiTool(kind, input.data));
+}
+
+/** Business plan, pitch coach, investor update, pitch deck and term-sheet explainer. */
+export async function runRaiseAiAction(kind: RaiseAiKind, raw: Record<string, unknown>): Promise<ToolActionResult<RaiseAiOutput>> {
+  const memberId = await activeMemberId();
+  if (!memberId) return { status: "signed_out" };
+  if (!isAiConfigured()) return { status: "not_configured" };
+
+  const input = validateRaiseInput(kind, raw);
+  if (!input.ok) return { status: "invalid", message: input.message };
+  const data = input.data;
+
+  return withAiQuota(memberId, data.kind, async () => {
+    const output = await runStructured(RAISE_SCHEMAS[data.kind], raiseSystemPrompt(data.kind), raiseUserPrompt(data));
+    return { kind: data.kind, data: output } as RaiseAiOutput;
+  });
+}
+
+/**
+ * Every AI tool shares one quota: a daily allowance per member plus a site-wide hourly cap,
+ * so a burst can't run up the API bill. Our own failures are refunded; a refusal counts.
+ */
+async function withAiQuota<T>(memberId: string, kind: string, run: () => Promise<T>): Promise<ToolActionResult<T>> {
   const memberKey = `ai:${memberId}`;
   const own = limiter.take(memberKey, AI_PER_MEMBER);
   if (!own.ok) return { status: "limited", retryMinutes: minutes(own.retryAfterMs) };
@@ -51,9 +77,8 @@ export async function runAiToolAction(kind: AiToolKind, raw: Record<string, unkn
   }
 
   try {
-    return { status: "ok", data: await runAiTool(kind, input.data), remaining: own.remaining };
+    return { status: "ok", data: await run(), remaining: own.remaining };
   } catch (error) {
-    // Don't charge the member for our failures; a refusal still counts as a use.
     if (!(error instanceof AiToolError && error.reason === "refused")) {
       limiter.refund(memberKey);
       limiter.refund("ai:site");

@@ -1,6 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { z } from "zod";
 import { AudienceSchema, CompetitionSchema, IdeaValidationSchema, type AiToolInput, type AiToolKind, type AiToolOutput } from "./schemas";
 import { systemPrompt, userPrompt } from "./prompts";
 
@@ -27,7 +28,11 @@ export class AiToolError extends Error {
 
 const SCHEMAS = { "idea-validator": IdeaValidationSchema, "competition-analyzer": CompetitionSchema, "audience-finder": AudienceSchema } as const;
 
-export async function runAiTool(kind: AiToolKind, input: AiToolInput): Promise<AiToolOutput> {
+/**
+ * One structured Claude call: system prompt (cached), tagged user content, zod-checked output.
+ * Shared by the idea tools and the raise tools.
+ */
+export async function runStructured<S extends z.ZodType>(schema: S, system: string, user: string): Promise<z.infer<S>> {
   let response;
   try {
     response = await getClient().beta.messages.parse({
@@ -36,9 +41,9 @@ export async function runAiTool(kind: AiToolKind, input: AiToolInput): Promise<A
       // On a safety decline the API re-runs the request on a fallback model in the same call.
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      output_config: { effort: "medium", format: betaZodOutputFormat(SCHEMAS[kind]) },
-      system: [{ type: "text", text: systemPrompt(kind), cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: userPrompt(input) }],
+      output_config: { effort: "medium", format: betaZodOutputFormat(schema) },
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: user }],
     });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) throw new AiToolError("The AI service is busy. Try again in a minute.", "upstream");
@@ -46,8 +51,14 @@ export async function runAiTool(kind: AiToolKind, input: AiToolInput): Promise<A
     throw error;
   }
 
-  if (response.stop_reason === "refusal") throw new AiToolError("The AI declined to analyse this description.", "refused");
+  if (response.stop_reason === "refusal") throw new AiToolError("The AI declined to work on this text.", "refused");
+  if (response.stop_reason === "max_tokens") throw new AiToolError("The answer ran too long. Try shortening what you entered.", "unparsed");
   const parsed = response.parsed_output;
   if (!parsed) throw new AiToolError("The AI response could not be read.", "unparsed");
-  return { kind, data: parsed } as AiToolOutput;
+  return parsed as z.infer<S>;
+}
+
+export async function runAiTool(kind: AiToolKind, input: AiToolInput): Promise<AiToolOutput> {
+  const data = await runStructured(SCHEMAS[kind], systemPrompt(kind), userPrompt(input));
+  return { kind, data } as AiToolOutput;
 }

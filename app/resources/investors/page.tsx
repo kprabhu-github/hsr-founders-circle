@@ -20,6 +20,15 @@ const READINESS = [
   { title: "Ask for introductions thoughtfully", body: "Warm, consent-based introductions when there's real fit — not a spreadsheet of cold contacts." },
 ];
 
+// The Raise Kit: the tools in the order a founder needs them.
+const RAISE_KIT = [
+  { stage: "The numbers", tools: [["raise-model", "Raise and runway model"], ["dilution", "Round dilution calculator"]] },
+  { stage: "The story", tools: [["business-plan", "Business plan writer"], ["pitch-deck", "Pitch deck drafter"]] },
+  { stage: "The fit", tools: [["investor-fit", "Investor-fit brief"], ["pitch-coach", "Pitch coach"]] },
+  { stage: "Diligence and terms", tools: [["data-room", "Data room checklist"], ["term-explainer", "Term sheet explainer"]] },
+  { stage: "After the round", tools: [["investor-update", "Investor update writer"]] },
+] as const;
+
 const WILL = [
   "Give honest feedback on your pitch and plan from founders who've raised",
   "Bring your fundraising question to a Founder Hot Seat",
@@ -46,6 +55,32 @@ export default function InvestorsPage() {
       />
 
       <StepsSection id="readiness-heading" eyebrow="FOUNDER READINESS" title="Four steps before the first meeting." description="Most fundraising problems start long before the pitch. Work through these with people who've been there." steps={READINESS} />
+
+      <section className="section-pad page-section tone-white" aria-labelledby="raise-kit-heading">
+        <div className="container">
+          <Reveal>
+            <div className="section-heading">
+              <span className="eyebrow">THE RAISE KIT</span>
+              <h2 id="raise-kit-heading">Free tools, <span className="text-red">in the order you need them.</span></h2>
+              <p>Each tool picks up the numbers and story you entered in the last one, saved in your own browser. The writing tools use AI and are free for members.</p>
+            </div>
+          </Reveal>
+          <ol className="raise-kit-steps">
+            {RAISE_KIT.map((step, i) => (
+              <li key={step.stage}>
+                <span className="raise-kit-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.stage}</h3>
+                <ul>
+                  {step.tools.map(([slug, title]) => (
+                    <li key={slug}><Link href={`/resources/tools/${slug}`}>{title}<ArrowUpRight size={15} aria-hidden="true" /></Link></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p className="raise-kit-credit">Adapted for Indian founders from the open-source <a href="https://github.com/Jakeschincariol/seed-skill" target="_blank" rel="noopener noreferrer">Seed skill</a> (MIT licence). We left out its automated investor emails: introductions here stay warm and consent-based.</p>
+        </div>
+      </section>
 
       <section className="section-pad page-section tone-paper" aria-labelledby="will-heading">
         <div className="container">
