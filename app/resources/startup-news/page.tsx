@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, FileCheck2, Landmark, Newspaper, Sparkles, TrendingUp } from "lucide-react";
+import { Building2, Landmark, Newspaper, Sparkles, TrendingUp } from "lucide-react";
 import { ContributeSection, ResourceHero } from "@/components/ResourcePage";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 

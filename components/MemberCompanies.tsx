@@ -1,4 +1,5 @@
 import { memberCompanies } from "@/lib/community";
+import Image from "next/image";
 
 /** "Founders building at…" logo strip. Renders nothing until approved logos are added. */
 export default function MemberCompanies() {
@@ -9,7 +10,7 @@ export default function MemberCompanies() {
         <p id="logo-strip-heading" className="logo-strip-title">Founders in the Circle are building</p>
         <ul className="logo-strip-list">
           {memberCompanies.map((company) => {
-            const logo = <img src={company.logo} alt={company.name} loading="lazy" />;
+            const logo = <Image src={company.logo} alt={company.name} width={130} height={30} unoptimized />;
             return (
               <li key={company.name}>
                 {company.url ? <a href={company.url} target="_blank" rel="noopener noreferrer">{logo}</a> : logo}

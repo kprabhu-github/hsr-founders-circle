@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Camera, EyeOff, Hand, ShieldCheck, Trash2 } from "lucide-react";
 import Gallery from "@/components/Gallery";
 import EmptyState from "@/components/EmptyState";

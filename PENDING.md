@@ -46,8 +46,9 @@ All of these live in `lib/community.ts`. Add only true, consented entries.
 
 ## 4. Code health (non-blocking)
 
-- [ ] 38 lint warnings, 0 errors: mostly `<img>` → `next/image` and unused imports (e.g. `components/HomeSections.tsx`).
-- [ ] `docs/BUILD_STATUS.md` is out of date. It still says the build was never run; typecheck, tests and build now pass.
+- [x] ~~38 lint warnings~~: unused imports removed and content images moved to `next/image`. Lint is clean (9 Nov 2026).
+- [x] ~~`docs/BUILD_STATUS.md` out of date~~: rewritten with current typecheck, lint, test and build results (9 Nov 2026).
+- [ ] **Placeholder images are low resolution** (most under 400px wide) and look soft on large screens. Upload real photos at 1600px+ wide; `next/image` resizes them.
 - [ ] Short badge labels on photos are still 9–11px (event slider chips, spotlight placeholder tags). These are fine as labels, but revisit when the real photos land.
 - [ ] Delete the merged branch `feat/rize-inspired-founder-tools` on GitHub once no longer needed.
 
