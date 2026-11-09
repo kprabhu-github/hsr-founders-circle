@@ -4,6 +4,8 @@ import { buildRaiseModel, MODEL_MONTHS, type RaiseModelInput } from "./raise-mod
 import { calculateDilution, type DilutionInput } from "./dilution.ts";
 import { DATA_ROOM_ITEMS, itemsForStage, summariseDataRoom } from "./data-room.ts";
 import { emptyWorkspace, isWorkspaceEmpty, parseWorkspace, withSection } from "./raise-workspace.ts";
+import { RAISE_KIT_STAGES, stageProgress, toolProgress } from "./raise-kit.ts";
+import { IDEA_TOOLS } from "./registry.ts";
 
 // ------------------------------------------------------------- raise model
 
@@ -167,4 +169,25 @@ test("workspace: bad JSON or another version gives an empty workspace", () => {
   assert.deepEqual(parseWorkspace(JSON.stringify({ version: 2, model: { a: "1" } })), emptyWorkspace());
   assert.deepEqual(parseWorkspace(null), emptyWorkspace());
   assert.deepEqual(parseWorkspace("[]"), emptyWorkspace());
+});
+
+// ------------------------------------------------------------- raise kit stages
+
+test("raise kit: every raise tool appears in exactly one stage", () => {
+  const inStages = RAISE_KIT_STAGES.flatMap((s) => s.tools);
+  const raiseTools = IDEA_TOOLS.filter((t) => t.group === "Prepare the raise").map((t) => t.slug);
+  assert.deepEqual([...inStages].sort(), [...raiseTools].sort());
+  assert.equal(new Set(inStages).size, inStages.length);
+});
+
+test("raise kit: progress reflects saved work, and profile-only tools count as ready not done", () => {
+  assert.deepEqual(Object.values(toolProgress(emptyWorkspace())).filter(Boolean), []);
+  let ws = withSection(emptyWorkspace(), "model", { cashToday: "100", monthlyCosts: "10" });
+  ws = withSection(ws, "profile", { companyName: "A", oneLiner: "B", problem: "C", solution: "D" });
+  const p = toolProgress(ws);
+  assert.equal(p["raise-model"], "saved");
+  assert.equal(p["dilution"], null);
+  assert.equal(p["pitch-deck"], "ready");
+  assert.deepEqual(stageProgress(RAISE_KIT_STAGES[0], p), { done: 1, total: 2 });
+  assert.deepEqual(stageProgress(RAISE_KIT_STAGES[1], p), { done: 0, total: 2 });
 });
