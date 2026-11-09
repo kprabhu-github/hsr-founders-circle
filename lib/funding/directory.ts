@@ -646,6 +646,239 @@ export const FUNDERS: Funder[] = [
     "cohortNote": null,
     "sourceUrl": "https://cloud.google.com/startup",
     "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "entrepreneurs-first-bengaluru",
+    "name": "Entrepreneurs First (Bengaluru)",
+    "type": "accelerator",
+    "summary": "Twelve-week programme run from Bangalore that helps individuals find a cofounder and build a company from scratch; funded teams then move to a launch phase in San Francisco.",
+    "offers": "mixed",
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "sectors": [],
+    "cheque": {
+      "minInr": null,
+      "maxInr": null,
+      "text": "₹3.6 lakh equity-free talent grant during the programme (10% TDS applies), then up to $250K investment: $125K for 8% on a post-money SAFE plus an optional $125K uncapped SAFE. Indian companies receive CCPS instead."
+    },
+    "location": "india",
+    "city": "Bengaluru",
+    "applyUrl": "https://apply.joinef.com",
+    "websiteUrl": "https://www.joinef.com/",
+    "applications": "unknown",
+    "deadline": null,
+    "cohortNote": "No cohort dates or open/closed status are published.",
+    "sourceUrl": "https://www.joinef.com/bangalore/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "india-accelerator",
+    "name": "India Accelerator",
+    "type": "accelerator",
+    "summary": "Fund-led accelerator in Gurugram that runs accelerator, seed and growth funds with mentoring and sector programmes in defence, frontier tech, energy, healthcare, consumer and impact.",
+    "offers": null,
+    "stages": [
+      "seed",
+      "growth"
+    ],
+    "sectors": [
+      "Defence & Aerospace",
+      "Frontier tech",
+      "Energy",
+      "Healthcare",
+      "Consumer",
+      "Impact"
+    ],
+    "cheque": null,
+    "location": "india",
+    "city": "Gurugram",
+    "applyUrl": "https://www.indiaaccelerator.co/apply/?id=Founder",
+    "websiteUrl": "https://www.indiaaccelerator.co/",
+    "applications": "cohort",
+    "deadline": null,
+    "cohortNote": "Its programmes page lists six programmes taking applications, including the regular funding programme, ArthaX (fintech) and Niramay (healthcare).",
+    "sourceUrl": "https://www.indiaaccelerator.co/we-fund-you/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "inflection-point-ventures",
+    "name": "Inflection Point Ventures",
+    "type": "angel",
+    "summary": "Gurgaon-based angel platform that connects startups with its investor members and supports them up to Series A, charging startups an agreed fee on money raised through it.",
+    "offers": null,
+    "stages": [],
+    "sectors": [],
+    "cheque": null,
+    "location": "india",
+    "city": "Gurgaon",
+    "applyUrl": "https://ipventures.in/get-funding-for-your-startup/",
+    "websiteUrl": "https://ipventures.in",
+    "applications": "rolling",
+    "deadline": null,
+    "cohortNote": null,
+    "sourceUrl": "https://ipventures.in/index.php/startups-faqs/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "campus-fund",
+    "name": "Campus Fund",
+    "type": "vc",
+    "summary": "SEBI-registered fund in Bengaluru that invests only in student-led startups: current students, or founders who left campus within three years, holding at least 25% equity.",
+    "offers": null,
+    "stages": [],
+    "sectors": [],
+    "cheque": null,
+    "location": "india",
+    "city": "Bengaluru",
+    "applyUrl": "https://forms.clickup.com/37405585/f/13ngwh-100044/I6QLND2PAKWXLIIW0O",
+    "websiteUrl": "https://yourcampusfund.com",
+    "applications": "rolling",
+    "deadline": null,
+    "cohortNote": "The general application form is open. Its separate 2026 Grand Challenge closed to applications on 10 October 2026.",
+    "sourceUrl": "https://yourcampusfund.com/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "avaana-capital",
+    "name": "Avaana Capital",
+    "type": "vc",
+    "summary": "Climate investor backing deep-tech founders in energy, supply chains, advanced materials, and agriculture and food systems, with business-building support and introductions.",
+    "offers": null,
+    "stages": [],
+    "sectors": [
+      "Climate",
+      "Energy",
+      "Supply chains",
+      "Advanced materials",
+      "Agriculture & food"
+    ],
+    "cheque": null,
+    "location": "india",
+    "city": "Mumbai",
+    "applyUrl": "https://www.avaanacapital.com/",
+    "websiteUrl": "https://www.avaanacapital.com",
+    "applications": "rolling",
+    "deadline": null,
+    "cohortNote": "Pitch through the form on its homepage. It also lists a Bengaluru office in Koramangala.",
+    "sourceUrl": "https://www.avaanacapital.com/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "ikp-eden",
+    "name": "IKP EDEN (IKP Knowledge Park, Bengaluru)",
+    "type": "incubator",
+    "summary": "IKP Knowledge Park's Bengaluru incubator for deep-science, hardware, medtech and biotech startups, with labs, prototyping, workspace, mentoring and grant and seed-funding support.",
+    "offers": "mixed",
+    "stages": [
+      "idea",
+      "seed"
+    ],
+    "sectors": [
+      "MedTech",
+      "Hardware",
+      "BioTech",
+      "Deep science"
+    ],
+    "cheque": {
+      "minInr": null,
+      "maxInr": 10000000,
+      "text": "Up to ₹1 crore through the NIDHI Seed Support Program; proof-of-concept grants are also offered"
+    },
+    "location": "india",
+    "city": "Bengaluru",
+    "applyUrl": "https://app.athena.page/public/registration",
+    "websiteUrl": "https://ikpeden.com/",
+    "applications": "unknown",
+    "deadline": null,
+    "cohortNote": "The general incubation application form is open. Its listed calls (NIDHI-SSP Call 2, Genesis, ARK) closed in July–August 2026.",
+    "sourceUrl": "https://ikpeden.com/programs/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "fsid-iisc",
+    "name": "FSID, IISc (Foundation for Science Innovation and Development)",
+    "type": "incubator",
+    "summary": "IISc's deep science and technology incubator in Bengaluru, offering seed funding through grants and equity, campus space, access to IISc labs and mentoring.",
+    "offers": "mixed",
+    "stages": [],
+    "sectors": [
+      "Deep science",
+      "Deep tech"
+    ],
+    "cheque": {
+      "minInr": null,
+      "maxInr": 10000000,
+      "text": "Up to ₹1 crore seed funding through grants and equity-linked funding"
+    },
+    "location": "india",
+    "city": "Bengaluru",
+    "applyUrl": "https://www.fsid-iisc.in/stem/",
+    "websiteUrl": "https://www.fsid-iisc.in/",
+    "applications": "rolling",
+    "deadline": null,
+    "cohortNote": "Applications are taken year-round by email: send a business plan or pitch deck to the address on the apply page.",
+    "sourceUrl": "https://www.fsid-iisc.in/stem/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "iiitb-innovation-centre",
+    "name": "IIITB Innovation Centre (IIIT Bangalore)",
+    "type": "incubator",
+    "summary": "IIIT Bangalore's deeptech incubator for digital-technology startups, running pre-incubation and incubation and giving access to grants such as MeitY TIDE 2.0 and the Startup India Seed Fund.",
+    "offers": "grant",
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "sectors": [
+      "Healthcare",
+      "Agritech",
+      "Space tech",
+      "Climate tech",
+      "Defence",
+      "Cyber security"
+    ],
+    "cheque": {
+      "minInr": null,
+      "maxInr": 700000,
+      "text": "TIDE 2.0 grants: up to ₹4 lakh (idea to proof of concept) or ₹7 lakh (proof of concept to product)"
+    },
+    "location": "india",
+    "city": "Bengaluru",
+    "applyUrl": "https://forms.office.com/r/9vtdVL0XJ3",
+    "websiteUrl": "https://ic.iiitb.ac.in/",
+    "applications": "unknown",
+    "deadline": null,
+    "cohortNote": "The general application form is open. The last TIDE 2.0 call closed on 17 August 2025.",
+    "sourceUrl": "https://ic.iiitb.ac.in/",
+    "lastChecked": "2026-11-09"
+  },
+  {
+    "slug": "samridh-meity",
+    "name": "SAMRIDH (MeitY Startup Hub)",
+    "type": "government",
+    "summary": "MeitY scheme that funds selected accelerators to scale IT-based startups, giving each startup acceleration support and matching funding of up to ₹40 lakh.",
+    "offers": null,
+    "stages": [],
+    "sectors": [
+      "IT / tech"
+    ],
+    "cheque": {
+      "minInr": null,
+      "maxInr": 4000000,
+      "text": "One-to-one matching funding of up to ₹40 lakh per startup, delivered through selected accelerators"
+    },
+    "location": "india",
+    "city": null,
+    "applyUrl": "https://msh.meity.gov.in/schemes/samridh",
+    "websiteUrl": "https://msh.meity.gov.in/",
+    "applications": "cohort",
+    "deadline": null,
+    "cohortNote": "Startups join through the scheme's participating accelerators, not by applying to MeitY directly. Cohort 2 results are published.",
+    "sourceUrl": "https://msh.meity.gov.in/schemes/samridh",
+    "lastChecked": "2026-11-09"
   }
 ];
 
