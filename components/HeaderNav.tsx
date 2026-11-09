@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import FlipLabel from "./FlipLabel";
 import { NAV_MENUS, activeItemHref, isMenuActive, type NavMenu } from "./nav-config";
 
 const HOVER_OPEN_MS = 80;
@@ -163,7 +164,7 @@ export default function HeaderNav({ pathname }: { pathname: string }) {
             <button
               ref={(el) => { if (el) triggers.current.set(menu.id, el); else triggers.current.delete(menu.id); }}
               type="button"
-              className={active ? "active" : undefined}
+              className={active ? "flip-host active" : "flip-host"}
               data-nav-active={active || undefined}
               aria-expanded={open}
               aria-controls={`menu-${menu.id}`}
@@ -172,7 +173,8 @@ export default function HeaderNav({ pathname }: { pathname: string }) {
               onPointerEnter={(e) => moveTo(e.currentTarget)}
               onFocus={(e) => moveTo(e.currentTarget)}
             >
-              {menu.label} <ChevronDown size={13} aria-hidden="true" className="nav-chevron" />
+              <FlipLabel><menu.Icon size={15} aria-hidden="true" />{menu.label}</FlipLabel>
+              <ChevronDown size={13} aria-hidden="true" className="nav-chevron" />
             </button>
             <MenuPanel
               menu={menu}
