@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, CalendarDays, Coffee, Compass, GraduationCap, Lightbulb, Rocket, TrendingUp, UsersRound } from "lucide-react";
 import EventsPreview from "@/components/EventsPreview";
-import EmptyState from "@/components/EmptyState";
+import EventCalendar from "@/components/events/EventCalendar";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import HouseRules from "@/components/HouseRules";
 import { programs } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
+import { istNowKey } from "@/lib/events/calendar";
+import { SITE_EVENTS } from "@/lib/events/site";
 
 export const metadata = { title: "Events" };
 
@@ -80,6 +82,7 @@ export default function EventsPage() {
     return (
       <>
         <EventsPreview />
+        <div className="container"><EventCalendar events={SITE_EVENTS} initialNowKey={istNowKey(new Date())} /></div>
         <EventsDetails />
       </>
     );
@@ -94,13 +97,7 @@ export default function EventsPage() {
           <h1>Good things happen <span>in good company.</span></h1>
           <p>Small, purposeful gatherings where founders meet, solve real problems and help each other move forward.</p>
         </div>
-        <EmptyState
-          Icon={CalendarDays}
-          title="The next gathering will be announced soon."
-          body="Dates, venues and sign-up details are shared with members first. Join the Circle so you don't miss it."
-          actionHref="/join"
-          actionLabel="Join the Circle"
-        />
+        <EventCalendar events={SITE_EVENTS} initialNowKey={istNowKey(new Date())} />
         <div className="split-section-heading event-formats-heading">
           <div className="section-heading"><span className="eyebrow">WHAT WE HOST</span><h2>Formats built for <span className="text-red">real conversations.</span></h2></div>
           <Link href="/programs" className="inline-link">All programs <ArrowUpRight size={17} aria-hidden="true" /></Link>
