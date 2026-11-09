@@ -13,7 +13,11 @@
     "db:make-admin": "node --env-file-if-exists=.env.local scripts/make-admin.mjs",
     "test:db": "node --env-file-if-exists=.env.local --conditions=react-server --test \"lib/**/*.test.ts\"",
     "check:guide-links": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-guide-links.mjs",
-    "db:import-startups": "node --env-file-if-exists=.env.local --conditions=react-server --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-startups.ts"
+    "db:import-startups": "node --env-file-if-exists=.env.local --conditions=react-server --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-startups.ts",
+    "hostinger:migrate": "node --env-file=.env.hostinger scripts/migrate.mjs",
+    "hostinger:make-admin": "node --env-file=.env.hostinger scripts/make-admin.mjs",
+    "hostinger:import-startups": "node --env-file=.env.hostinger --conditions=react-server --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-startups.ts",
+    "hostinger:check": "node --env-file=.env.hostinger scripts/check-db.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",
