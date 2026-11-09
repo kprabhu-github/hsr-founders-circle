@@ -6,6 +6,8 @@ out/
 .env
 .env.local
 .env.*.local
+# Production database credentials for running scripts from your Mac (see docs/DEPLOY_HOSTINGER.md)
+.env.hostinger
 *.log
 .DS_Store
 coverage/
