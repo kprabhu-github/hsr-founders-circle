@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Handshake } from "lucide-react";
 import AdminDashboard from "@/components/AdminDashboard";
 import AccountBar from "@/components/AccountBar";
 import { requireMember } from "@/lib/auth/session";
@@ -35,6 +36,16 @@ export default async function AdminPage() {
   return (
     <>
       <AccountBar member={member} />
+      <div className="container cc-admin-link">
+        <Link href="/admin/customer-growth" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><Handshake size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>Circle Connect queue · live data</strong>
+            <span>Customer-growth cases, opt-in candidates and introduction requests. The dashboard below is a demo with sample figures.</span>
+          </span>
+          <span className="featured-guide-cta">Open queue</span>
+        </Link>
+      </div>
       <AdminDashboard />
     </>
   );

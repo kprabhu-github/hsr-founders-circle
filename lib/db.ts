@@ -35,3 +35,8 @@ export function getDb(): mysql.Pool {
   if (!globalForDb.hsrfcDbPool) globalForDb.hsrfcDbPool = createPool();
   return globalForDb.hsrfcDbPool;
 }
+
+/** True when the DB_* settings exist. Lets features show "not available yet" instead of crashing. */
+export function isDatabaseConfigured(): boolean {
+  return REQUIRED_ENV.every((name) => Boolean(process.env[name]));
+}
