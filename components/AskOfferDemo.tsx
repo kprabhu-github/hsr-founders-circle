@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ArrowRight, Handshake, HelpCircle, Send } from "lucide-react";
+import { Handshake, HelpCircle, Send } from "lucide-react";
 
 export default function AskOfferDemo(){
  const [mode,setMode]=useState<"ask"|"offer">("ask");

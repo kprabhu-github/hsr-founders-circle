@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BarChart3, CalendarDays, Check, Handshake, LayoutDashboard, LockKeyhole, Mail, MapPin, MessageSquare, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays, Handshake, LayoutDashboard, LockKeyhole, Mail, MapPin, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 type Application={id:string;name:string;company:string;city:string;status:"Pending"|"Review"|"Approved"};
 const seed:Application[]=[{id:"1",name:"Example member A",company:"B2B SaaS",city:"Bengaluru",status:"Pending"},{id:"2",name:"Example member B",company:"Commerce",city:"Bengaluru",status:"Pending"},{id:"3",name:"Example member C",company:"Healthtech",city:"Hyderabad",status:"Review"}];
 const tabs=[{name:"Overview",icon:LayoutDashboard},{name:"Applications",icon:BadgeCheck},{name:"Member CRM",icon:UsersRound},{name:"Events",icon:CalendarDays},{name:"Communications",icon:Mail},{name:"Sponsors",icon:Handshake}];
