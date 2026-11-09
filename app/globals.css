@@ -1281,3 +1281,6 @@ button.ecal-day:hover{background:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.illo{animation:illo-in var(--dur-reveal) var(--ease-out) both}}@keyframes illo-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .access-denied .illo{color:var(--ink)}.join-intro .intro-art{margin:0 auto 10px}
 @media(max-width:600px){.page-heading.has-art>.heading-art{width:140px}.empty-state-art{width:170px}}
+.heading-art-img{display:block;height:auto;mix-blend-mode:multiply}.page-heading.has-art>.heading-art-img{width:100%;max-width:380px}
+@media(max-width:860px){.page-heading.has-art>.heading-art-img{width:260px}}@media(max-width:600px){.page-heading.has-art>.heading-art-img{width:220px}}
+@media(min-width:861px){.page-heading.has-art:has(.heading-art-img){grid-template-columns:minmax(0,720px) minmax(260px,400px)}}
