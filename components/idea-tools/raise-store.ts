@@ -82,7 +82,7 @@ export function useWorkspaceSection<S extends WorkspaceSection>(section: S): [Se
 }
 
 /** Text fields backed by the workspace: `field("cashToday")` gives a value and onChange pair. */
-export function useWorkspaceFields(section: "model" | "dilution", defaults: Readonly<Record<string, string>>) {
+export function useWorkspaceFields(section: "model" | "dilution" | "profile" | "brief", defaults: Readonly<Record<string, string>>) {
   const [values, setValues] = useWorkspaceSection(section);
   const get = (key: string): string => values[key] ?? defaults[key] ?? "";
   const field = (key: string) => ({ value: get(key), onChange: (v: string) => setValues((prev) => ({ ...prev, [key]: v })) });

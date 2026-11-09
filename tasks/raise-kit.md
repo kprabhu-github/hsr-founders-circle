@@ -39,19 +39,19 @@ We borrow the **method and the sequence**, written in our own voice, for Indian 
 - [x] Registry: new group "Prepare the raise", cards, `/resources/tools/[slug]` wiring
 
 ### Phase 2: AI writing tools (members)
-- [ ] `business-plan`: 9 sections, pre-filled from workspace numbers; flags numbers that don't reconcile
-- [ ] `pitch-coach`: 15 hard questions tailored to the plan and competitors, with what a strong answer covers
-- [ ] `investor-update`: monthly update from a short form (highlights, numbers, asks, lowlights)
-- [ ] Schemas, prompts, action allow-list, rate-limit tests, refusal/upstream error paths
+- [x] `business-plan`: 9 sections, pre-filled from workspace numbers; flags numbers that don't reconcile
+- [x] `pitch-coach`: 15 hard questions tailored to the plan and competitors, with what a strong answer covers
+- [x] `investor-update`: monthly update from a short form (highlights, numbers, asks, lowlights)
+- [x] Schemas, prompts, action allow-list, rate-limit tests, refusal/upstream error paths
 
 ### Phase 3: deck and terms
-- [ ] `pitch-deck`: AI drafts 10 slides from the plan → rendered in site design, print stylesheet for PDF
-- [ ] `term-explainer`: paste a term sheet / SAFE → plain-English clauses + "ask your lawyer" flags; nothing stored server-side
+- [x] `pitch-deck`: AI drafts 10 slides from the plan → rendered in site design, print stylesheet for PDF
+- [x] `term-explainer`: paste a term sheet / SAFE → plain-English clauses + "ask your lawyer" flags; nothing stored server-side
 
 ### Phase 4: tie into the community (needs leadership OK)
-- [ ] Investor-fit brief (stage, cheque size, sector, geography) → pre-fills the existing readiness/intro request
-- [ ] "Book a Hot Seat with this deck" link from `pitch-coach` / `pitch-deck`
-- [ ] Optional: save workspace to member account (DB + RLS) instead of browser only
+- [x] Investor-fit brief (stage, cheque size, sector, geography) → pre-fills the existing readiness/intro request
+- [x] "Book a Hot Seat with this deck" link from `pitch-coach` / `pitch-deck`
+- [ ] Optional: save workspace to member account (DB). **Deferred:** needs a migration on the live MySQL database and a decision on storing founders' financials server-side
 
 ### Verification (each phase)
 - [ ] `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`
@@ -74,3 +74,13 @@ Shipped three no-AI tools under a new "Prepare the raise" group on `/resources/t
 - Updated the tools FAQ, which wrongly said nothing leaves the browser, though the AI and Reddit tools send input to the server.
 - Verified: typecheck, lint, `npm run build` (349 pages); in the browser at desktop and 375px: values carry from model to dilution, holdings add to 100%, no console errors, no horizontal scroll.
 - Not yet done: the "Raise Kit" guide section on `/resources/investors` (planned with Phase 2, once there's more than three tools to sequence). The data-room items are general guidance and want a once-over from a CS or startup lawyer before launch.
+
+## Review: Phases 2–4 (2026-11-09)
+
+Six more tools under "Prepare the raise" (nine in all), plus a Raise Kit guide on `/resources/investors`:
+
+- **AI, members only:** business plan writer, pitch deck drafter (print/PDF with speaker notes on screen only), pitch coach, term sheet explainer, investor update writer. They share the idea tools' sign-in check and AI quota (`withAiQuota` in `actions.ts`), use one structured call (`runStructured`) and tag the founder's text as data. Prompts forbid invented figures: missing facts come back as `[add: …]`. They read the runway/dilution numbers through `raise-ai/numbers.ts`.
+- **No AI:** investor-fit brief: which kinds of investor fit the round size and stage, the usual instrument and timeline, and a brief to paste into the readiness request. No investor names or contacts.
+- One company profile is written once and shared by plan, coach and deck (workspace `profile` section). Term-sheet text is deliberately not saved.
+- Verified: 116/116 tests, typecheck, lint, build (355 pages); browser check of the investor-fit brief, profile saving, the investors-page guide, the Hot Seat anchor, and deck/term layouts rendered from sample data on a temporary page, since deleted.
+- **Not verified end to end:** a real AI run. There's no `ANTHROPIC_API_KEY` locally, and production needs a signed-in member to run them.

@@ -9,8 +9,11 @@ import { AiTool } from "./AiTools";
 import { RedditProblemFinder } from "./RedditTool";
 import { DilutionTool, RaiseModelTool } from "./RaiseTools";
 import { DataRoomTool } from "./DataRoomTool";
+import { InvestorFitTool } from "./InvestorFitTool";
+import { RaiseAiTool } from "./RaiseAiTool";
 
-type CalcSlug = Exclude<IdeaToolSlug, "idea-validator" | "competition-analyzer" | "audience-finder" | "reddit-problem-finder">;
+type RaiseAiSlug = "business-plan" | "pitch-deck" | "pitch-coach" | "term-explainer" | "investor-update";
+type CalcSlug = Exclude<IdeaToolSlug, "idea-validator" | "competition-analyzer" | "audience-finder" | "reddit-problem-finder" | RaiseAiSlug>;
 
 const TOOLS: Record<CalcSlug, ComponentType<{ meta: IdeaToolMeta }>> = {
   "idea-score": IdeaScoreTool,
@@ -24,6 +27,7 @@ const TOOLS: Record<CalcSlug, ComponentType<{ meta: IdeaToolMeta }>> = {
   "raise-model": RaiseModelTool,
   "dilution": DilutionTool,
   "data-room": DataRoomTool,
+  "investor-fit": InvestorFitTool,
 };
 
 /** `aiReady` / `redditReady` say whether the server has the keys; they carry no secrets. */
@@ -33,6 +37,12 @@ export default function IdeaToolView({ meta, aiReady, redditReady }: { meta: Ide
     case "competition-analyzer":
     case "audience-finder":
       return <AiTool meta={meta} kind={meta.slug} ready={aiReady} />;
+    case "business-plan":
+    case "pitch-deck":
+    case "pitch-coach":
+    case "term-explainer":
+    case "investor-update":
+      return <RaiseAiTool meta={meta} kind={meta.slug} ready={aiReady} />;
     case "reddit-problem-finder":
       return <RedditProblemFinder meta={meta} ready={redditReady} />;
     default: {

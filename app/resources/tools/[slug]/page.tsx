@@ -19,7 +19,8 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const tool = getIdeaTool((await params).slug);
   if (!tool) return {};
-  return { title: tool.title, description: `${tool.short} Free, no sign-in, and nothing you enter leaves your browser.` };
+  const access = tool.needs ? "Free for Circle members." : "Free, no sign-in, and nothing you enter leaves your browser.";
+  return { title: tool.title, description: `${tool.short} ${access}` };
 }
 
 export default async function IdeaToolPage({ params }: { params: Promise<Params> }) {
