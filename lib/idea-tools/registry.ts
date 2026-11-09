@@ -3,14 +3,15 @@
 export type IdeaToolSlug =
   | "idea-score" | "problem-solution-fit" | "market-size" | "risk-check"
   | "unit-economics" | "revenue-projection" | "mvp-cost" | "launch-timeline"
-  | "idea-validator" | "competition-analyzer" | "audience-finder" | "reddit-problem-finder";
+  | "idea-validator" | "competition-analyzer" | "audience-finder" | "reddit-problem-finder"
+  | "raise-model" | "dilution" | "data-room";
 
 export interface IdeaToolMeta {
   slug: IdeaToolSlug;
   title: string;
   short: string; // card text on the tools index
   intro: string; // under the heading on the tool page
-  group: "Test the idea" | "Research the market" | "Do the numbers" | "Plan the build";
+  group: "Test the idea" | "Research the market" | "Do the numbers" | "Plan the build" | "Prepare the raise";
   needs?: "ai" | "reddit"; // runs on the server and needs sign-in
 }
 
@@ -27,6 +28,9 @@ export const IDEA_TOOLS: IdeaToolMeta[] = [
   { slug: "revenue-projection", group: "Do the numbers", title: "Revenue projection", short: "Project monthly revenue under cautious, expected and strong scenarios.", intro: "Turn your growth, churn and price assumptions into a month-by-month revenue projection, with a cautious and a strong case alongside." },
   { slug: "mvp-cost", group: "Plan the build", title: "MVP cost estimator", short: "Rough weeks and rupees to build a first version.", intro: "Pick what you're building and the features it needs. You'll get a rough range of build weeks and cost, with every assumption shown." },
   { slug: "launch-timeline", group: "Plan the build", title: "Launch timeline planner", short: "A dated, week-by-week plan from where you are to launch.", intro: "Tell us where you are and how much time you have. You'll get a dated plan from validation to launch week, with what to do in each phase." },
+  { slug: "raise-model", group: "Prepare the raise", title: "Raise and runway model", short: "36 months of burn, runway and break-even, with and without the round.", intro: "Model the next three years month by month: when cash runs out, when you break even, and how far the round really takes you. Start here, then size the round with the dilution calculator." },
+  { slug: "dilution", group: "Prepare the raise", title: "Round dilution calculator", short: "Who owns what after the round, with the ESOP top-up and SAFEs or iSAFEs converting.", intro: "See how much of the company you keep after a priced round, what the option-pool top-up really costs, and how SAFEs, iSAFEs or notes convert. The raise amount carries over from the runway model." },
+  { slug: "data-room", group: "Prepare the raise", title: "Data room checklist", short: "What Indian seed investors ask for in diligence, and what you're still missing.", intro: "Work through what investors usually ask for, from the cap table and founders' agreement to MCA filings and IP assignments. Mark each item and see what to gather next." },
 ];
 
 export function getIdeaTool(slug: string): IdeaToolMeta | undefined {
