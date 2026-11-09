@@ -110,7 +110,9 @@ Check `SITE/admin/startups` → **Imports**, then grant yourself or others Premi
 
 | Symptom | Fix |
 |---|---|
-| `/api/health` → `"database":"unreachable"` | `DB_HOST` `localhost` ↔ `127.0.0.1`; check user/password/name; the DB user must be attached to the database |
+| `/api/health` → `"database":"unreachable"` | Check **Runtime logs**: `ER_ACCESS_DENIED_ERROR` = wrong password, `ER_NO_SUCH_TABLE` = login works, tables missing. Use a letters-and-digits DB password (`openssl rand -hex 16`): Next.js expands `$` in env values, so a password with `$` silently breaks. Then try `DB_HOST` `localhost` ↔ `127.0.0.1` |
+| Can't run `hostinger:migrate` from your Mac | Create the tables without Remote MySQL: build one SQL file from `db/migrations/*.sql` (plus a `schema_migrations` insert per file), then hPanel → Databases → **Enter phpMyAdmin** → Import. hPanel's own "Import database" button creates a *new* database, so don't use it for this |
+| Environment variable change has no effect | Edits only apply after **Apply changes**, which starts a new deploy: check a new row appears under Deployments |
 | `"googleSignIn":false` | One of `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET` is missing |
 | Google says `redirect_uri_mismatch` | The redirect URI must be exactly `SITE/api/auth/callback/google` |
 | `hostinger:check` times out | Remote MySQL doesn't allow your current IP, or `DB_HOST` is `localhost` instead of the remote host |

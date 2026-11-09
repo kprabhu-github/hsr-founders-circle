@@ -55,7 +55,7 @@ export default function MemberWelcome({ member }: MemberWelcomeProps) {
           <span className="featured-guide-icon"><Building2 size={26} aria-hidden="true" /></span>
           <span className="featured-guide-copy">
             <strong>Startup directory · Premium</strong>
-            <span>Thousands of startups from Conquest &rsquo;24–&rsquo;26: what they do, their stage and founders, filtered by sector and city.</span>
+            <span>Thousands of Bharat startups: what they do, their stage and founders, filtered by sector and city.</span>
           </span>
           <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>

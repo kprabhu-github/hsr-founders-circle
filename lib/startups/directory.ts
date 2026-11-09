@@ -7,6 +7,11 @@ import type { Stage } from "./normalize.ts";
 // Read side of the startup directory, plus change requests and admin visibility controls.
 // Callers check access first (lib/plans.ts). Hidden startups are never returned to members.
 
+/** Display label for a stored edition tag: "Conquest '26 · Top 300" → "2026 · Top 300". Stored values stay as-is for filtering. */
+export function editionLabel(edition: string): string {
+  return edition.replace(/^Conquest '(\d{2})/, "20$1");
+}
+
 export const PAGE_SIZE = 24;
 export const MAX_PAGE = 200;
 

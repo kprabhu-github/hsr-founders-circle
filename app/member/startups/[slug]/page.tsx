@@ -7,7 +7,7 @@ import { CircleConnectUnavailable } from "@/components/circle-connect/MemberShel
 import { requireMember } from "@/lib/auth/session";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getMemberAccess } from "@/lib/plans";
-import { getStartup, STAGE_LABEL } from "@/lib/startups/directory";
+import { editionLabel, getStartup, STAGE_LABEL } from "@/lib/startups/directory";
 
 export const metadata = { title: "Startup profile", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -47,7 +47,7 @@ export default async function StartupProfilePage({ params }: { params: Promise<{
             <div>
               <h1>{s.name}</h1>
               <p className="sd-meta">{s.city && <><MapPin size={14} aria-hidden="true" /> {s.city}</>}{s.sector && <> · {s.sector}</>}</p>
-              <div className="sd-chips">{s.editions.map((e) => <span key={e} className={e.includes("·") ? "is-tag" : undefined}>{e}</span>)}</div>
+              <div className="sd-chips">{s.editions.map((e) => <span key={e} className={e.includes("·") ? "is-tag" : undefined}>{editionLabel(e)}</span>)}</div>
             </div>
             {s.websiteUrl && <a className="button button-light" href={s.websiteUrl} target="_blank" rel="noopener noreferrer nofollow"><Globe size={15} aria-hidden="true" /> Website <ArrowUpRight size={14} aria-hidden="true" /></a>}
           </header>
@@ -72,7 +72,7 @@ export default async function StartupProfilePage({ params }: { params: Promise<{
               )}
             </aside>
           </div>
-          <p className="cc-note">Self-reported by the founders when they applied to Conquest; details may have changed since.</p>
+          <p className="cc-note">Self-reported by the founders; details may have changed since.</p>
           <ChangeRequestForm slug={s.slug} />
         </div>
       </div>
