@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ShieldAlert } from "lucide-react";
 import AdminDashboard from "@/components/AdminDashboard";
 import AccountBar from "@/components/AccountBar";
 import { requireMember } from "@/lib/auth/session";
+import Illustration from "@/components/Illustration";
 
 export const metadata = { title: "Super Admin" };
 // Per-member page: never cache.
@@ -18,7 +18,7 @@ export default async function AdminPage() {
         <div className="join-page">
           <div className="join-form-wrap">
             <div className="form-paper access-denied">
-              <ShieldAlert size={28} aria-hidden="true" />
+              <Illustration name="shield" className="intro-art" />
               <h1>Admin access only</h1>
               <p className="form-subtitle">
                 Your account doesn&rsquo;t have the Super Admin role. If you think it should, ask an existing Super Admin

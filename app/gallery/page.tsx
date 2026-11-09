@@ -45,6 +45,7 @@ export default function GalleryPage() {
         ) : (
           <EmptyState
             Icon={Camera}
+            art="gallery"
             title="Photos from our next gathering will live here."
             body="We only share photos that the people in them have agreed to. Join the Circle to be at the next one."
             actionHref="/join"

@@ -28,6 +28,7 @@ export default function SpeakersPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="microphone"
         current={PATH}
         eyebrow="RESOURCES · SPEAKERS"
         title={<>Real stories <span>for better rooms.</span></>}

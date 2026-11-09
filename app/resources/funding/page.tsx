@@ -23,6 +23,7 @@ export default function FundingPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="growth"
         current="/resources/funding"
         eyebrow="FUNDING DIRECTORY"
         title={<>Find the right <span>money to ask for.</span></>}

@@ -45,6 +45,7 @@ export default function ResourcesPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="conversation"
         current="/resources"
         eyebrow="RESOURCES HUB"
         title={<>Learn, share and <span>keep building.</span></>}

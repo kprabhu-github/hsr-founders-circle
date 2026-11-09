@@ -12,6 +12,7 @@ export default function NotFound() {
       <div className="container not-found">
         <EmptyState
           Icon={Compass}
+          art="lost"
           title="We couldn't find that page."
           body="The link may be old or mistyped. Here are some good places to pick up from."
           actionHref="/"
