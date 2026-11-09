@@ -12,7 +12,8 @@
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "db:make-admin": "node --env-file-if-exists=.env.local scripts/make-admin.mjs",
     "test:db": "node --env-file-if-exists=.env.local --conditions=react-server --test \"lib/**/*.test.ts\"",
-    "check:guide-links": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-guide-links.mjs"
+    "check:guide-links": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-guide-links.mjs",
+    "db:import-startups": "node --env-file-if-exists=.env.local --conditions=react-server --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-startups.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

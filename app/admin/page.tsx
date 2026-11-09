@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Handshake } from "lucide-react";
+import { Building2, Handshake } from "lucide-react";
 import AdminDashboard from "@/components/AdminDashboard";
 import AccountBar from "@/components/AccountBar";
 import { requireMember } from "@/lib/auth/session";
@@ -44,6 +44,16 @@ export default async function AdminPage() {
             <span>Customer-growth cases, opt-in candidates and introduction requests. The dashboard below is a demo with sample figures.</span>
           </span>
           <span className="featured-guide-cta">Open queue</span>
+        </Link>
+      </div>
+      <div className="container cc-admin-link">
+        <Link href="/admin/startups" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><Building2 size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>Startup directory and Premium · live data</strong>
+            <span>Grant Premium, review correction and removal requests, hide listings and see imports.</span>
+          </span>
+          <span className="featured-guide-cta">Open</span>
         </Link>
       </div>
       <AdminDashboard />

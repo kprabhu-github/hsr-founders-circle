@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock3, Handshake, HeartHandshake, PartyPopper, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Building2, CalendarDays, Clock3, Handshake, HeartHandshake, PartyPopper, ShieldCheck } from "lucide-react";
 import type { CurrentMember, MemberStatus } from "@/lib/auth/session";
 import MemberHero from "@/components/MemberHero";
 import MemberProfileCard from "@/components/MemberProfileCard";
@@ -48,6 +48,14 @@ export default function MemberWelcome({ member }: MemberWelcomeProps) {
           <span className="featured-guide-copy">
             <strong>Circle Connect · pilot</strong>
             <span>Find your next customer conversation: a short assessment, practical next steps and consent-first introductions.</span>
+          </span>
+          <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+        <Link href="/member/startups" className="featured-guide featured-guide-light cc-portal-link">
+          <span className="featured-guide-icon"><Building2 size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>Startup directory · Premium</strong>
+            <span>Thousands of startups from Conquest &rsquo;24–&rsquo;26: what they do, their stage and founders, filtered by sector and city.</span>
           </span>
           <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>
