@@ -1730,3 +1730,6 @@ button.ecal-day:hover{background:var(--soft)}
 .search-group li a span{grid-column:1;font-size:13.5px;color:var(--body-text);line-height:1.5}
 .search-group li a svg{grid-column:2;grid-row:1/span 2;align-self:center;color:#b8b3b0}
 .search-group li a:hover strong,.search-group li a:focus-visible strong{color:var(--red-dark)}
+
+/* Section titles in red (risk check). --red-dark keeps AA contrast at this size; --red is too light. */
+.tool-question-group.is-accented h3{color:var(--red-dark)}
