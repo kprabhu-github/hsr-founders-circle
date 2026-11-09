@@ -3,14 +3,10 @@ import { randomUUID } from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
 import { getDb } from "../db.ts";
 import type { Stage } from "./normalize.ts";
+import { normalizeShortlist } from "./display.ts";
 
 // Read side of the startup directory, plus change requests and admin visibility controls.
 // Callers check access first (lib/plans.ts). Hidden startups are never returned to members.
-
-/** Display label for a stored edition tag: "Conquest '26 · Top 300" → "2026 · Top 300". Stored values stay as-is for filtering. */
-export function editionLabel(edition: string): string {
-  return edition.replace(/^Conquest '(\d{2})/, "20$1");
-}
 
 export const PAGE_SIZE = 24;
 export const MAX_PAGE = 200;
@@ -58,7 +54,9 @@ function where(f: DirectoryFilters): { sql: string; params: (string | number)[] 
   if (text(f.model, 20)) { parts.push("business_model LIKE ?"); params.push(like(text(f.model, 20))); }
   const year = Number(f.year);
   if (Number.isInteger(year) && year >= 2020 && year <= 2100) { parts.push("JSON_SEARCH(editions, 'one', ?) IS NOT NULL"); params.push(`Conquest '${String(year).slice(2)}`); }
-  if (text(f.tag)) { parts.push("JSON_SEARCH(editions, 'one', ?) IS NOT NULL"); params.push(text(f.tag)); }
+  // Shortlist labels ("Top 300") match that shortlist in any year. Labels are letters, digits and spaces only.
+  const shortlist = normalizeShortlist(f.tag);
+  if (shortlist) { parts.push("JSON_SEARCH(editions, 'one', ?) IS NOT NULL"); params.push(`% · ${shortlist}`); }
   return { sql: parts.join(" AND "), params };
 }
 
@@ -92,8 +90,9 @@ export async function getFacets(): Promise<Facets> {
   const [[t]] = await db.execute<RowDataPacket[]>("SELECT COUNT(*) AS n FROM startups WHERE status = 'listed'");
   const [years] = await db.execute<RowDataPacket[]>("SELECT DISTINCT latest_year AS y FROM startups WHERE status = 'listed' ORDER BY y DESC");
   const [tagRows] = await db.execute<RowDataPacket[]>(
-    `SELECT jt.tag AS v, COUNT(*) AS n FROM startups s, JSON_TABLE(s.editions, '$[*]' COLUMNS (tag VARCHAR(120) PATH '$')) jt
-      WHERE s.status = 'listed' AND jt.tag LIKE '%·%' GROUP BY jt.tag ORDER BY jt.tag DESC LIMIT 40`,
+    `SELECT SUBSTRING_INDEX(jt.tag, ' · ', -1) AS v, COUNT(DISTINCT s.id) AS n
+      FROM startups s, JSON_TABLE(s.editions, '$[*]' COLUMNS (tag VARCHAR(120) PATH '$')) jt
+      WHERE s.status = 'listed' AND jt.tag LIKE '% · %' GROUP BY v ORDER BY n DESC, v ASC LIMIT 40`,
   );
   const value: Facets = {
     total: Number(t.n), sectors: await q("sector", 40), cities: await q("city", 40), stages: (await q("stage", 10)) as [Stage, number][],
