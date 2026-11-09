@@ -10,6 +10,7 @@ import Link from "next/link";
 const TYPES = Object.keys(TYPE_LABELS) as FunderType[];
 const STAGES = Object.keys(STAGE_LABELS) as Stage[];
 const KEYS = Object.keys(DEFAULT_FILTERS) as (keyof FunderFilters)[];
+const PAGE_SIZE = 24;
 
 /** Filters live in the URL so a filtered view can be shared. Unknown values are ignored. */
 function readFilters(search: string, sectors: string[]): FunderFilters {
@@ -43,6 +44,7 @@ export default function FundingDirectory({ funders, todayIso }: { funders: Funde
   const sectors = useMemo(() => sectorOptions(funders), [funders]);
   const [filters, setFilters] = useState<FunderFilters>(DEFAULT_FILTERS);
   const [hydrated, setHydrated] = useState(false);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Restore filters from the URL once, after the first render, so server and client HTML match.
   useEffect(() => {
@@ -55,7 +57,14 @@ export default function FundingDirectory({ funders, todayIso }: { funders: Funde
     if (hydrated) writeFilters(filters);
   }, [filters, hydrated]);
 
-  const set = <K extends keyof FunderFilters>(key: K, value: FunderFilters[K]) => setFilters((f) => ({ ...f, [key]: value }));
+  const set = <K extends keyof FunderFilters>(key: K, value: FunderFilters[K]) => {
+    setFilters((f) => ({ ...f, [key]: value }));
+    setVisible(PAGE_SIZE);
+  };
+  const clearFilters = () => {
+    setFilters(DEFAULT_FILTERS);
+    setVisible(PAGE_SIZE);
+  };
   const results = sortFunders(filterFunders(funders, filters, today), today);
   const soon = closingSoon(funders, today);
   const isFiltered = KEYS.some((k) => filters[k] !== DEFAULT_FILTERS[k]);
@@ -125,12 +134,21 @@ export default function FundingDirectory({ funders, todayIso }: { funders: Funde
         </div>
         <div className="funding-count" aria-live="polite">
           <span>{results.length} of {funders.length} funders</span>
-          {isFiltered && <button type="button" className="funding-clear" onClick={() => setFilters(DEFAULT_FILTERS)}><X size={14} aria-hidden="true" /> Clear filters</button>}
+          {isFiltered && <button type="button" className="funding-clear" onClick={clearFilters}><X size={14} aria-hidden="true" /> Clear filters</button>}
         </div>
       </div>
 
       {results.length > 0 ? (
-        <div className="funder-grid">{results.map((f) => <FunderCard key={f.slug} funder={f} today={today} />)}</div>
+        <>
+          <div className="funder-grid">{results.slice(0, visible).map((f) => <FunderCard key={f.slug} funder={f} today={today} />)}</div>
+          {results.length > visible && (
+            <div className="funding-more">
+              <button type="button" className="button button-light" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+                Show {Math.min(PAGE_SIZE, results.length - visible)} more <span>· {results.length - visible} left</span>
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <p className="funding-empty">No funders match these filters. Try fewer filters or a broader search.</p>
       )}
