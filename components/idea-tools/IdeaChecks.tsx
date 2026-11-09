@@ -70,7 +70,7 @@ export function RiskCheckTool({ meta }: { meta: IdeaToolMeta }) {
     <ToolPanel id="tool" heading="h1" eyebrow="TEST THE IDEA" title={meta.title} intro={meta.intro}>
       <div className="tool-form">
         {(Object.keys(AREA_LABELS) as (keyof typeof AREA_LABELS)[]).map((area) => (
-          <div key={area} className="tool-question-group">
+          <div key={area} className="tool-question-group is-accented">
             <h3>{AREA_LABELS[area]}</h3>
             {RISK_QUESTIONS.filter((q) => q.area === area).map((q) => (
               <Choice key={q.id} name={`risk-${q.id}`} legend={q.statement} value={answers[q.id] ?? ("" as Answer)} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} options={ANSWER_OPTIONS} />
