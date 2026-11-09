@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, LogIn, Menu, UserPlus, X, UsersRound } from "lucide-react";
@@ -23,7 +24,7 @@ export default function Header() {
       <div className="container announcement-content"><span><span className="live-dot"/>Bengaluru-born founder community</span><span className="announcement-right"><UsersRound size={13}/> A vision of 10,000 verified and engaged founders across India</span></div>
     </div>
     <header className={`site-header${searching ? " is-searching" : ""}`}><div className="container header-inner">
-      <Link href="/" className="brand-link brand-wordmark" aria-label="BLR Founders homepage" onClick={() => setOpen(false)}><span className="brand-accent">BLR</span> Founders</Link>
+      <Link href="/" className="brand-link brand-logo" aria-label="Founder Circle homepage" onClick={() => setOpen(false)}><Image src="/brand/founder-circle-logo.png" alt="Founder Circle" width={480} height={160} priority sizes="(max-width: 450px) 108px, 132px" /></Link>
       <HeaderNav pathname={pathname} />
       <div className="header-actions"><SiteSearch open={searching} onOpenChange={(v) => { setSearching(v); if (v) setOpen(false); }} />{me.signedIn?<Link href="/member" className="header-greeting" aria-label={`Hi ${me.firstName}. Open your member portal`}><span className="header-avatar" aria-hidden="true">{initial}</span><span>Hi {me.firstName}</span><ArrowUpRight size={14} aria-hidden="true"/></Link>:<><Link href="/login" className="button button-light header-login flip-host"><FlipLabel><LogIn size={15} aria-hidden="true"/>Log in</FlipLabel></Link><Link href="/join" className="button button-red header-join flip-host"><FlipLabel><span className="join-long">Join the Circle</span><span className="join-short">Join</span><ArrowUpRight size={15} aria-hidden="true"/></FlipLabel></Link></>}<button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
     </div></header>
