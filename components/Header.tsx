@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, LogIn, Menu, UserPlus, X, UsersRound } from "lucide-react";
 import { useSignedInMember } from "@/components/useSignedInMember";
 import HeaderNav from "@/components/HeaderNav";
+import SiteSearch from "@/components/SiteSearch";
 import FlipLabel from "@/components/FlipLabel";
 import { NAV_MENUS, activeItemHref } from "@/components/nav-config";
 
@@ -23,7 +24,7 @@ export default function Header() {
     <header className="site-header"><div className="container header-inner">
       <Link href="/" className="brand-link brand-wordmark" aria-label="BLR Founders homepage" onClick={() => setOpen(false)}><span className="brand-accent">BLR</span> Founders</Link>
       <HeaderNav pathname={pathname} />
-      <div className="header-actions">{me.signedIn?<Link href="/member" className="header-greeting" aria-label={`Hi ${me.firstName}. Open your member portal`}><span className="header-avatar" aria-hidden="true">{initial}</span><span>Hi {me.firstName}</span><ArrowUpRight size={14} aria-hidden="true"/></Link>:<><Link href="/login" className="button button-light header-login flip-host"><FlipLabel><LogIn size={15} aria-hidden="true"/>Log in</FlipLabel></Link><Link href="/join" className="button button-red header-join flip-host"><FlipLabel><span className="join-long">Join the Circle</span><span className="join-short">Join</span><ArrowUpRight size={15} aria-hidden="true"/></FlipLabel></Link></>}<button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
+      <div className="header-actions"><SiteSearch />{me.signedIn?<Link href="/member" className="header-greeting" aria-label={`Hi ${me.firstName}. Open your member portal`}><span className="header-avatar" aria-hidden="true">{initial}</span><span>Hi {me.firstName}</span><ArrowUpRight size={14} aria-hidden="true"/></Link>:<><Link href="/login" className="button button-light header-login flip-host"><FlipLabel><LogIn size={15} aria-hidden="true"/>Log in</FlipLabel></Link><Link href="/join" className="button button-red header-join flip-host"><FlipLabel><span className="join-long">Join the Circle</span><span className="join-short">Join</span><ArrowUpRight size={15} aria-hidden="true"/></FlipLabel></Link></>}<button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
     </div></header>
     {open && <div className="mobile-nav"><nav aria-label="Mobile navigation">
       {NAV_MENUS.map((menu) => (
