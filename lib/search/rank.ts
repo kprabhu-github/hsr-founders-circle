@@ -69,6 +69,40 @@ const KIND_BOOST: Record<SearchKind, number> = {
   page: 6, tool: 5, program: 4, circle: 3, scheme: 2, article: 2, template: 2, event: 1, funder: 0,
 };
 
+/** True when a and b are within `max` edits (insert, delete, substitute, swap). Bounded, so cheap. */
+export function withinEdits(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur.push(v);
+      rowMin = Math.min(rowMin, v);
+    }
+    if (rowMin > max) return false;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+
+/** Allowed typos: none for short words, one from 4 letters, two from 8. */
+const typoBudget = (len: number) => (len >= 8 ? 2 : len >= 4 ? 1 : 0);
+
+/** Typo-tolerant match: whole word, or (for the word still being typed) the start of a word. */
+function fuzzyHit(words: string[], t: string, prefix: boolean): boolean {
+  const max = typoBudget(t.length);
+  if (!max) return false;
+  return words.some((w) => withinEdits(t, w, max)
+    // Still typing: compare with the start of the word, allowing for one letter missed so far.
+    || (prefix && w.length > t.length && (withinEdits(t, w.slice(0, t.length), max) || withinEdits(t, w.slice(0, t.length + 1), max))));
+}
+
 /** Score one query token against an entry, or 0 when it doesn't match at all. */
 function tokenScore(e: IndexedEntry, token: string, isLast: boolean): number {
   const variants = [token, ...(SYNONYMS[token] ?? [])];
@@ -83,6 +117,8 @@ function tokenScore(e: IndexedEntry, token: string, isLast: boolean): number {
     else if (e.keywordWords.some((w) => w === t)) s = 14;
     else if (e.keywordWords.some(prefixOk)) s = 10;
     else if (t.length >= 3 && e.normDescription.includes(t)) s = 6;
+    else if (t === token && fuzzyHit(e.titleWords, t, isLast)) s = 12; // typo in a title word
+    else if (t === token && fuzzyHit(e.keywordWords, t, false)) s = 5; // keywords: whole words only, to keep noise down
     best = Math.max(best, s * synonymPenalty);
   }
   return best;
