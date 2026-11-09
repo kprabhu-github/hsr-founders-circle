@@ -7,6 +7,7 @@ import { AlreadyOpenNotice, MentorshipRequestForm } from "@/components/MentorFor
 import MentorshipSignIn from "@/components/MentorshipSignIn";
 import { getCurrentMember } from "@/lib/auth/session";
 import { findOpenMentorshipRequest } from "@/lib/mentorship";
+import Illustration from "@/components/Illustration";
 
 // Per-member content (sign-in state, open application): never cache.
 export const dynamic = "force-dynamic";
@@ -47,7 +48,7 @@ export default function GetAMentorPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">MENTORSHIP · GET A MENTOR</span>
           <h1>Stuck on something? <span>Talk to someone who&rsquo;s been there.</span></h1>
           <p>Tell the Circle what you&rsquo;re working through. Organizers will find a mentor or a Founder Hot Seat that fits — and nothing is shared without your say-so.</p>
@@ -55,6 +56,7 @@ export default function GetAMentorPage() {
             <a href="#ask" className="button button-red">Ask for a mentor <ArrowUpRight size={16} aria-hidden="true" /></a>
             <Link href="/mentorship/become-a-mentor" className="button button-light">Want to mentor instead?</Link>
           </div>
+          <Illustration name="videoCall" className="heading-art" />
         </div>
       </div>
 

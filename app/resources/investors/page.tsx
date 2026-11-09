@@ -37,6 +37,7 @@ export default function InvestorsPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="pitch"
         current={PATH}
         eyebrow="RESOURCES · INVESTORS"
         title={<>Prepare <span>before you pitch.</span></>}

@@ -8,6 +8,7 @@ import {
   DPIIT_ELIGIBILITY, DPIIT_LINKS, FUNDING_SCHEMES, GUIDE_LAST_CHECKED, KARNATAKA, NETWORKS,
   OFFICIAL_BENEFITS_PLAYBOOK, RECOGNITION_BENEFITS, type GuideLink,
 } from "@/lib/government-support";
+import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = {
   title: "Government Support for Founders",
@@ -60,10 +61,11 @@ export default function GovernmentSupportPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">FOUNDER GUIDE · GOVERNMENT SUPPORT</span>
           <h1>Government support, <span>in plain language.</span></h1>
           <p>What Startup India recognition is, what it can unlock, and which schemes, mentors and state programmes are worth knowing about — with a link to the official source for every detail.</p>
+          <Illustration name="documents" className="heading-art" />
         </div>
         <div className="guide-notice" role="note">
           <Info size={18} aria-hidden="true" />

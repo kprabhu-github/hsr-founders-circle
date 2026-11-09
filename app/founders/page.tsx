@@ -84,6 +84,7 @@ export default function FoundersPage() {
         </div>
         <EmptyState
           Icon={UsersRound}
+          art="circle"
           title="The member directory is opening soon."
           body="Join now and get verified, so you're among the first founders others can find."
           actionHref="/join"

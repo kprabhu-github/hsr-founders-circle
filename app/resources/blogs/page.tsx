@@ -38,6 +38,7 @@ export default function BlogsPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="writing"
         current={PATH}
         eyebrow="RESOURCES · FOUNDER BLOGS"
         title={<>Ideas tested <span>in the real world.</span></>}

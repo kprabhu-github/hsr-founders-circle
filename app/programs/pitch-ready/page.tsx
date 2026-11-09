@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { PITCH_READY, STATUS_LABELS } from "@/lib/circles";
+import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = {
   title: "Pitch Ready",
@@ -29,7 +30,7 @@ export default function PitchReadyPage() {
           <Link href="/programs">Programs</Link><ChevronRight size={13} aria-hidden="true" />
           <span aria-current="page">Pitch Ready</span>
         </nav>
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="get-badge"><Clock3 size={12} aria-hidden="true" /> {STATUS_LABELS[PITCH_READY.status]} · not yet running</span>
           <h1>Apply with <span>a second pair of eyes.</span></h1>
           <p>Pitch Ready is a planned peer program for founders applying to accelerators or raising a first round. Members who&rsquo;ve been through it review your application, run a mock pitch and tell you what an investor will ask.</p>
@@ -37,6 +38,7 @@ export default function PitchReadyPage() {
             <Link href="/resources/investors" className="button button-red">Investor readiness, available now <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link href="/mentorship/get-a-mentor" className="button button-light">Get a mentor</Link>
           </div>
+          <Illustration name="pitch" className="heading-art" />
         </div>
       </div>
 

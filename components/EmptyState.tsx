@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
+import Illustration, { type IllustrationName } from "@/components/Illustration";
 
 interface EmptyStateProps {
   Icon: LucideIcon;
+  /** Optional line illustration shown instead of the icon. */
+  art?: IllustrationName;
   title: string;
   body: string;
   actionHref?: string;
@@ -11,10 +14,10 @@ interface EmptyStateProps {
 }
 
 /** Honest "not here yet" panel used on the live site instead of placeholder content. */
-export default function EmptyState({ Icon, title, body, actionHref, actionLabel }: EmptyStateProps) {
+export default function EmptyState({ Icon, art, title, body, actionHref, actionLabel }: EmptyStateProps) {
   return (
     <div className="empty-state">
-      <span className="empty-state-icon"><Icon size={26} aria-hidden="true" /></span>
+      {art ? <Illustration name={art} className="empty-state-art" /> : <span className="empty-state-icon"><Icon size={26} aria-hidden="true" /></span>}
       <h2>{title}</h2>
       <p>{body}</p>
       {actionHref && actionLabel && (

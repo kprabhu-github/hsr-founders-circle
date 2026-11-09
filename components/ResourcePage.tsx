@@ -5,6 +5,7 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ResourceSubmissionForm from "@/components/ResourceSubmissionForm";
 import { getCurrentMember } from "@/lib/auth/session";
 import type { SubmissionKind } from "@/lib/resource-submissions-options";
+import Illustration, { type IllustrationName } from "@/components/Illustration";
 
 export const RESOURCE_NAV = [
   { href: "/resources", label: "Overview" },
@@ -20,8 +21,8 @@ export const RESOURCE_NAV = [
 ] as const;
 
 /** Breadcrumb + page heading + resource sub-navigation, shared by every Resources page. */
-export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref = "#contribute" }: {
-  current: string; eyebrow: string; title: ReactNode; intro: string; ctaLabel?: string; ctaHref?: string;
+export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref = "#contribute", art }: {
+  current: string; eyebrow: string; title: ReactNode; intro: string; ctaLabel?: string; ctaHref?: string; art?: IllustrationName;
 }) {
   const label = RESOURCE_NAV.find((n) => n.href === current)?.label ?? "";
   return (
@@ -31,11 +32,12 @@ export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref
         <Link href="/resources">Resources</Link><ChevronRight size={13} aria-hidden="true" />
         <span aria-current="page">{label}</span>
       </nav>
-      <div className="page-heading resource-heading">
+      <div className={`page-heading resource-heading${art ? " has-art" : ""}`}>
         <span className="eyebrow">{eyebrow}</span>
         <h1>{title}</h1>
         <p>{intro}</p>
         {ctaLabel && <a href={ctaHref} className="button button-red">{ctaLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+        {art && <Illustration name={art} className="heading-art" />}
       </div>
       <nav className="resource-subnav" aria-label="Resource pages">
         {RESOURCE_NAV.map((item) => (

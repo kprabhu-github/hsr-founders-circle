@@ -16,6 +16,7 @@ export default function TemplatesPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="documents"
         current="/resources/templates"
         eyebrow="FOUNDER TEMPLATES"
         title={<>Start from a draft, <span>not a blank page.</span></>}

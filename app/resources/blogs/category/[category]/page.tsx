@@ -53,6 +53,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
           ) : (
             <EmptyState
               Icon={Icon}
+              art="writing"
               title={`No ${info.label.toLowerCase()} published yet`}
               body="Stories appear here once their authors have approved them. If you've lived one, an editor can help you write it."
               actionHref={`${BLOG_PATH}#contribute`}

@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   filterEvents, formatDay, formatMonth, groupByDate, isValidDate, istNowKey, monthOf, shiftMonth, splitByPeriod,
   type MonthRef, type Period,
 } from "@/lib/events/calendar";
 import { EVENT_CATEGORIES, type CircleEvent, type EventCategory } from "@/lib/events/types";
+import Illustration from "@/components/Illustration";
 import EventTimeline from "./EventTimeline";
 import MonthCalendar from "./MonthCalendar";
 
@@ -99,7 +100,7 @@ export default function EventCalendar({ events, initialNowKey }: Props) {
           <EventTimeline groups={groups} isPast={view.period === "past"} />
         ) : (
           <div className="ecal-empty">
-            <CalendarDays size={30} aria-hidden="true" />
+            <Illustration name="calendar" className="ecal-empty-art" />
             {isFiltered ? (
               <>
                 <strong>No events match these filters</strong>

@@ -5,6 +5,7 @@ import { LockKeyhole } from "lucide-react";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { hasSession } from "@/lib/auth/session";
 import { safeRedirectPath } from "@/lib/auth/safe-redirect";
+import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -34,6 +35,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <div className="join-page">
       <div className="join-form-wrap login-wrap">
         <div className="join-intro">
+          <Illustration name="wave" className="intro-art" />
           <span className="eyebrow"><span className="short-red-line" />Member sign in</span>
           <h1 className="display-title">Welcome back to <em>the Circle.</em></h1>
           <p className="form-subtitle">Sign in to open your member workspace.</p>

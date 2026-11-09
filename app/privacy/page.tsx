@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, hasContact } from "@/lib/community";
+import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = { title: "Privacy & your data" };
 
@@ -12,6 +13,7 @@ export default function PrivacyPage() {
   return (
     <div className="page-shell">
       <div className="container privacy-page">
+        <Illustration name="shield" className="intro-art" />
         <span className="eyebrow"><span className="short-red-line" />PRIVACY &amp; YOUR DATA</span>
         <h1 className="display-title">Your information, <em>handled with care.</em></h1>
         <p className="privacy-lede">

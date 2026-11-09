@@ -4,6 +4,7 @@ import { CalendarDays, Handshake, MessageSquare, UsersRound } from "lucide-react
 import CircleCards from "@/components/CircleCards";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { circles } from "@/lib/circles";
+import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = {
   title: "Founder Circles",
@@ -28,10 +29,11 @@ export default function CirclesPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">FOUNDER CIRCLES</span>
           <h1>Your sector. <span>Your people.</span></h1>
           <p>Circles are small peer groups for founders building in the same space. They&rsquo;re planned with members, and each opens once it has a host. Until then, every Circle below is marked as planned.</p>
+          <Illustration name="circle" className="heading-art" />
         </div>
         <CircleCards items={circles} />
         <div className="notice-box">Circle names, hosts and launch order are still being decided with BLR Founders leadership and members. Don&rsquo;t see your sector? <Link href="/join">Join</Link> and tell an organizer.</div>

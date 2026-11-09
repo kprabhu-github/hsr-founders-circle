@@ -29,6 +29,7 @@ export default function StartupNewsPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
+        art="news"
         current={PATH}
         eyebrow="RESOURCES · STARTUP NEWS"
         title={<>The signal <span>behind the headlines.</span></>}
