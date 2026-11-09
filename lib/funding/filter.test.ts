@@ -46,8 +46,11 @@ test("sorting puts closing soon first and closed last", () => {
 });
 
 test("sector options are ordered by use, related funders share traits", () => {
-  assert.deepEqual(sectorOptions(ALL), ["Fintech", "SaaS"], "ties sort A–Z");
-  assert.deepEqual(sectorOptions([...ALL, f({ slug: "e", sectors: ["SaaS"] })]), ["SaaS", "Fintech"], "more used first");
+  assert.deepEqual(sectorOptions(ALL, 1), ["Fintech", "SaaS"], "ties sort A–Z");
+  assert.deepEqual(sectorOptions([...ALL, f({ slug: "e", sectors: ["SaaS"] })], 1), ["SaaS", "Fintech"], "more used first");
+  const many = [...ALL, f({ slug: "e", sectors: ["SaaS"] }), f({ slug: "g", sectors: ["SaaS"] })];
+  assert.ok(sectorOptions(many).includes("SaaS"), "kept when 3+ funders share it");
+  assert.ok(!sectorOptions(many).includes("Fintech"), "rare sectors left to search");
   assert.equal(relatedFunders(ALL[1], ALL)[0].slug, "a");
   assert.ok(!relatedFunders(ALL[1], ALL).some((x) => x.slug === "b"));
 });

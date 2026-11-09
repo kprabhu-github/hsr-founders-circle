@@ -1,7 +1,7 @@
 // Funding directory types. Every entry comes from the funder's own official page and
 // states only what that page states; anything unpublished stays null or empty.
 
-export type FunderType = "vc" | "angel" | "accelerator" | "incubator" | "government" | "corporate";
+export type FunderType = "vc" | "angel" | "accelerator" | "incubator" | "government" | "corporate" | "foundation";
 export type Stage = "idea" | "pre-seed" | "seed" | "series-a" | "growth";
 export type Offer = "equity" | "grant" | "debt" | "credits" | "mixed";
 export type Applications = "rolling" | "cohort" | "closed" | "unknown";
@@ -27,7 +27,7 @@ export interface Funder {
 }
 
 export const TYPE_LABELS: Record<FunderType, string> = {
-  vc: "VC fund", angel: "Angel network", accelerator: "Accelerator", incubator: "Incubator", government: "Government", corporate: "Corporate programme",
+  vc: "VC fund", angel: "Angel network", accelerator: "Accelerator", incubator: "Incubator", government: "Government", corporate: "Corporate programme", foundation: "Foundation",
 };
 
 export const STAGE_LABELS: Record<Stage, string> = {

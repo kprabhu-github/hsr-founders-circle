@@ -1214,3 +1214,5 @@ a.thread-title:hover,a.thread-title:focus-visible{color:var(--red-dark);text-dec
 @media(max-width:1024px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-article-layout{grid-template-columns:1fr;gap:8px}.blog-article-aside{position:static;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding-bottom:26px;border-bottom:1px solid var(--line)}}
 @media(max-width:640px){.blog-grid{grid-template-columns:1fr}.blog-card{padding:20px}.blog-lead{font-size:17px}.blog-body{font-size:16px}.blog-category-heading h1{gap:12px}.blog-category-icon{width:46px;height:46px}.blog-article .breadcrumb [aria-current=page]{max-width:20ch}}
 @media(prefers-reduced-motion:reduce){.blog-card,.blog-card-arrow,.blog-cat-nav a,.blog-toc a{transition:none}.blog-card:hover,.blog-card:focus-within{transform:none}.blog-card:hover .blog-card-arrow{transform:none}}
+.funding-more{display:flex;justify-content:center;margin:28px 0 8px}
+.funding-more .button span{color:var(--muted);font-weight:700}

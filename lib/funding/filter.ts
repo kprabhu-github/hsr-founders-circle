@@ -77,10 +77,14 @@ export function closingSoon(funders: Funder[], today: Date): Funder[] {
 }
 
 /** Sectors used in the data, most common first, for the filter menu. */
-export function sectorOptions(funders: Funder[]): string[] {
+/** Sectors shared by at least `minCount` funders, most common first. Rarer sectors are still found by search. */
+export function sectorOptions(funders: Funder[], minCount = 3): string[] {
   const counts = new Map<string, number>();
   for (const f of funders) for (const s of f.sectors) counts.set(s, (counts.get(s) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([s]) => s);
+  return [...counts.entries()]
+    .filter(([, n]) => n >= minCount)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([s]) => s);
 }
 
 /** Up to `limit` funders sharing type or stage with `f`, most overlap first. */
