@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { contact, hasContact } from "@/lib/community";
@@ -9,7 +10,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          <span className="brand-wordmark footer-wordmark"><span className="brand-accent">BLR</span> Founders</span>
+          <Image className="footer-logo" src="/brand/founder-circle-logo.png" alt="Founder Circle" width={480} height={160} sizes="168px" />
           <p>Good founders. Better together.</p>
           <span>From Bengaluru, building meaningful founder connections across India.</span>
           {hasContact() && (
