@@ -14,6 +14,7 @@ import { NAV_MENUS, activeItemHref } from "@/components/nav-config";
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
   const me = useSignedInMember(pathname);
   const current = activeItemHref(pathname);
   const initial = me.firstName?.charAt(0).toUpperCase() ?? "";
@@ -21,10 +22,10 @@ export default function Header() {
     <div className="announcement-bar">
       <div className="container announcement-content"><span><span className="live-dot"/>Bengaluru-born founder community</span><span className="announcement-right"><UsersRound size={13}/> A vision of 10,000 verified and engaged founders across India</span></div>
     </div>
-    <header className="site-header"><div className="container header-inner">
+    <header className={`site-header${searching ? " is-searching" : ""}`}><div className="container header-inner">
       <Link href="/" className="brand-link brand-wordmark" aria-label="BLR Founders homepage" onClick={() => setOpen(false)}><span className="brand-accent">BLR</span> Founders</Link>
       <HeaderNav pathname={pathname} />
-      <div className="header-actions"><SiteSearch />{me.signedIn?<Link href="/member" className="header-greeting" aria-label={`Hi ${me.firstName}. Open your member portal`}><span className="header-avatar" aria-hidden="true">{initial}</span><span>Hi {me.firstName}</span><ArrowUpRight size={14} aria-hidden="true"/></Link>:<><Link href="/login" className="button button-light header-login flip-host"><FlipLabel><LogIn size={15} aria-hidden="true"/>Log in</FlipLabel></Link><Link href="/join" className="button button-red header-join flip-host"><FlipLabel><span className="join-long">Join the Circle</span><span className="join-short">Join</span><ArrowUpRight size={15} aria-hidden="true"/></FlipLabel></Link></>}<button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
+      <div className="header-actions"><SiteSearch open={searching} onOpenChange={(v) => { setSearching(v); if (v) setOpen(false); }} />{me.signedIn?<Link href="/member" className="header-greeting" aria-label={`Hi ${me.firstName}. Open your member portal`}><span className="header-avatar" aria-hidden="true">{initial}</span><span>Hi {me.firstName}</span><ArrowUpRight size={14} aria-hidden="true"/></Link>:<><Link href="/login" className="button button-light header-login flip-host"><FlipLabel><LogIn size={15} aria-hidden="true"/>Log in</FlipLabel></Link><Link href="/join" className="button button-red header-join flip-host"><FlipLabel><span className="join-long">Join the Circle</span><span className="join-short">Join</span><ArrowUpRight size={15} aria-hidden="true"/></FlipLabel></Link></>}<button className="menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={23}/>:<Menu size={23}/>}</button></div>
     </div></header>
     {open && <div className="mobile-nav"><nav aria-label="Mobile navigation">
       {NAV_MENUS.map((menu) => (

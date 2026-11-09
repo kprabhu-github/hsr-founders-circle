@@ -5,7 +5,7 @@ import { KIND_SHORT_LABEL, MAX_QUERY_LENGTH, search } from "@/lib/search/rank";
 // Public, read-only search over the site's own content. No personal data goes in or out.
 
 const DEFAULT_LIMIT = 8;
-const MAX_LIMIT = 30;
+const MAX_LIMIT = 30; // the header asks for 24 and groups them by kind
 
 export function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
