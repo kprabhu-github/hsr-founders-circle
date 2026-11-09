@@ -56,6 +56,7 @@ export const NAV_MENUS: NavMenu[] = [
       items: [
         { href: "/events", label: "Events", hint: "Gatherings and how they work", Icon: CalendarDays },
         { href: "/programs", label: "Programs", hint: "Breakfasts, Hot Seats and After Hours", Icon: Repeat },
+        { href: "/programs/circle-connect", label: "Circle Connect", hint: "Pilot: find your next customer conversation", Icon: Handshake },
         { href: "/programs/pitch-ready", label: "Pitch Ready", hint: "Planned: accelerator application prep", Icon: Rocket },
         { href: "/gallery", label: "Gallery", hint: "The look and feel of gatherings", Icon: Images },
       ],

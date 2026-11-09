@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock3, HeartHandshake, PartyPopper, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, Handshake, HeartHandshake, PartyPopper, ShieldCheck } from "lucide-react";
 import type { CurrentMember, MemberStatus } from "@/lib/auth/session";
 import MemberHero from "@/components/MemberHero";
 import MemberProfileCard from "@/components/MemberProfileCard";
@@ -43,6 +43,14 @@ export default function MemberWelcome({ member }: MemberWelcomeProps) {
           <h2 id="my-profile-heading">My profile</h2>
           <MemberProfileCard fullName={member.fullName} memberSince={member.memberSince.toISOString()} chapterName={member.chapterName} status={member.status} />
         </section>
+        <Link href="/member/customer-growth" className="featured-guide cc-portal-link">
+          <span className="featured-guide-icon"><Handshake size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>Circle Connect · pilot</strong>
+            <span>Find your next customer conversation: a short assessment, practical next steps and consent-first introductions.</span>
+          </span>
+          <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
         <div className="values-grid">
           <article>
             <ShieldCheck size={27} aria-hidden="true" />
