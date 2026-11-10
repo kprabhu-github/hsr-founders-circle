@@ -55,7 +55,7 @@ export default function Footer() {
           )}
         </div>
       </div>
-      <div className="container footer-wordmark" aria-hidden="true">FOUNDER CIRCLE</div>
+      <div className="container footer-wordmark" aria-hidden="true"><span>FOUNDER CIRCLE</span></div>
       <div className="container footer-bottom">
         <span>© {year} Founder Circle</span>
         <span>
