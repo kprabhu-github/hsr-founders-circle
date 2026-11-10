@@ -36,7 +36,7 @@ export default function AboutPage() {
         <div className="page-heading">
           <span className="eyebrow">OUR STORY</span>
           <h1>Built for founders.<br /><span>Built around trust.</span></h1>
-          <p>Founders Circle is a Bengaluru-rooted community growing toward an India-wide network of 10,000 verified, engaged founders.</p>
+          <p>Founder Circle is a Bengaluru-rooted community growing toward an India-wide network of 10,000 verified, engaged founders.</p>
         </div>
         <div className="about-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,7 +102,7 @@ export default function AboutPage() {
         title={<>About <span className="text-red">the Circle.</span></>}
         items={[
           { q: "Is it only for founders in HSR Layout?", a: "No. The Circle started in HSR Layout, Bengaluru, and is open to founders across the city — with chapters in other cities planned over time." },
-          { q: "Is this the same as HSR Founders Club?", a: "No. Founders Circle is a separate community with its own membership, verification and organizers." },
+          { q: "Is this the same as HSR Founders Club?", a: "No. Founder Circle is a separate community with its own membership, verification and organizers." },
           { q: "How is the Circle different from a WhatsApp group?", a: "Groups are great for quick questions but noisy for everything else. The Circle adds verified profiles, small gatherings and consent-based introductions, so the right people find each other without the noise." },
           { q: "How can I help organize or host?", a: <>Join the Circle and tell an organizer what you&rsquo;d like to do — host a breakfast, run a hot seat, mentor or help with a chapter. <Link href="/join">Join here</Link>.</> },
         ]}

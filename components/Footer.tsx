@@ -10,11 +10,11 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          <Image className="footer-logo" src="/brand/founder-circle-logo.png" alt="Founders Circle" width={480} height={160} sizes="168px" />
+          <Image className="footer-logo" src="/brand/founder-circle-logo.png" alt="Founder Circle" width={480} height={160} sizes="168px" />
           <p>Good founders. Better together.</p>
           <span>From Bengaluru, building meaningful founder connections across India.</span>
           {hasContact() && (
-            <div className="footer-contact" aria-label="Contact Founders Circle">
+            <div className="footer-contact" aria-label="Contact Founder Circle">
               {contact.email && <a href={`mailto:${contact.email}`}><Mail size={16} aria-hidden="true" />{contact.email}</a>}
               {contact.whatsappUrl && <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>}
               {contact.linkedinUrl && <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer"><Linkedin size={16} aria-hidden="true" />LinkedIn</a>}
@@ -55,9 +55,9 @@ export default function Footer() {
           )}
         </div>
       </div>
-      <div className="container footer-wordmark" aria-hidden="true">FOUNDERS CIRCLE</div>
+      <div className="container footer-wordmark" aria-hidden="true">FOUNDER CIRCLE</div>
       <div className="container footer-bottom">
-        <span>© {year} Founders Circle</span>
+        <span>© {year} Founder Circle</span>
         <span>
           {isPreviewMode ? "Preview build · concept imagery and quotes are placeholders" : "Made with care for founders in Bengaluru"}
         </span>

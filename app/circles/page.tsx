@@ -8,7 +8,7 @@ import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = {
   title: "Founder Circles",
-  description: "Small sector peer groups inside Founders Circle: SaaS & AI, D2C, deeptech, bootstrapped, women founders and services. Planned with members.",
+  description: "Small sector peer groups inside Founder Circle: SaaS & AI, D2C, deeptech, bootstrapped, women founders and services. Planned with members.",
 };
 
 const WHY = [
@@ -19,7 +19,7 @@ const WHY = [
 ];
 
 const HOW = [
-  { title: "Join Founders Circle", body: "Circles are part of the free community. Create your member account first." },
+  { title: "Join Founder Circle", body: "Circles are part of the free community. Create your member account first." },
   { title: "Tell us your sector", body: "Your profile says what you're building, so we know where demand is." },
   { title: "Circles open when there's a host", body: "Each Circle launches once a member founder agrees to host and enough people are interested." },
   { title: "Meet, share, follow up", body: "Regular small-group sessions, plus introductions between meetings when they're useful." },
@@ -36,7 +36,7 @@ export default function CirclesPage() {
           <Illustration name="circle" className="heading-art" />
         </div>
         <CircleCards items={circles} />
-        <div className="notice-box">Circle names, hosts and launch order are still being decided with Founders Circle leadership and members. Don&rsquo;t see your sector? <Link href="/join">Join</Link> and tell an organizer.</div>
+        <div className="notice-box">Circle names, hosts and launch order are still being decided with Founder Circle leadership and members. Don&rsquo;t see your sector? <Link href="/join">Join</Link> and tell an organizer.</div>
       </div>
 
       <FeatureSection

@@ -9,7 +9,7 @@ import Illustration from "@/components/Illustration";
 
 export const metadata: Metadata = {
   title: "Pitch Ready",
-  description: "A planned Founders Circle program: peer application reviews, mock pitches and weekly working sessions for founders applying to accelerators or raising a first round.",
+  description: "A planned Founder Circle program: peer application reviews, mock pitches and weekly working sessions for founders applying to accelerators or raising a first round.",
 };
 
 const TRACK_ICONS = [ClipboardCheck, Mic, Presentation, BookOpen];

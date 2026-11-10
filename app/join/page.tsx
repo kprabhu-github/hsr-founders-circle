@@ -44,7 +44,7 @@ export default async function JoinPage() {
             <span>We only receive your name, email and profile photo from Google. Your contact details are never shown publicly. <Link href="/privacy" className="inline-link">How we handle your data</Link></span>
           </div>
           <p className="form-subtitle login-foot">
-            Already in the Founders Circle WhatsApp community? Join here the same way. Already a member? <Link href="/login" className="inline-link">Sign in</Link>
+            Already in the Founder Circle WhatsApp community? Join here the same way. Already a member? <Link href="/login" className="inline-link">Sign in</Link>
           </p>
         </div>
       </div>

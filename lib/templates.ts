@@ -1,4 +1,4 @@
-// Founder templates shown on /resources/templates. Plain text, written by the Founders Circle
+// Founder templates shown on /resources/templates. Plain text, written by the Founder Circle
 // team, so members can copy and adapt them. Keep them short and practical; anything that
 // touches law or tax must say to confirm with a professional.
 

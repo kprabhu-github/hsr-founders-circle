@@ -110,7 +110,7 @@ export function HomeFaq() {
 
   const items = [
     {
-      q: "Who can join Founders Circle?",
+      q: "Who can join Founder Circle?",
       a: <>Founders and co-founders, people about to start something, and operators or mentors who want to help. The community is open; verified founder status is a separate, free review.</>,
     },
     {

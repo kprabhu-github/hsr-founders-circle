@@ -70,7 +70,7 @@ export default function GovernmentSupportPage() {
         <div className="guide-notice" role="note">
           <Info size={18} aria-hidden="true" />
           <span>
-            <strong>Independent guide.</strong> Founders Circle is a founder community and is not affiliated with Startup India, DPIIT or the Government of India. Rules and schemes change — always confirm on the official pages before you apply.{" "}
+            <strong>Independent guide.</strong> Founder Circle is a founder community and is not affiliated with Startup India, DPIIT or the Government of India. Rules and schemes change — always confirm on the official pages before you apply.{" "}
             <span className="guide-checked"><CalendarCheck size={14} aria-hidden="true" /> Links last checked {GUIDE_LAST_CHECKED}</span>
           </span>
         </div>
@@ -171,7 +171,7 @@ export default function GovernmentSupportPage() {
         title={<>Common <span className="text-red">questions.</span></>}
         items={[
           { q: "Do I need DPIIT recognition to join the Circle?", a: "No. The Circle is open to founders whether or not they're recognised. Recognition can simply help as evidence during founder verification." },
-          { q: "Is Founders Circle part of Startup India?", a: "No. We're an independent founder community. This page is a plain-language summary that links to the official sources." },
+          { q: "Is Founder Circle part of Startup India?", a: "No. We're an independent founder community. This page is a plain-language summary that links to the official sources." },
           { q: "Can the Circle apply for recognition or a scheme for me?", a: "No — applications are made by founders on the official portals. What the Circle can do is connect you with members who have been through it." },
           { q: "How up to date is this guide?", a: <>Every link was last checked on {GUIDE_LAST_CHECKED}. Limits and schemes change, so the official page is always the final word. Spot something out of date? Tell an organizer.</> },
         ]}
