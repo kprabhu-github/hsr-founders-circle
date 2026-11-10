@@ -7,6 +7,16 @@ For the full long-term plan see [docs/ROADMAP.md](docs/ROADMAP.md); for QA steps
 
 ---
 
+## 0. Live site blockers (11 Nov 2026), details and fixes in [error.md](error.md)
+
+The events and AI release is pushed to `main` (`a826ab0`) but isn't live yet.
+- [ ] **Deploy the new release on Hostinger.** No new build is live: `/llms.txt`, `/events.ics` and `/ask` return 404. Check hPanel → Deployments for `a826ab0` (redeploy, or turn on auto-deploy, or send the build error).
+- [ ] **Apply migrations 006 to 010 on the live database.** `/api/health` still shows `"migrations":5`. Run `db/phpmyadmin-apply-006-010.sql` in phpMyAdmin with the database from the app's `DB_NAME` selected. Do this before the redeploy.
+- [ ] **Fix Google sign-in on the live site.** `/api/health` shows `"googleSignIn": false`: set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET` (and `NEXTAUTH_URL`) in hPanel.
+- [ ] **Fix remote database access from the dev machine.** The connection is refused even with the address allowed; the password in `.env.hostinger` is probably out of date. Needed for `npm run hostinger:migrate` and admin scripts.
+
+---
+
 ## 1. Decisions needed from leadership
 
 - [ ] **Which Founder Circles launch first, and who hosts each.** Proposed: SaaS & AI, D2C & Consumer, Deeptech & Hardware, Bootstrapped, Women Founders, Services & Agencies. Data lives in `lib/circles.ts`. Change `status` from `"planned"` only when a Circle has a host and a first date.
@@ -15,6 +25,7 @@ For the full long-term plan see [docs/ROADMAP.md](docs/ROADMAP.md); for QA steps
 - [ ] **Premium plan.** ₹2,999/year is still a pricing hypothesis. Since 10 Nov 2026 the Founder Premium card shows on the live home page, labelled "Paid plan · pricing not final" with a "Register interest" button and no payment. Approve the price and benefits, or ask to hide the card again.
 - [ ] **What counts as a "verified founder"**, and what proof is proportionate.
 - [x] ~~**Brand name.**~~ Confirmed as **Founder Circle** (singular) on 10 Nov 2026; all site copy now uses it.
+- [ ] **Review the Founder Journey copy** (`lib/journey/stages.ts`): 7 stages and their checklists, written by the site team on 11 Nov 2026. Approve or edit, then update `JOURNEY_LAST_REVIEWED`. Built on branch `feat/founder-journey`; plan and Phase 2 in [tasks/founder-journey.md](tasks/founder-journey.md).
 - [ ] **Update the docs to the new name.** `CLAUDE.md`, `README.md` and `docs/*` still say "HSR Founders Circle" or "BLR Founders".
 
 ## 2. Real content to collect (each section stays hidden until filled)
