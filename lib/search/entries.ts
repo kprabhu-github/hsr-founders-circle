@@ -7,7 +7,7 @@ import { FUNDERS } from "../funding/directory.ts";
 import { TYPE_LABELS, STAGE_LABELS } from "../funding/types.ts";
 import { SITE_POSTS } from "../blog/site.ts";
 import { SITE_EVENTS } from "../events/site.ts";
-import { EVENT_CATEGORIES } from "../events/types.ts";
+import { EVENT_CATEGORIES, type CircleEvent } from "../events/types.ts";
 import { templates } from "../templates.ts";
 import { circles } from "../circles.ts";
 import { programs } from "../content.ts";
@@ -23,6 +23,17 @@ const EXTRA_PAGES: SearchEntry[] = [
   { kind: "page", title: "Circle Connect", href: "/programs/circle-connect", description: "Find your next customer conversation: guidance and consent-first introductions.", keywords: "customers sales introductions intro gtm go to market first customers buyers" },
   { kind: "page", title: "Privacy", href: "/privacy", description: "How we handle your data.", keywords: "privacy data dpdp consent" },
 ];
+
+/** Search entries for events; database events link to their own page. */
+export function eventEntries(events: readonly CircleEvent[]): SearchEntry[] {
+  return events.map((e) => ({
+    kind: "event",
+    title: e.cancelled ? `${e.title} (cancelled)` : e.title,
+    href: e.hasPage ? `/events/${e.slug}` : "/events",
+    description: e.summary,
+    keywords: `${EVENT_CATEGORIES[e.category]} ${e.area} ${e.date}`,
+  }));
+}
 
 function build(): IndexedEntry[] {
   const seen = new Set<string>();
@@ -52,9 +63,7 @@ function build(): IndexedEntry[] {
   for (const p of SITE_POSTS) {
     add({ kind: "article", title: p.title, href: `/resources/blogs/${p.slug}`, description: p.summary, keywords: `${p.tags.join(" ")} ${p.category} blog` });
   }
-  for (const e of SITE_EVENTS) {
-    add({ kind: "event", title: e.title, href: "/events", description: e.summary, keywords: `${EVENT_CATEGORIES[e.category]} ${e.area} ${e.date}` });
-  }
+  eventEntries(SITE_EVENTS).forEach(add);
   // Same rule as /programs: unlaunched programs only appear in preview mode.
   for (const p of programs.filter((x) => isPreviewMode || x.launch)) {
     add({ kind: "program", title: p.name, href: `/programs#${p.slug}`, description: p.description, keywords: `${p.category} ${p.format}` });

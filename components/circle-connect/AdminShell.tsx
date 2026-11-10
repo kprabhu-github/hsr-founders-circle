@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 
-export default function AdminShell({ crumbs, title, intro, children }: { crumbs: { href?: string; label: string }[]; title: string; intro?: ReactNode; children: ReactNode }) {
+export default function AdminShell({ crumbs, title, intro, eyebrow = "CIRCLE CONNECT · OPERATIONS", children }: { crumbs: { href?: string; label: string }[]; title: string; intro?: ReactNode; eyebrow?: string; children: ReactNode }) {
   return (
     <div className="page-shell cc-shell cc-admin">
       <div className="container">
@@ -13,7 +13,7 @@ export default function AdminShell({ crumbs, title, intro, children }: { crumbs:
           ))}
         </nav>
         <header className="cc-header">
-          <span className="eyebrow">CIRCLE CONNECT · OPERATIONS</span>
+          <span className="eyebrow">{eyebrow}</span>
           <h1>{title}</h1>
           {intro && <p>{intro}</p>}
         </header>

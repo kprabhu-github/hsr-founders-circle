@@ -4,6 +4,7 @@ import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { getDb } from "../db.ts";
+import { cleanUp } from "../testing/cleanup.ts";
 import { upsertGoogleMember } from "../members.ts";
 import { getMemberAccess, grantPremium, revokePremium } from "../plans.ts";
 import { clearFacetCache, getFacets, getStartup, listStartups, requestChange, setStartupVisibility } from "./directory.ts";
@@ -33,23 +34,24 @@ async function member(key: string): Promise<string> {
 describe("startup directory (database)", { skip: !hasDb && "DB_* settings not configured" }, () => {
   after(async () => {
     const db = getDb();
-    const [ids] = await db.query<import("mysql2").RowDataPacket[]>("SELECT id FROM startups WHERE name_key LIKE ?", [`${RUN}%`]);
-    const startupIds = ids.map((r) => r.id as string);
-    if (startupIds.length) {
-      const s = startupIds.map(() => "?").join(",");
-      await db.query(`DELETE FROM startup_change_requests WHERE startup_id IN (${s})`, startupIds);
-      await db.query(`DELETE FROM audit_events WHERE entity_id IN (${s})`, startupIds);
-      await db.query(`DELETE FROM startups WHERE id IN (${s})`, startupIds); // founders cascade
-    }
-    if (batchIds.length) await db.query(`DELETE FROM startup_import_batches WHERE id IN (${batchIds.map(() => "?").join(",")})`, batchIds);
-    if (memberIds.length) {
-      const m = memberIds.map(() => "?").join(",");
-      await db.query(`DELETE FROM audit_events WHERE actor_id IN (${m}) OR entity_id IN (${m})`, [...memberIds, ...memberIds]);
-      await db.query(`DELETE FROM member_plans WHERE member_id IN (${m})`, memberIds);
-      await db.query(`DELETE FROM member_roles WHERE member_id IN (${m})`, memberIds);
-      await db.query(`DELETE FROM member_accounts WHERE id IN (${m})`, memberIds);
-    }
-    await db.end();
+    await cleanUp(db, async () => {
+      const [ids] = await db.query<import("mysql2").RowDataPacket[]>("SELECT id FROM startups WHERE name_key LIKE ?", [`${RUN}%`]);
+      const startupIds = ids.map((r) => r.id as string);
+      if (startupIds.length) {
+        const s = startupIds.map(() => "?").join(",");
+        await db.query(`DELETE FROM startup_change_requests WHERE startup_id IN (${s})`, startupIds);
+        await db.query(`DELETE FROM audit_events WHERE entity_id IN (${s})`, startupIds);
+        await db.query(`DELETE FROM startups WHERE id IN (${s})`, startupIds); // founders cascade
+      }
+      if (batchIds.length) await db.query(`DELETE FROM startup_import_batches WHERE id IN (${batchIds.map(() => "?").join(",")})`, batchIds);
+      if (memberIds.length) {
+        const m = memberIds.map(() => "?").join(",");
+        await db.query(`DELETE FROM audit_events WHERE actor_id IN (${m}) OR entity_id IN (${m})`, [...memberIds, ...memberIds]);
+        await db.query(`DELETE FROM member_plans WHERE member_id IN (${m})`, memberIds);
+        await db.query(`DELETE FROM member_roles WHERE member_id IN (${m})`, memberIds);
+        await db.query(`DELETE FROM member_accounts WHERE id IN (${m})`, memberIds);
+      }
+    });
   });
 
   test("import requires a consent basis, upserts by name and never duplicates", async () => {

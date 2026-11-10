@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
-import { getSearchIndex } from "@/lib/search/entries";
+import { getSearchIndexWithEvents } from "@/lib/search/with-events";
 import { KIND_LABEL, MAX_QUERY_LENGTH, search, type SearchKind } from "@/lib/search/rank";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false, follow: true } };
@@ -11,7 +11,7 @@ const MAX_RESULTS = 60;
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").slice(0, MAX_QUERY_LENGTH).trim();
-  const results = q ? search(getSearchIndex(), q, MAX_RESULTS) : [];
+  const results = q ? search(await getSearchIndexWithEvents(), q, MAX_RESULTS) : [];
   const groups = ORDER.map((kind) => ({ kind, items: results.filter((r) => r.kind === kind) })).filter((g) => g.items.length);
 
   return (

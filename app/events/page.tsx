@@ -7,9 +7,12 @@ import HouseRules from "@/components/HouseRules";
 import { programs } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
 import { istNowKey } from "@/lib/events/calendar";
-import { SITE_EVENTS } from "@/lib/events/site";
+import { loadSiteEvents } from "@/lib/events/load";
+import { getViewer } from "@/lib/events/viewer";
 
 export const metadata = { title: "Events" };
+// Events come from the database and members-only events depend on who is signed in.
+export const dynamic = "force-dynamic";
 
 const FORMAT_ICONS = [Coffee, Lightbulb, UsersRound];
 
@@ -33,6 +36,19 @@ const INVITE_STEPS = [
   { title: "Confirm your place", body: "Spots are limited to keep groups small, so let us know you're coming." },
   { title: "Get the venue details", body: "The exact location is shared with confirmed attendees before the day." },
 ];
+
+function LoadFailed() {
+  return <p className="event-banner is-cancelled" role="status">We couldn&rsquo;t load the latest events just now. Please try again in a few minutes.</p>;
+}
+
+function CalendarSubscribe() {
+  return (
+    <p className="ecal-subscribe">
+      <CalendarDays size={15} aria-hidden="true" />
+      Follow along in Google Calendar, Apple Calendar or Outlook: <a href="/events.ics" className="inline-link">subscribe to the events calendar</a>.
+    </p>
+  );
+}
 
 function EventsDetails() {
   return (
@@ -77,12 +93,13 @@ function EventsDetails() {
   );
 }
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const { events, failed } = await loadSiteEvents(await getViewer());
   if (isPreviewMode) {
     return (
       <>
         <EventsPreview />
-        <div className="container"><EventCalendar events={SITE_EVENTS} initialNowKey={istNowKey(new Date())} /></div>
+        <div className="container">{failed && <LoadFailed />}<EventCalendar events={events} initialNowKey={istNowKey(new Date())} /><CalendarSubscribe /></div>
         <EventsDetails />
       </>
     );
@@ -97,7 +114,9 @@ export default function EventsPage() {
           <h1>Good things happen <span>in good company.</span></h1>
           <p>Small, purposeful gatherings where founders meet, solve real problems and help each other move forward.</p>
         </div>
-        <EventCalendar events={SITE_EVENTS} initialNowKey={istNowKey(new Date())} />
+        {failed && <LoadFailed />}
+        <EventCalendar events={events} initialNowKey={istNowKey(new Date())} />
+        <CalendarSubscribe />
         <div className="split-section-heading event-formats-heading">
           <div className="section-heading"><span className="eyebrow">WHAT WE HOST</span><h2>Formats built for <span className="text-red">real conversations.</span></h2></div>
           <Link href="/programs" className="inline-link">All programs <ArrowUpRight size={17} aria-hidden="true" /></Link>

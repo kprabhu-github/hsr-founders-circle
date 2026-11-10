@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, UsersRound } from "lucide-react";
 import { formatDay, formatTime, type DayGroup } from "@/lib/events/calendar";
 import { EVENT_CATEGORIES, type CircleEvent } from "@/lib/events/types";
 
 function EventAction({ event, isPast }: { event: CircleEvent; isPast: boolean }) {
+  if (event.cancelled) return <span className="ecal-closed">Cancelled</span>;
   if (isPast) return null;
   if (event.rsvpUrl) {
     return (
@@ -12,16 +14,17 @@ function EventAction({ event, isPast }: { event: CircleEvent; isPast: boolean })
       </a>
     );
   }
+  if (event.hasPage) return <Link className="button button-light ecal-rsvp" href={`/events/${event.slug}`}>Details<span className="sr-only"> for {event.title}</span></Link>;
   return <span className="ecal-closed">Registration opens soon</span>;
 }
 
 function EventCard({ event, isPast }: { event: CircleEvent; isPast: boolean }) {
   const time = event.end ? `${formatTime(event.start)} – ${formatTime(event.end)}` : formatTime(event.start);
   return (
-    <article className="ecal-card">
+    <article className={event.cancelled ? "ecal-card is-cancelled" : "ecal-card"}>
       <div className="ecal-card-body">
-        <p className="ecal-time"><Clock size={14} aria-hidden="true" />{time}{event.status === "sample" && <span className="ecal-sample">Sample</span>}</p>
-        <h3>{event.title}</h3>
+        <p className="ecal-time"><Clock size={14} aria-hidden="true" />{time}{event.status === "sample" && <span className="ecal-sample">Sample</span>}{event.cancelled && <span className="ecal-sample">Cancelled</span>}</p>
+        <h3>{event.hasPage ? <Link href={`/events/${event.slug}`} className="ecal-title-link">{event.title}</Link> : event.title}</h3>
         <p className="ecal-meta"><UsersRound size={14} aria-hidden="true" />By {event.hosts.join(", ") || "Circle organisers"}</p>
         <p className="ecal-meta"><MapPin size={14} aria-hidden="true" />{event.venue ? `${event.venue}, ${event.area}` : `${event.area} · venue shared with confirmed attendees`}</p>
         <p className="ecal-summary">{event.summary}</p>

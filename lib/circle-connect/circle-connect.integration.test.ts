@@ -4,6 +4,7 @@ import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { getDb } from "../db.ts";
+import { cleanUp } from "../testing/cleanup.ts";
 import { upsertGoogleMember } from "../members.ts";
 import { getOperatorScope, type OperatorScope } from "./access.ts";
 import { candidatesForCase, getCase, getKpis, listQueue, updateTriage } from "./admin.ts";
@@ -73,28 +74,29 @@ describe("Circle Connect (database)", { skip: !hasDb && "DB_* settings not confi
 
   after(async () => {
     const db = getDb();
-    const all = Object.values(ids);
-    if (all.length) {
-      const m = all.map(() => "?").join(",");
-      const [intros] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT id FROM connect_intro_requests WHERE founder_id IN (${m})`, all);
-      const [profiles] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT id FROM growth_profiles WHERE member_id IN (${m})`, all);
-      const [cands] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT c.id FROM connect_match_candidates c JOIN growth_profiles g ON g.id = c.profile_id WHERE g.member_id IN (${m})`, all);
-      const entities = [...intros, ...profiles, ...cands].map((r) => r.id as string);
-      if (entities.length) await db.query(`DELETE FROM audit_events WHERE entity_id IN (${entities.map(() => "?").join(",")})`, entities);
-      await db.query(`DELETE FROM audit_events WHERE actor_id IN (${m}) OR entity_id IN (${m})`, [...all, ...all]);
-      await db.query(`DELETE FROM connect_outcomes WHERE member_id IN (${m})`, all);
-      await db.query(`DELETE FROM connect_blocks WHERE blocker_id IN (${m}) OR blocked_id IN (${m})`, [...all, ...all]);
-      await db.query(`DELETE FROM connect_intro_requests WHERE founder_id IN (${m})`, all);
-      await db.query(`DELETE c FROM connect_match_candidates c JOIN growth_profiles g ON g.id = c.profile_id WHERE g.member_id IN (${m})`, all);
-      await db.query(`DELETE v FROM growth_assessment_versions v JOIN growth_profiles g ON g.id = v.profile_id WHERE g.member_id IN (${m})`, all);
-      await db.query(`DELETE FROM growth_profiles WHERE member_id IN (${m})`, all);
-      await db.query(`DELETE FROM connect_preferences WHERE member_id IN (${m})`, all);
-      await db.query(`DELETE FROM consent_log WHERE member_id IN (${m})`, all);
-      await db.query(`DELETE FROM member_roles WHERE member_id IN (${m})`, all);
-      await db.query(`DELETE FROM member_accounts WHERE id IN (${m})`, all);
-    }
-    await db.query("DELETE FROM chapters WHERE id = ?", [otherChapterId]);
-    await db.end();
+    await cleanUp(db, async () => {
+      const all = Object.values(ids);
+      if (all.length) {
+        const m = all.map(() => "?").join(",");
+        const [intros] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT id FROM connect_intro_requests WHERE founder_id IN (${m})`, all);
+        const [profiles] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT id FROM growth_profiles WHERE member_id IN (${m})`, all);
+        const [cands] = await db.query<import("mysql2").RowDataPacket[]>(`SELECT c.id FROM connect_match_candidates c JOIN growth_profiles g ON g.id = c.profile_id WHERE g.member_id IN (${m})`, all);
+        const entities = [...intros, ...profiles, ...cands].map((r) => r.id as string);
+        if (entities.length) await db.query(`DELETE FROM audit_events WHERE entity_id IN (${entities.map(() => "?").join(",")})`, entities);
+        await db.query(`DELETE FROM audit_events WHERE actor_id IN (${m}) OR entity_id IN (${m})`, [...all, ...all]);
+        await db.query(`DELETE FROM connect_outcomes WHERE member_id IN (${m})`, all);
+        await db.query(`DELETE FROM connect_blocks WHERE blocker_id IN (${m}) OR blocked_id IN (${m})`, [...all, ...all]);
+        await db.query(`DELETE FROM connect_intro_requests WHERE founder_id IN (${m})`, all);
+        await db.query(`DELETE c FROM connect_match_candidates c JOIN growth_profiles g ON g.id = c.profile_id WHERE g.member_id IN (${m})`, all);
+        await db.query(`DELETE v FROM growth_assessment_versions v JOIN growth_profiles g ON g.id = v.profile_id WHERE g.member_id IN (${m})`, all);
+        await db.query(`DELETE FROM growth_profiles WHERE member_id IN (${m})`, all);
+        await db.query(`DELETE FROM connect_preferences WHERE member_id IN (${m})`, all);
+        await db.query(`DELETE FROM consent_log WHERE member_id IN (${m})`, all);
+        await db.query(`DELETE FROM member_roles WHERE member_id IN (${m})`, all);
+        await db.query(`DELETE FROM member_accounts WHERE id IN (${m})`, all);
+      }
+      await db.query("DELETE FROM chapters WHERE id = ?", [otherChapterId]);
+    });
   });
 
   test("intake: draft autosaves and resumes; submit versions every submission", async () => {

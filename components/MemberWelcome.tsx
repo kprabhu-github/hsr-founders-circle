@@ -21,10 +21,12 @@ const STATUS_COPY: Partial<Record<MemberStatus, { title: string; body: string }>
 
 interface MemberWelcomeProps {
   member: CurrentMember;
+  /** Shows the link to event management for Super Admins, Chapter Admins and Organizers. */
+  canManageEvents?: boolean;
 }
 
 /** Real, honest member home for the live site (the demo dashboard is preview-only). */
-export default function MemberWelcome({ member }: MemberWelcomeProps) {
+export default function MemberWelcome({ member, canManageEvents = false }: MemberWelcomeProps) {
   const status = STATUS_COPY[member.status] ?? STATUS_COPY.application!;
   const StatusIcon = member.status === "active" ? PartyPopper : Clock3;
 
@@ -59,6 +61,24 @@ export default function MemberWelcome({ member }: MemberWelcomeProps) {
           </span>
           <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>
+        <Link href="/member/events" className="featured-guide featured-guide-light cc-portal-link">
+          <span className="featured-guide-icon"><CalendarDays size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <strong>My events</strong>
+            <span>Events you&rsquo;ve registered for, your place on any waitlist, and cancelling if plans change.</span>
+          </span>
+          <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+        {canManageEvents && (
+          <Link href="/admin/events" className="featured-guide featured-guide-light cc-portal-link">
+            <span className="featured-guide-icon"><CalendarDays size={26} aria-hidden="true" /></span>
+            <span className="featured-guide-copy">
+              <strong>Manage events · organizers</strong>
+              <span>Create, publish and cancel events for your chapter.</span>
+            </span>
+            <span className="featured-guide-cta">Open <ArrowUpRight size={16} aria-hidden="true" /></span>
+          </Link>
+        )}
         <div className="values-grid">
           <article>
             <ShieldCheck size={27} aria-hidden="true" />
