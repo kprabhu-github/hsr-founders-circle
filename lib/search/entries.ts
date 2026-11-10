@@ -16,7 +16,7 @@ import { FUNDING_SCHEMES, KARNATAKA, NETWORKS, RECOGNITION_BENEFITS } from "../g
 import { indexEntries, type IndexedEntry, type SearchEntry } from "./rank.ts";
 
 const EXTRA_PAGES: SearchEntry[] = [
-  { kind: "page", title: "Home", href: "/", description: "BLR Founders: Bengaluru's founder community.", keywords: "homepage start" },
+  { kind: "page", title: "Home", href: "/", description: "Founder Circle: Bengaluru's founder community.", keywords: "homepage start" },
   { kind: "page", title: "Join the Circle", href: "/join", description: "Apply to join the founder community. Free to join.", keywords: "join apply membership sign up register" },
   { kind: "page", title: "Log in", href: "/login", description: "Sign in to the member portal with Google.", keywords: "login sign in account portal" },
   { kind: "page", title: "Member portal", href: "/member", description: "Your profile, status and member tools.", keywords: "dashboard account profile" },

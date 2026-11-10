@@ -14,7 +14,7 @@ export default function Footer() {
           <p>Good founders. Better together.</p>
           <span>From Bengaluru, building meaningful founder connections across India.</span>
           {hasContact() && (
-            <div className="footer-contact" aria-label="Contact BLR Founders">
+            <div className="footer-contact" aria-label="Contact Founder Circle">
               {contact.email && <a href={`mailto:${contact.email}`}><Mail size={16} aria-hidden="true" />{contact.email}</a>}
               {contact.whatsappUrl && <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>}
               {contact.linkedinUrl && <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer"><Linkedin size={16} aria-hidden="true" />LinkedIn</a>}
@@ -55,8 +55,9 @@ export default function Footer() {
           )}
         </div>
       </div>
+      <div className="container footer-wordmark" aria-hidden="true"><span>FOUNDER CIRCLE</span></div>
       <div className="container footer-bottom">
-        <span>© {year} BLR Founders</span>
+        <span>© {year} Founder Circle</span>
         <span>
           {isPreviewMode ? "Preview build · concept imagery and quotes are placeholders" : "Made with care for founders in Bengaluru"}
         </span>

@@ -54,7 +54,7 @@ export default function ProgramsPage() {
           </span>
           <span className="featured-guide-cta">See the plan <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>
-        {isPreviewMode && <div className="notice-box">All program dates, hosts, availability and eligibility remain to be approved by BLR Founders leadership.</div>}
+        {isPreviewMode && <div className="notice-box">All program dates, hosts, availability and eligibility remain to be approved by Founder Circle leadership.</div>}
       </div>
 
       <section className="section-pad page-section tone-paper" aria-label="Programs in detail">

@@ -6,7 +6,7 @@ import { CtaBand, FaqSection, FeatureSection, StorySection } from "@/components/
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Speakers",
-  description: "Speaking at BLR Founders: honest, practical sessions from founders and operators — firesides, workshops, roundtables and office hours.",
+  description: "Speaking at Founder Circle: honest, practical sessions from founders and operators — firesides, workshops, roundtables and office hours.",
 };
 
 const PATH = "/resources/speakers";

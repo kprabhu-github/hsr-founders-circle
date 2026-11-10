@@ -26,7 +26,7 @@ export default function GalleryPage() {
           <h1>Founders in <span>the Circle.</span></h1>
           <p>
             {isPreviewMode && !hasRealPhotos
-              ? "A home for founder conversations, roundtables, meetups, speaker sessions and get-togethers. Replace all concept photography with authorized real BLR Founders media before launch."
+              ? "A home for founder conversations, roundtables, meetups, speaker sessions and get-togethers. Replace all concept photography with authorized real Founder Circle media before launch."
               : "Founder conversations, roundtables, meetups and get-togethers from across the Circle — shared with the permission of the people in them."}
           </p>
         </div>

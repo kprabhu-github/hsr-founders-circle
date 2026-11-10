@@ -54,7 +54,7 @@ export const memberVoices: MemberVoice[] = [];
 /** Real numbers only. Leave empty rather than estimate. */
 export const communityStats: CommunityStat[] = [];
 
-/** Real photos from BLR Founders gatherings, shared with consent. */
+/** Real photos from Founder Circle gatherings, shared with consent. */
 export const communityPhotos: CommunityPhoto[] = [];
 
 /** Member companies whose founders agreed to show their logo. Hidden while empty. */

@@ -122,7 +122,7 @@ export function OrganizersSection() {
           <div className="organizer-grid" aria-hidden="true">
             {[1, 2, 3].map((n) => (
               <div className="organizer-card organizer-slot" key={n}>
-                <span className="organizer-slot-photo" />
+                <span className="organizer-slot-photo"><UserRoundPlus size={40} strokeWidth={1.4} /></span>
                 <div>
                   <strong>Organizer {n}</strong>
                   <small>Preview only — add real organizers in lib/community.ts</small>

@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { contact } from "@/lib/community";
 import { FaqSection } from "@/components/PageSections";
+import Image from "next/image";
 
 // ---------------------------------------------------------------- Who it's for
 
@@ -109,7 +110,7 @@ export function HomeFaq() {
 
   const items = [
     {
-      q: "Who can join BLR Founders?",
+      q: "Who can join Founder Circle?",
       a: <>Founders and co-founders, people about to start something, and operators or mentors who want to help. The community is open; verified founder status is a separate, free review.</>,
     },
     {
@@ -141,6 +142,11 @@ export function HomeFaq() {
       title={<>Before you <span className="text-red">join.</span></>}
       description="Straight answers to what founders usually ask before joining."
       items={items}
+      art={
+        <figure className="home-faq-art">
+          <Image src="/illustrations/founder-hot-seat.webp" alt="" width={1254} height={1254} sizes="(max-width: 1050px) 280px, 400px" />
+        </figure>
+      }
     />
   );
 }

@@ -47,7 +47,7 @@ export const EVENTS: CircleEvent[] = [
     venue: null,
     hosts: ["Circle organisers"],
     rsvpUrl: null,
-    image: "/assets/founder-get-together.webp",
+    image: "/assets/founder-candid.webp",
     status: "sample",
   },
   {

@@ -8,7 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-dm", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "BLR Founders | Good founders. Better together.", template: "%s | BLR Founders" },
+  title: { default: "Founder Circle | Good founders. Better together.", template: "%s | Founder Circle" },
   description: "A founder-first community rooted in Bengaluru. Discover founders, events, mentorship and meaningful business connections.",
   robots: { index: false, follow: false }, // DEMO: Remove only after content review, approved branding and launch.
 };

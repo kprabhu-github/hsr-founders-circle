@@ -93,11 +93,14 @@ export function StepsSection({ id, eyebrow, title, description, steps }: Section
 }
 
 /** Expandable questions with the heading on the left. */
-export function FaqSection({ id, eyebrow = "QUESTIONS", title, description, items }: Omit<SectionHeaderProps, "eyebrow"> & { eyebrow?: string; items: FaqItem[] }) {
+export function FaqSection({ id, eyebrow = "QUESTIONS", title, description, items, art }: Omit<SectionHeaderProps, "eyebrow"> & { eyebrow?: string; items: FaqItem[]; art?: ReactNode }) {
   return (
     <section className="section-pad home-faq-section" aria-labelledby={id}>
       <div className="container home-faq-grid">
-        <Header id={id} eyebrow={eyebrow} title={title} description={description} />
+        <div className="home-faq-intro">
+          <Header id={id} eyebrow={eyebrow} title={title} description={description} />
+          {art}
+        </div>
         <div className="faq home-faq">
           {items.map((item) => (
             <details key={item.q}>
