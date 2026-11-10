@@ -3,6 +3,7 @@ import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { getDb } from "./db.ts";
+import { cleanUp } from "./testing/cleanup.ts";
 import { upsertGoogleMember } from "./members.ts";
 import { createMentorApplication, createMentorshipRequest, findOpenMentorApplication, findOpenMentorshipRequest } from "./mentorship.ts";
 import type { MentorApplicationInput, MentorshipRequestInput } from "./mentorship-options.ts";
@@ -31,13 +32,14 @@ const request: MentorshipRequestInput = {
 describe("mentorship (database)", { skip: !hasDb && "DB_* settings not configured" }, () => {
   after(async () => {
     const db = getDb();
-    if (memberIds.length > 0) {
-      const marks = memberIds.map(() => "?").join(",");
-      await db.query(`DELETE FROM mentor_applications WHERE member_id IN (${marks})`, memberIds);
-      await db.query(`DELETE FROM mentorship_requests WHERE member_id IN (${marks})`, memberIds);
-      await db.query(`DELETE FROM member_accounts WHERE id IN (${marks})`, memberIds);
-    }
-    await db.end();
+    await cleanUp(db, async () => {
+      if (memberIds.length > 0) {
+        const marks = memberIds.map(() => "?").join(",");
+        await db.query(`DELETE FROM mentor_applications WHERE member_id IN (${marks})`, memberIds);
+        await db.query(`DELETE FROM mentorship_requests WHERE member_id IN (${marks})`, memberIds);
+        await db.query(`DELETE FROM member_accounts WHERE id IN (${marks})`, memberIds);
+      }
+    });
   });
 
   test("a member can apply to mentor once while an application is open", async () => {

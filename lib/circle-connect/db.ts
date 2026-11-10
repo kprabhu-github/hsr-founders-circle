@@ -13,24 +13,39 @@ export type Result<T = undefined> = { ok: true; data: T } | Fail;
 export const ok = <T,>(data: T): Result<T> => ({ ok: true, data });
 export const fail = (code: Fail["code"], message: string): Fail => ({ ok: false, code, message });
 
+const TX_ATTEMPTS = 3;
+
+function isLockConflict(error: unknown): boolean {
+  const code = typeof error === "object" && error !== null ? (error as { code?: string }).code : undefined;
+  return code === "ER_LOCK_DEADLOCK" || code === "ER_LOCK_WAIT_TIMEOUT";
+}
+
+/**
+ * Runs `work` in one transaction. When the database breaks a lock cycle by rolling us back
+ * (a deadlock), the whole transaction runs again, up to three times. That's safe because the work
+ * inside only touches the database; network calls (Razorpay, email) always happen outside.
+ */
 export async function withTx<T>(work: (conn: PoolConnection) => Promise<T>): Promise<T> {
-  const conn = await getDb().getConnection();
-  try {
-    await conn.beginTransaction();
-    const result = await work(conn);
-    // A failed business check returns { ok: false }: roll back anything partly written.
-    if (typeof result === "object" && result !== null && (result as { ok?: boolean }).ok === false) await conn.rollback();
-    else await conn.commit();
-    return result;
-  } catch (error) {
-    await conn.rollback();
-    throw error;
-  } finally {
-    conn.release();
+  for (let attempt = 1; ; attempt += 1) {
+    const conn = await getDb().getConnection();
+    try {
+      await conn.beginTransaction();
+      const result = await work(conn);
+      // A failed business check returns { ok: false }: roll back anything partly written.
+      if (typeof result === "object" && result !== null && (result as { ok?: boolean }).ok === false) await conn.rollback();
+      else await conn.commit();
+      return result;
+    } catch (error) {
+      await conn.rollback().catch(() => undefined);
+      if (!isLockConflict(error) || attempt >= TX_ATTEMPTS) throw error;
+      await new Promise((r) => setTimeout(r, 20 * attempt + Math.floor(Math.random() * 30)));
+    } finally {
+      conn.release();
+    }
   }
 }
 
-export async function audit(conn: PoolConnection, actorId: string | null, action: string, entityType: "growth_profile" | "intro" | "preferences" | "candidate", entityId: string, detail?: Record<string, unknown>): Promise<void> {
+export async function audit(conn: PoolConnection, actorId: string | null, action: string, entityType: "growth_profile" | "intro" | "preferences" | "candidate" | "event", entityId: string, detail?: Record<string, unknown>): Promise<void> {
   await conn.execute(
     "INSERT INTO audit_events (id, actor_id, action, entity_type, entity_id, detail) VALUES (?, ?, ?, ?, ?, ?)",
     [randomUUID(), actorId, action, entityType, entityId, detail ? JSON.stringify(detail) : null],

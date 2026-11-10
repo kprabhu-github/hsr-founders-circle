@@ -1,3 +1,162 @@
+# Luma-style events for Founder Circle (branch `feat/events`)
+
+Reference: https://luma.com (features only, in our own design: DM Sans, red/white/charcoal, Lucide outline icons). Events move from the static list in `lib/events/events.ts` to MySQL. Sample events stay preview-only.
+
+**Decisions (10 Nov 2026):** organizers create events (super admins, chapter admins and organizers, scoped to their chapter); members register. Free and paid tickets. Email through Resend. Built on `feat/events` from `main`; the AI work is committed separately on `feat/ai-readable`.
+
+## What Luma does, and what we build
+
+| Luma feature | Founder Circle today | Plan |
+|---|---|---|
+| Event page: cover, time, place, hosts, who's going | Calendar cards only, "Register" goes to an outside link | **Phase A** `/events/[slug]` |
+| Add to calendar, subscribe to a calendar | None | **Phase A** `.ics` per event + `/events.ics` feed |
+| Map link, address hidden until you're in | `venue` can be null | **Phase A** Google Maps link; address shown only to confirmed guests if the organizer chooses |
+| One-click RSVP, capacity, waitlist | None | **Phase B** |
+| Approval required, custom questions | None | **Phase B** |
+| Guest list, CSV export, cancel | None | **Phase B** |
+| Confirmation, reminders, waitlist and approval emails | No email service | **Phase C** Resend, with an outbox so nothing is sent twice |
+| Host messages to guests | None | **Phase C** organizer drafts, a second organizer approves, then it sends |
+| QR ticket and check-in scanner | None | **Phase D** |
+| Paid tickets, refunds | None | **Phase E** Razorpay |
+| Feedback, photos, recap | Gallery uses concept images | **Phase F** with photo consent |
+| Anyone can host, public discovery | n/a | **Skipped**: organizers only, as decided |
+| Event chat | WhatsApp groups exist | **Skipped** |
+
+## Rules that apply to every phase
+
+- Every permission is checked on the server, in each page and each action. Organizers only see and edit events in their own chapter.
+- Paying never grants a verified-founder badge or any role.
+- Nobody gets an email they didn't agree to: event emails go only to that event's guests; announcements need the guest's opt-in.
+- The guest list, answers and ticket codes are never shown on public pages; the public page shows only a count and, if guests opt in, first names.
+- Every create, publish, approve, check-in, refund and email send is written to `audit_events`.
+- No control looks live before its backend exists (CLAUDE.md).
+
+## Phase A: events in the database, the event page and calendars (built 10 Nov 2026)
+
+- [x] Migration `006_events.sql`: `events` (chapter, slug, title, format, summary, description, IST date and times, area, venue, address visibility, maps link, capacity, registration mode, visibility, status, calendar sequence) and `event_hosts`.
+- [x] `lib/events/access.ts`: organizer scope for `super_admin`, `chapter_admin`, `organizer`.
+- [x] `lib/events/store.ts`: public reads (published and cancelled; members-only for active members; drafts only for organizers in scope) and organizer writes, each in one transaction with an audit row.
+- [x] `/events` reads from the database; cards link to the event page; cancelled events stay listed and marked.
+- [x] `/events/[slug]`: generated cover, date and IST time, venue with Google Maps link, hosts, description, registration state, "Add to calendar" (Google and .ics), organizer edit link.
+- [x] `/events/[slug]/calendar.ics` and the `/events.ics` feed (public events only, no hidden addresses).
+- [x] `/admin/events`: list, new, edit, publish, move back to draft, cancel; chapter-scoped. Links from the admin hub and, for organizers, the member portal.
+- [x] Site search includes database events (public only).
+- [x] Tests: 11 unit tests (validation, address privacy, IST to UTC, ICS escaping and folding) and 3 database tests (chapter scope, drafts, publish and cancel, members-only, slug clashes, audit rows).
+- Covers: generated from the title and format instead of the concept photos, which aren't real event pictures. Uploads wait for a storage choice.
+- Review (10 Nov 2026): an independent code review found no critical issues. Fixed:
+  - `/events` and site search keep working if the database is down or `006` hasn't run (a "couldn't load" note on `/events`; search drops events). A visitor whose account can't be checked is treated as signed out. Event pages get a branded error page.
+  - Edits carry the version the organizer loaded, so a stale tab can't overwrite someone else's changes.
+  - The search cache resets when an event changes; shared cache times for search (2 min) and `/events.ics` (5 min) are shorter.
+  - The calendar and search read a year of past events instead of every event ever.
+  - Unknown or archived chapters are refused cleanly.
+  - Calendar text strips bare carriage returns and control characters.
+  - Timestamps are stored as UTC.
+  - Editor errors move focus to the field and are linked to it.
+  - Events without an end time count as two hours long.
+- Known limits: an end time must be on the same day (leave it blank for events past midnight). A Chapter Admin or Organizer role granted without a chapter manages every chapter, the same rule as Circle Connect, so always set the chapter when granting it.
+
+## Phase B: registration (built 10 Nov 2026)
+
+- [x] Migration `007_event_registrations.sql`: `event_questions`, `event_registrations` (pending, confirmed, waitlisted, declined, cancelled; answers; ticket code for Phase D; microsecond waitlist order), one registration per member per event.
+- [x] Register card on the event page: one click, or the event's questions first (short answer, paragraph, pick one, tick box; up to five). Shows places left, "Full: new sign-ups join the waitlist", and your status with your waitlist number.
+- [x] Capacity and waitlist: the event row is locked while seats are counted, so five people racing for two seats get exactly two confirmed (tested). Cancelling, removing a guest or raising the capacity moves the next people up in order. Capacity can't go below the confirmed count.
+- [x] Approval mode: requests wait for an organizer; approving gives a seat or a waitlist place; declined people can't re-register.
+- [x] Members-only events need an active account; public events allow anyone signed in. Registration closes when the event starts.
+- [x] Confirmed guests now see the venue address and map link; others still see only the area.
+- [x] Consent recorded in `consent_log` (`event_registration`) for sharing name, email and answers with organizers.
+- [x] Member portal: "My events" (`/member/events`) with status; cancel from the event page.
+- [x] Admin: guest list per event with counts and filters, approve/decline/remove, answers, CSV export (formula-safe, never cached), chapter-scoped.
+- [x] An event people registered for can't go back to draft; organizers cancel it instead.
+- [x] Tests: 7 unit tests (seats, waitlist moves, the registration gate, answers, questions, CSV) and 5 database tests (the race, cancel and re-join, capacity changes, approvals, answers, members-only, chapter limits, venue reveal, consent).
+- No emails yet: guests see their status on the page and in My events until Phase C.
+- Review (10 Nov 2026): an independent code review found no critical issues. Fixed:
+  - The editor now takes the saved question ids back after each save. Before, a second save without reloading recreated new questions, and guests' answers silently disappeared from the guest list.
+  - Sign-ups and event creation no longer deadlock when several happen at once. Found by a new test that runs four events × four people at the same time (stable over five runs). Deadlocks the database resolves are retried.
+  - Switching registration off keeps the questions and answers. Guests with a place still see their status and can cancel. Pending requests can be declined but not approved while registration is off.
+  - Once a question has answers, its type and existing choices are locked and it can't be deleted. Wording, "required" and new choices are still allowed.
+  - After the event starts: guests can't cancel on the site, and removing someone doesn't pull a waitlisted person in.
+  - Declined guests see their status instead of the form.
+  - Two questions can't share an id.
+  - Answer errors focus and mark the field. Tick-box questions say "(required)". Guest-list actions are announced to screen readers.
+  - On phones, a hidden table label no longer makes admin tables scroll sideways.
+
+## Phase C: email (Resend) (built 10 Nov 2026)
+
+- [x] Migration `008_event_email.sql`: `email_outbox` (unique dedupe key, claim token, retries, expiry), `member_email_preferences`, `event_registrations.updates_opt_in`, `event_announcements` (a database check stops the author approving their own).
+- [x] Outbox: emails are written in the same transaction as the change behind them and sent right after the response (`after()`), with the cron as a safety net. Each row is claimed by one worker. Retries after 2, 4, 8 and 16 minutes; a message Resend rejects (400/422) is marked failed; a bad key or an outage is retried. The dedupe key goes to Resend as the Idempotency-Key. Nothing is queued while email isn't configured, so switching it on never sends a backlog.
+- [x] Emails: request received, confirmed (with `.ics`), waitlisted (with number), moved off the waitlist (with `.ics`), declined, removed, event changed (date, time or place only; `.ics` for confirmed), event cancelled. The venue and calendar file only go to confirmed guests.
+- [x] Reminders: "Tomorrow" when 3 to 24 hours away and "Starting soon" up to 2h15m before, at most one each per guest, dropped if not sent before the start. On by default; switch in My events or the unsubscribe link.
+- [x] `/api/cron/events` (Bearer `CRON_SECRET`, every 15 minutes): reminders, sending and retries, and clearing email bodies after 30 days.
+- [x] Unsubscribe: signed links, one-click for mail apps (List-Unsubscribe-Post), and a confirm page for people. Service emails about your own place can't be switched off.
+- [x] Organizer messages on the guest list: draft, a different organizer approves and sends, only to guests who ticked "email me updates", at most 3 per event per day.
+- [x] Consent recorded: `event_updates` (opt-in and out) and `event_reminders` (on or off).
+- [x] Tests: 9 unit tests (tokens, templates and escaping, venue privacy, header safety, Resend payload, retry rules, settings, message validation) and 4 database tests (every email trigger, announcements and the two-person rule, the worker's send, retry and fail, reminders once and the off switch).
+- Not done: email to organizers about new approval requests; a full email preferences page.
+- Review (10 Nov 2026): an independent code review found no critical issues. Fixed:
+  - Approving a message now locks the event before reading anything. Two simultaneous approvals can't break the 3-a-day cap, and a guest who cancels while one is being approved isn't emailed.
+  - One sender per server process. A Resend rate limit puts the batch back without using up retries, so a rush of sign-ups doesn't end in "failed" confirmations.
+  - Every message expires (at the event start, or 48 hours for after-the-fact news), and the worker never claims expired mail. Switching email off and on again can't send stale messages.
+  - Cancelling, being removed, or the event changing or being cancelled drops mail still queued for the old situation. A rescheduled event gets fresh reminders for its new time.
+  - Optional mail (reminders, messages) is only queued when unsubscribe links can be signed.
+  - Guest emails are written in batches, with the event read once, so a big guest list doesn't hold the event lock for long.
+  - Cancelled-event emails carry a calendar file that removes the event from confirmed guests' calendars.
+  - Worker updates check their own claim. The cron clears old bodies even while email is off. Consent is only recorded when a choice changes, including opting out on re-registering. Messages can't go out after the event starts, and a message that reached nobody doesn't count towards the cap.
+
+## Phase D: tickets and check-in (built 10 Nov 2026)
+
+- [x] Migration `009_event_checkin.sql`: who checked each guest in, and a walk-in flag.
+- [x] QR ticket on the event page for confirmed guests: made on our server (`qrcode`), with the code to read out (ABCD-EFGH-JK, no 0/O or 1/I). The code is also in the confirmation, "place opened up" and reminder emails.
+- [x] The QR holds a link, `/checkin/{code}`. An organizer who scans it with an ordinary phone camera lands on the event's check-in screen with the code filled in. Anyone else sees a plain "this is a ticket" page that reveals nothing.
+- [x] `/admin/events/[id]/checkin`: a camera scanner (the browser's own QR reader where there is one, `jsqr` loaded only on this page for iPhones), a typed-code box, a searchable door list with check-in and undo, and a live count.
+- [x] Results: checked in (with Undo), already checked in (with the time), not confirmed, a different event's ticket, not a ticket. Check-in opens 6 hours before the start and closes 12 hours after; never for cancelled events.
+- [x] Walk-ins: an organizer enters a member's sign-in email, and if there's a seat they're confirmed and checked in at once. People without an account sign in on their phone and register. Declined people need a second look.
+- [x] Guest list and CSV show check-in times and walk-ins.
+- [x] Tests: 4 unit tests (reading codes, the window, a real QR encode-and-decode, the email ticket line) and 4 database tests (scan, already, waitlisted, wrong event, junk, other chapters, undo, closed window, cancelled event, walk-ins, ticket only once confirmed).
+- Not verified: the live camera scan, because the preview browser blocks cameras. Try it on a real phone before the first event.
+- Review (10 Nov 2026): an independent code review found no critical or high issues. Fixed:
+  - A check-in goes with the place: cancelling, being declined or re-registering clears it, and counts only include confirmed guests.
+  - The camera is always switched off after a failed start, when leaving the page, or when the phone locks.
+  - The browser's built-in reader is only used if it really supports QR codes, otherwise `jsqr` (now loaded when the desk opens, not at the first scan).
+  - Undo can't crash the desk.
+  - A code held in front of the camera is handled once.
+  - Desks on several phones refresh every 30 seconds.
+  - One live region announces each result, even a repeat.
+  - A clear message when the site isn't on https.
+  - Walk-ins follow the members-only rule and retry deadlocks; closed accounts can't be scanned in; the desk says when an event is cancelled or unpublished.
+  - The ticket code generator is shared, and the ticket alphabet sits in a tiny module so the desk doesn't pull in zod.
+
+## Phase E: paid tickets (Razorpay) (built 10 Nov 2026)
+
+- [x] Migration `010_event_payments.sql`: event price (paise) and refund window; registration status `awaiting_payment` with a hold time; `event_orders` (receipt, Razorpay order and payment ids, refund state); `webhook_events` (each Razorpay event handled once).
+- [x] Editor: price in rupees (₹1 to ₹1,00,000, blank for free) and a refund rule the organizer must choose (no refund, or a full refund up to 24h / 48h / 3 days / 7 days before, or until the start). Paid tickets need registration on this site and Razorpay keys on the server. The price locks once anyone has started paying.
+- [x] Guests: "Register and pay ₹X" holds the seat for 15 minutes and opens Razorpay Checkout. A seat is confirmed only when our server has checked the payment: the Checkout signature against our own order id, then the payment fetched from Razorpay as captured with the right amount, or a signed webhook. A held seat counts towards capacity; when the hold runs out it goes to the waitlist.
+- [x] Waitlist and approval on paid events: the person offered a seat gets a day (never past the start) to pay, with an email. A payment that arrives after the hold ended is refunded in full automatically.
+- [x] Refunds: in full when a guest cancels inside the event's window, always when an organizer removes someone or cancels the event. Sent by a worker after each change and by the cron; the fixed receipt per order means a repeat can never refund twice.
+- [x] Emails: receipt line on the confirmation ("a payment receipt, not a tax invoice"), "a place is yours if you pay", "your held place was released", "refund on its way".
+- [x] Webhook `/api/payments/razorpay/webhook`: signature checked on the raw body; `payment.captured`, `order.paid`, `refund.processed`, `refund.failed`.
+- [x] Organizers see each guest's payment state in the guest list and CSV. Paid events can't take free walk-ins.
+- [x] Test mode is shown on the page whenever the keys are `rzp_test_`.
+- [x] Tests: 8 unit tests (signatures, API calls, price parsing, holds, the refund window, payment emails) and 5 database tests against a stand-in Razorpay (holds and capacity, forged and borrowed signatures, duplicate webhooks, expired hold then late payment refunded once, wrong amount, all refund paths and a refund outage, price lock, paid approvals, walk-ins).
+- Not done: GST tax invoices (receipts only, until leadership decides); partial refunds; discount codes.
+- Not verified: a real Checkout payment. Do one with Razorpay test keys before going live.
+
+## Phase F: after the event
+
+- [ ] Feedback form to checked-in guests.
+- [ ] Event photo gallery with consent and takedown; replaces concept images only with approved photos.
+- [ ] Recap page (can use the Phase 4 AI draft later, organizer approves).
+
+## Needed from you, and when
+
+| Item | Needed by |
+|---|---|
+| Who is an organizer for HSR Layout (names/emails to give the role) | Phase A |
+| Where uploaded cover images and photos should live (Hostinger disk is wiped on redeploy; options: Cloudinary, S3, or keep picking from `/public/assets`) | Phase A for covers, Phase F for photos |
+| Resend account, a sending address (e.g. events@foundercircle.org.in) and DNS records added at the domain | Phase C |
+| Whether Hostinger's plan has cron jobs | Phase C reminders |
+| Razorpay account with test keys, then live keys | Phase E |
+| Refund policy, GST registration and invoice details | Phase E |
+
 # Rize-inspired upgrade: BLR Founders
 
 Reference: https://razorpay.com/rize/ (studied 2026-11-09). We borrow the **structure and ideas**, written in our own voice and design (DM Sans, red/white/charcoal, Lucide outline icons, editorial sections). No copied copy, logos or claims.
