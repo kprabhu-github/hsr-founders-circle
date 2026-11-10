@@ -1,7 +1,7 @@
 // Site navigation, grouped by topic. Shared by the desktop menus and the mobile menu
 // so the two never drift apart. Keep hints honest: planned things say "Planned".
 import {
-  BadgeCheck, BookOpen, Calculator, CalendarDays, FileText, GraduationCap, HandHeart, Handshake, Images, Info, Landmark, Layers, Mic, Newspaper, Orbit,
+  BadgeCheck, BookOpen, Route, Calculator, CalendarDays, FileText, GraduationCap, HandHeart, Handshake, Images, Info, Landmark, Layers, Mic, Newspaper, Orbit,
   Repeat, Rocket, TrendingUp, UsersRound, Wallet, type LucideIcon,
 } from "lucide-react";
 
@@ -71,6 +71,7 @@ export const NAV_MENUS: NavMenu[] = [
       {
         title: "Build and fund",
         items: [
+          { href: "/resources/journey", label: "Founder journey", hint: "Find your stage and the next step", Icon: Route },
           { href: "/resources/tools", label: "Founder tools", hint: "Calculators, scorecards and AI research", Icon: Calculator },
           { href: "/resources/funding", label: "Funding directory", hint: "Investors, grants and deadlines", Icon: Wallet },
           { href: "/resources/government-support", label: "Government support", hint: "DPIIT, schemes and Karnataka help", Icon: Landmark },

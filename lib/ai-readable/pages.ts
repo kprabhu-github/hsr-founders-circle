@@ -17,6 +17,7 @@ import { isPreviewMode } from "../preview.ts";
 import {
   DPIIT_ELIGIBILITY, DPIIT_LINKS, FUNDING_SCHEMES, GUIDE_LAST_CHECKED, KARNATAKA, NETWORKS, RECOGNITION_BENEFITS, type GuideLink,
 } from "../government-support.ts";
+import { renderJourneyMarkdown } from "./journey-markdown.ts";
 import { bullets, codeBlock, inline, link, numbered, renderDoc } from "./markdown.ts";
 import { SITE_NAME, SITE_SUMMARY, SITE_TAGLINE, markdownPath } from "./site.ts";
 
@@ -34,6 +35,7 @@ export const MARKDOWN_PAGES: readonly MarkdownPageInfo[] = [
   { path: "/events", title: "Events", description: "Announced Circle gatherings in Bengaluru and the recurring formats." },
   { path: "/programs", title: "Founder Programs", description: "Recurring formats such as Circle Breakfast and Founder Hot Seat, and the Pitch Ready program." },
   { path: "/circles", title: "Founder Circles", description: "Sector peer groups and their launch status." },
+  { path: "/resources/journey", title: "Founder journey", description: "The seven stages most startups go through, with a practical checklist for each." },
   { path: "/resources/funding", title: "Startup funding directory", description: "Investors, accelerators, incubators and government funds, each checked against the funder's official page." },
   { path: "/resources/tools", title: "Founder tools", description: "Free calculators and AI tools for testing an idea, sizing a market and preparing a raise." },
   { path: "/resources/templates", title: "Founder templates", description: "Plain-text templates for investor updates, intro requests and other founder writing." },
@@ -311,6 +313,9 @@ export function renderMarkdownPage(pagePath: string, now: Date = new Date()): st
   const path = pagePath === "" || pagePath === "/index" ? "/" : pagePath.replace(/\/+$/, "") || "/";
   const fixed = FIXED_BUILDERS[path];
   if (fixed) return fixed(now);
+
+  const journey = renderJourneyMarkdown(path);
+  if (journey) return journey;
 
   const funder = path.match(/^\/resources\/funding\/([a-z0-9-]+)$/);
   if (funder) {

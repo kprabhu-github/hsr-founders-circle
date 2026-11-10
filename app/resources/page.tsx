@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Calculator, Check, Clock3, FileText, GraduationCap, HeartHandshake, Landmark, Mic, Newspaper, PenLine, Presentation, Rocket, TrendingUp } from "lucide-react";
+import { ArrowUpRight, BookOpen, Route, Calculator, Check, Clock3, FileText, GraduationCap, HeartHandshake, Landmark, Mic, Newspaper, PenLine, Presentation, Rocket, TrendingUp } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { ResourceHero } from "@/components/ResourcePage";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
@@ -61,6 +61,15 @@ export default function ResourcesPage() {
             <span>DPIIT recognition, funding schemes, official mentorship and Karnataka startup support — in plain language, with links to the official sources.</span>
           </span>
           <span className="featured-guide-cta">Read the guide <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+        <Link href="/resources/journey" className="featured-guide featured-guide-light">
+          <span className="featured-guide-icon"><Route size={26} aria-hidden="true" /></span>
+          <span className="featured-guide-copy">
+            <span className="get-badge get-badge-live"><Check size={12} aria-hidden="true" /> Available now</span>
+            <strong>Founder journey</strong>
+            <span>Seven stages most startups go through, from idea to growing up. Find yours and work through a short checklist with the right tools and people.</span>
+          </span>
+          <span className="featured-guide-cta">Find your stage <ArrowUpRight size={16} aria-hidden="true" /></span>
         </Link>
         <Link href="/mentorship/get-a-mentor" className="featured-guide featured-guide-light">
           <span className="featured-guide-icon"><HeartHandshake size={26} aria-hidden="true" /></span>

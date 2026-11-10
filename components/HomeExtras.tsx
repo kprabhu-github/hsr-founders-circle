@@ -127,7 +127,7 @@ export function HomeFaq() {
     },
     {
       q: "Do I need a registered company to join?",
-      a: <>No. Many members are still testing an idea. When you&rsquo;re ready, our <Link href="/resources/tools#company-type">company type finder</Link> and <Link href="/resources/government-support">government support guide</Link> help you choose and register.</>,
+      a: <>No. Many members are still testing an idea. The <Link href="/resources/journey">founder journey</Link> shows what founders usually do at each stage, and when you&rsquo;re ready, our <Link href="/resources/tools#company-type">company type finder</Link> and <Link href="/resources/government-support">government support guide</Link> help you choose and register.</>,
     },
     {
       q: "How do I hear about events and programs?",
