@@ -3,7 +3,7 @@
 // Every link below was opened and confirmed working on GUIDE_LAST_CHECKED.
 // Rules, limits and schemes change: re-check each link and the eligibility
 // wording against the official pages before updating the date.
-// Do not copy official logos or present BLR Founders as affiliated.
+// Do not copy official logos or present Founders Circle as affiliated.
 
 import { DPIIT_MAX_AGE_YEARS, DPIIT_MAX_TURNOVER_CRORE } from "./founder-tools.ts";
 

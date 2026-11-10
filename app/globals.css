@@ -1832,7 +1832,7 @@ a.sd-card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* ---- Home QC polish ---- */
 /* Footer: oversized light-grey wordmark closing the page */
-.footer-wordmark{font-size:clamp(44px,10.4vw,150px);font-weight:900;letter-spacing:-.045em;line-height:.78;color:#ebe8e4;white-space:nowrap;text-align:center;overflow:hidden;user-select:none;padding:8px 0 22px}
+.footer-wordmark{font-size:clamp(32px,9.3vw,138px);font-weight:900;letter-spacing:-.045em;line-height:.78;color:#ebe8e4;white-space:nowrap;text-align:center;overflow:hidden;user-select:none;padding:8px 0 22px}
 /* Final CTA: the rotating rings now arch out of the closing band */
 .final-cta.has-rings{padding-bottom:0;overflow:hidden}
 .final-cta-rings{margin-top:56px}

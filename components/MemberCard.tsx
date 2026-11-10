@@ -54,10 +54,10 @@ export default function MemberCard({ fullName, memberSince, chapterName, status 
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
         role="img"
-        aria-label={`BLR Founders membership card for ${fullName}. ${STATUS_LINE[status]}, since ${since}.`}
+        aria-label={`Founders Circle membership card for ${fullName}. ${STATUS_LINE[status]}, since ${since}.`}
       >
         <div className="member-card-top" aria-hidden="true">
-          <span className="member-card-mark">BLR<small>FOUNDERS</small></span>
+          <span className="member-card-mark">FOUNDERS<small>CIRCLE</small></span>
           <span className="member-card-city">{chapterName ? chapterName.toUpperCase() : "BENGALURU"}</span>
         </div>
         <div className="member-card-name" aria-hidden="true">{fullName}</div>

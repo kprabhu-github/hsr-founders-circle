@@ -1,11 +1,11 @@
 /**
  * DEMONSTRATION CONTENT ONLY.
- * Replace with BLR Founders approved copy, genuine photographs and permissions.
+ * Replace with Founders Circle approved copy, genuine photographs and permissions.
  * Do not publish fictional member testimonials, dates or community metrics as facts.
  */
 export const brand = {
-  name: "BLR Founders",
-  shortName: "BLRF",
+  name: "Founders Circle",
+  shortName: "FC",
   tagline: "Good founders. Better together.",
   region: "Bengaluru, India",
   vision: "10,000 verified and engaged founders across India",
@@ -113,7 +113,7 @@ export const programs = [
 export const liveMemberFeatures = [
   "A member account with secure Google sign-in",
   "Free founder verification, reviewed by organizers",
-  "A place in the BLR Founders community and its gatherings",
+  "A place in the Founders Circle community and its gatherings",
   "New member features as they launch",
 ];
 
@@ -137,5 +137,5 @@ export const faq = [
   { q: "Can I join if I'm not yet a founder?", a: "Yes. The community is open, while the verified-founder tier requires additional review." },
   { q: "Is founder verification included in Premium?", a: "Founder verification and membership payment are separate. Paying never grants a verified credential automatically." },
   { q: "Can an existing WhatsApp member claim an account?", a: "The planned flow verifies contact ownership and matches a leadership-approved historical member record before allowing a claim." },
-  { q: "Are membership and program prices final?", a: "No. Premium pricing and program entitlements remain product hypotheses until BLR Founders leadership approves them." },
+  { q: "Are membership and program prices final?", a: "No. Premium pricing and program entitlements remain product hypotheses until Founders Circle leadership approves them." },
 ];

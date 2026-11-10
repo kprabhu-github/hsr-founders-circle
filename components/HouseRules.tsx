@@ -26,7 +26,7 @@ export const RING_LINES = [
   "VERIFICATION IS EARNED, NEVER BOUGHT",
   "BUILT IN BENGALURU · FOR FOUNDERS ACROSS INDIA",
   "OFFER THE LESSON BEFORE YOU ASK FOR THE INTRO",
-  "BLR FOUNDERS",
+  "FOUNDERS CIRCLE",
 ];
 
 /** "House rules" band: short, blunt rules that show how the Circle actually behaves. */
