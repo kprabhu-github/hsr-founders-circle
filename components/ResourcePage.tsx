@@ -9,6 +9,7 @@ import Illustration, { type IllustrationName } from "@/components/Illustration";
 
 export const RESOURCE_NAV = [
   { href: "/resources", label: "Overview" },
+  { href: "/resources/journey", label: "Founder journey" },
   { href: "/resources/funding", label: "Funding directory" },
   { href: "/resources/government-support", label: "Government support" },
   { href: "/resources/tools", label: "Founder tools" },

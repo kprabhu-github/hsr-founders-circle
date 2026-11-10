@@ -9,6 +9,7 @@ import { SITE_POSTS } from "../blog/site.ts";
 import { SITE_EVENTS } from "../events/site.ts";
 import { EVENT_CATEGORIES, type CircleEvent } from "../events/types.ts";
 import { templates } from "../templates.ts";
+import { JOURNEY_STAGES } from "../journey/stages.ts";
 import { circles } from "../circles.ts";
 import { programs } from "../content.ts";
 import { isPreviewMode } from "../preview.ts";
@@ -71,6 +72,9 @@ function build(): IndexedEntry[] {
   }
   for (const c of circles) {
     add({ kind: "circle", title: c.name, href: "/circles", description: c.forWho, keywords: c.talksAbout.join(" ") });
+  }
+  for (const s of JOURNEY_STAGES) {
+    add({ kind: "page", title: `Founder journey: ${s.label}`, href: `/resources/journey/${s.slug}`, description: s.summary, keywords: `stage checklist journey roadmap next step ${s.checklist.map((i) => i.title).join(" ")}` });
   }
   for (const t of templates) {
     add({ kind: "template", title: t.title, href: `/resources/templates#${t.slug}`, description: t.useWhen, keywords: "template draft copy" });
