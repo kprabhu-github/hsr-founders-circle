@@ -9,7 +9,7 @@ type Filter=typeof filters[number];
 export default function Gallery({preview=false}:{preview?:boolean}){
  const [filter,setFilter]=useState<Filter>("All");
  const [selected,setSelected]=useState<number|null>(null);
- const items=(filter==="All"?gallery:gallery.filter(g=>g.tag===filter)).slice(0,preview?6:undefined);
+ const items=(filter==="All"?gallery:gallery.filter(g=>g.tag===filter)).slice(0,preview?5:undefined);
  useEffect(()=>{
   function esc(e:KeyboardEvent){if(e.key==="Escape")setSelected(null);}
   window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);

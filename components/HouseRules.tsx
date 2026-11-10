@@ -15,7 +15,7 @@ export const HOUSE_RULES = [
 
 // Ribbon copy for the rotating rings: the rules in founder shorthand, plus the
 // community tagline. Decorative only (aria-hidden); the list above is the real content.
-const RING_LINES = [
+export const RING_LINES = [
   "NO PITCH DECKS — JUST HONEST FOUNDER TALK",
   "HELP FIRST · ASK SECOND",
   "SHARE WHAT BROKE, NOT JUST WHAT SHIPPED",
@@ -30,7 +30,7 @@ const RING_LINES = [
 ];
 
 /** "House rules" band: short, blunt rules that show how the Circle actually behaves. */
-export default function HouseRules({ compact = false }: { compact?: boolean }) {
+export default function HouseRules({ compact = false, rings = true }: { compact?: boolean; rings?: boolean }) {
   return (
     <section className={`house-rules${compact ? " is-compact" : ""}`} aria-labelledby="house-rules-heading">
       <div className="container">
@@ -53,7 +53,7 @@ export default function HouseRules({ compact = false }: { compact?: boolean }) {
           ))}
         </ol>
       </div>
-      <TangleRings lines={RING_LINES} maxHeight={compact ? 300 : 420} className="house-rules-rings" />
+      {rings && <TangleRings lines={RING_LINES} maxHeight={compact ? 300 : 420} className="house-rules-rings" />}
     </section>
   );
 }

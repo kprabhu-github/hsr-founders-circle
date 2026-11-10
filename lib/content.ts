@@ -56,7 +56,7 @@ export const events: CommunityEvent[] = [
     eyebrow: "EVENT HIGHLIGHT STYLE",
     category: "Highlights",
     status: "Past-style highlight",
-    image: "/assets/founder-get-together.webp",
+    image: "/assets/founder-candid.webp",
     summary: "An example of how a completed founder gathering could be archived.",
     location: "Bengaluru · Example event gallery",
     dateLabel: "Illustrative archive",
