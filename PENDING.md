@@ -40,10 +40,18 @@ All of these live in `lib/community.ts`. Add only true, consented entries.
 - [ ] Privacy and DPDP Act review, plus a consent ledger, before importing any existing member records.
 - [ ] Add CI on GitHub (typecheck, lint, test, build). The repo currently has no checks.
 
-- [ ] **Founder tools API keys.** Add `ANTHROPIC_API_KEY` (AI idea validator, competition analyzer, audience finder) and `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` / `REDDIT_USER_AGENT` (Reddit problem finder) to the server environment, then redeploy. Until then those four tools show "Coming soon". See `.env.example`.
+- [ ] **Founder tools API keys.** `ANTHROPIC_API_KEY` was added on Hostinger (10 Nov 2026); it reaches the live tool pages once this branch is deployed, because those pages were pre-built without it (they now check the key on every visit, so later key changes need no rebuild). Still to do: set a monthly spending limit in the Anthropic console, and add `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` / `REDDIT_USER_AGENT` for the Reddit problem finder. See `.env.example`.
 - [ ] **Reddit API terms.** Confirm our use fits Reddit's Data API terms (commercial use may need approval) before turning the problem finder on.
+- [ ] **AI tool quota refunds.** The existing founder AI tools (`app/resources/tools/actions.ts`) give a use back on any failure except a refusal, including over-long answers that were still billed. The new assistant and match notes refund only when the API produced nothing; apply the same rule there.
 - [ ] **AI tool limits.** Defaults are 5 analyses per member per day and 60 per hour site-wide, held in memory on one server. Move to the database before running more than one instance.
-- [ ] **Privacy notice.** Mention that text typed into the AI tools is sent to Anthropic to produce the result and isn't stored by us.
+- [ ] **Privacy notice.** `/privacy` now has a short "AI features" section (assistant and AI tools send typed text to Anthropic; not stored by us). Have it reviewed with the rest of the notice.
+- [ ] **Site assistant (`/ask`).** Shows "coming soon" until both `ANTHROPIC_API_KEY` and `ASSISTANT_ENABLED=true` are set, so the key alone does not open it. Turn it on only once real events and pages replace the sample content. After turning it on, ask 10–20 real questions and check the answers and source links before linking `/ask` from the main menu (it is only linked from search for now). Limits: 20 questions per visitor IP per hour, 200 per hour site-wide, held in memory on one server. Confirm which header Hostinger's proxy uses for the visitor address; if it isn't the last `X-Forwarded-For` entry, set `CLIENT_IP_HEADER`. Otherwise one person faking addresses could use up the site-wide hour and pause the assistant for everyone (cost stays capped).
+- [ ] **AI match notes (Circle Connect).** Off until leadership approves sending the founder's brief and helpers' opt-in notes (no names or contact details) to Anthropic, then set `AI_MEMBER_DATA_ENABLED=true`. Consider telling helpers in the Circle Connect preferences form too. Not yet checked against a real case in the browser.
+
+- [ ] **AI-readable layer (llms.txt, `.md` page copies, `/api/public/v1`, sitemap, JSON-LD).** Built on branch `feat/ai-readable`, not yet committed or merged. After it merges and deploys:
+  - On Hostinger, confirm `NEXT_PUBLIC_SITE_URL=https://foundercircle.org.in`. It sets every absolute link in these files (locally they point to localhost).
+  - Set `SITE_INDEXABLE=true` only when leadership approves going public. Until then robots.txt says `Disallow: /` and every page is noindex.
+  - Then submit `/sitemap.xml` in Google Search Console and check the structured data in Google's Rich Results Test.
 
 ## 3a. Hosting (Hostinger and Vercel)
 
@@ -59,6 +67,8 @@ All of these live in `lib/community.ts`. Add only true, consented entries.
 - [ ] **Placeholder images.** On 10 Nov 2026 the concept photos were cleaned (mockup borders, baked-in badges and slider dots removed) and AI-upscaled to about 900–1660px. They are sharper but still AI concept images. Replace them with real photos at 1600px+ wide.
 - [ ] `public/assets/founder-get-together.webp` and `founder-community.webp` have old mockup text baked into the picture. Neither is used any more; delete them, or replace them with clean images.
 - [ ] Short badge labels on photos are still 9–11px (event slider chips, spotlight placeholder tags). These are fine as labels, but revisit when the real photos land.
+- [ ] **Public API rate limit.** `/api/public/v1` has no per-IP limit (static data, 5-minute cache, same as `/api/search`). Add one if traffic or scraping grows.
+- [ ] **`Accept: text/markdown` on normal page URLs.** AI tools must use the `.md` address today. Supporting the header means running the proxy on every page request; revisit if AI tools start asking for it.
 - [ ] Delete the merged branches `feat/rize-inspired-founder-tools` (GitHub) and `style/home-qc-polish` (local) once no longer needed.
 
 ## 5. Next product work (from the roadmap)
@@ -68,3 +78,14 @@ All of these live in `lib/community.ts`. Add only true, consented entries.
 - [ ] Email provider and official WhatsApp Business integration with opt-ins and approval workflow.
 - [ ] Sponsor CRM, invoices and optional membership payments (webhooks idempotent; verification never tied to payment).
 - [ ] More founder tools as members request them; Founder Templates open for member contributions.
+
+## 6. AI roadmap (Phases 1–3 built; 4–6 proposed)
+
+Rule for every phase: AI drafts and suggests, and people approve. No member data goes to an AI provider without consent and a privacy notice.
+
+- [x] **Phase 1: AI-readable site.** llms.txt, Markdown copies, read-only public API with OpenAPI, sitemap/robots, JSON-LD (10 Nov 2026, branch `feat/ai-readable`).
+- [x] **Phase 2: AI matching notes.** On a Circle Connect case, operators can draft AI notes (fit, why, what to ask first, what to watch out for) for the top five eligible candidates from the existing rule-based ranking. Pseudonymous prompt, nothing stored, audit event per draft, off until `AI_MEMBER_DATA_ENABLED=true` (10 Nov 2026). Embeddings left out: the opt-in pool is small, so the rule-based filter plus notes is enough until it grows.
+- [x] **Phase 3: Site assistant.** `/ask` answers only from the public Markdown copies and page summaries (BM25 retrieval), cites the pages it used, sends personal matters to an organizer, never sees member data (10 Nov 2026).
+- [ ] **Phase 4: AI for the admin team.** Duplicate-member review, verification checklist summaries, event recaps from notes. Admins make every decision.
+- [ ] **Phase 5: AI comms drafts.** Email and WhatsApp drafts that only go out after admin approval and only to members who opted in.
+- [ ] **Phase 6: Agent access (MCP).** An MCP server over the public API first; any member or admin tools need sign-in, permission levels and single-use approvals.

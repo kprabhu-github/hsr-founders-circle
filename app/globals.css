@@ -1851,3 +1851,35 @@ a.sd-card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .home-faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--red),var(--red)) center/12px 2px no-repeat,linear-gradient(var(--red),var(--red)) center/2px 12px no-repeat;transition:transform .25s var(--ease-out)}
 .home-faq details[open] summary::after{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.home-faq summary::after{transition:none}}
+
+/* Site assistant (/ask) */
+.ask-page{padding-bottom:80px}
+.ask-lede{max-width:640px;color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:26px}
+.ask-box{max-width:760px}
+.ask-off{display:flex;gap:8px;align-items:center}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ask-chip{background:#fff;border:1px solid var(--line);padding:9px 13px;font-size:13px;font-weight:700;color:var(--ink);text-align:left;transition:border-color var(--dur-2,.2s),background var(--dur-2,.2s)}
+.ask-chip:hover{border-color:#ffa5a2;background:var(--soft)}
+.ask-log{list-style:none;padding:0;margin:0}
+.ask-turn{border-top:1px solid var(--line);padding:20px 0}
+.ask-q{font-weight:800;font-size:16px;margin-bottom:10px;padding-left:12px;border-left:3px solid var(--red)}
+.ask-answer{font-size:15px;line-height:1.75;color:var(--body-text)}
+.ask-answer p{margin-bottom:10px}
+.ask-answer ul{margin:0 0 10px;padding-left:20px}
+.ask-thinking{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.ask-sources{margin-top:12px}
+.ask-sources h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ask-sources ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.ask-sources a{display:inline-flex;gap:5px;align-items:center;color:var(--red);font-weight:800;font-size:13px}
+.ask-form{display:flex;gap:10px;align-items:stretch;margin-top:18px;padding:6px;border:1px solid var(--ink);background:#fff}
+.ask-form:focus-within{box-shadow:0 0 0 3px #f4313826}
+.ask-form textarea{flex:1;min-width:0;border:0;outline:0;resize:vertical;font-size:16px;padding:8px;background:transparent}
+.ask-fine{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:600px){.ask-form{flex-direction:column}.ask-form .button{width:100%}}
+
+/* Circle Connect: AI notes on a case */
+.cc-ai-notes{margin-top:16px}
+.cc-ai-notes h3{display:flex;gap:8px;align-items:center;font-size:17px;margin-bottom:4px}
+.cc-ai-list{list-style:none;padding:0;margin-top:12px}
+.cc-ai-list>li p{margin-bottom:6px}
+.search-page-ask{margin:10px 0 0;font-size:13px;color:var(--muted)}

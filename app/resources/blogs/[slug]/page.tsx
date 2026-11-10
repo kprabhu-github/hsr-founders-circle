@@ -5,6 +5,8 @@ import { ChevronRight, Info, UserRound } from "lucide-react";
 import { CtaBand } from "@/components/PageSections";
 import { BLOG_PATH, CATEGORY_ICONS, PostGrid, PostMeta, categoryHref } from "@/components/blog/BlogParts";
 import PostBody from "@/components/blog/PostBody";
+import JsonLd from "@/components/JsonLd";
+import { articleJsonLd } from "@/lib/ai-readable/json-ld";
 import { findPost, formatPostDate, relatedPosts } from "@/lib/blog/catalog";
 import { SITE_POSTS } from "@/lib/blog/site";
 import { BLOG_CATEGORIES } from "@/lib/blog/types";
@@ -40,6 +42,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
   return (
     <div className="page-shell page-shell-full">
+      <JsonLd data={articleJsonLd(post)} />
       <article className="container blog-article">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link><ChevronRight size={13} aria-hidden="true" />

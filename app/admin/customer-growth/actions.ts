@@ -6,6 +6,10 @@ import { getOperatorScope, type OperatorScope } from "@/lib/circle-connect/acces
 import { updateTriage } from "@/lib/circle-connect/admin";
 import { closeAsOperator, inviteRecipient, startReview, suggestCandidate } from "@/lib/circle-connect/intros";
 import { PURPOSES, type Purpose } from "@/lib/circle-connect/states";
+import { isMemberAiEnabled, type MatchNote } from "@/lib/circle-connect/ai-notes";
+import { draftMatchNotes } from "@/lib/circle-connect/ai-notes.server";
+import { AiToolError, isAiConfigured } from "@/lib/idea-tools/ai/claude.server";
+import { DAY_MS, RateLimiter, readLimit } from "@/lib/idea-tools/rate-limit";
 
 // Operator actions. The operator and their chapter scope are rebuilt from the database on
 // every call; hidden buttons are never the only protection.
@@ -57,4 +61,38 @@ export async function closeAction(profileId: string, introId: string, reason: st
   const scope = await operator();
   if (!isScope(scope)) return scope;
   return finish(profileId, await closeAsOperator(scope, String(introId), String(reason)), "Request closed.");
+}
+
+export type MatchNotesResult =
+  | { status: "ok"; notes: MatchNote[] }
+  | { status: "disabled" }
+  | { status: "limited"; retryMinutes: number }
+  | { status: "error"; message: string };
+
+const aiLimiter = new RateLimiter();
+const NOTES_PER_OPERATOR = { max: readLimit(process.env.AI_MATCH_NOTES_DAILY_LIMIT, 40), windowMs: DAY_MS };
+
+/** Drafts AI notes for the top candidates. Nothing is saved and nobody is contacted. */
+export async function draftMatchNotesAction(profileId: string, purpose: string): Promise<MatchNotesResult> {
+  const scope = await operator();
+  if (!isScope(scope)) return { status: "error", message: scope.ok ? "Please sign in again." : scope.message };
+  if (!PURPOSES.includes(purpose as Purpose)) return { status: "error", message: "Unknown purpose." };
+  if (!isAiConfigured() || !isMemberAiEnabled()) return { status: "disabled" };
+
+  const key = `notes:${scope.memberId}`;
+  const take = aiLimiter.take(key, NOTES_PER_OPERATOR);
+  if (!take.ok) return { status: "limited", retryMinutes: Math.max(1, Math.ceil(take.retryAfterMs / 60_000)) };
+  try {
+    const r = await draftMatchNotes(scope, String(profileId), purpose as Purpose);
+    if (!r.ok) {
+      aiLimiter.refund(key);
+      return { status: "error", message: r.message };
+    }
+    return { status: "ok", notes: r.data };
+  } catch (error) {
+    // Only give the use back when the API never produced output (busy, server error, network).
+    if (error instanceof AiToolError && error.reason === "upstream") aiLimiter.refund(key);
+    console.error("[circle-connect] AI match notes failed", { profileId, reason: error instanceof AiToolError ? error.reason : "unknown", error });
+    return { status: "error", message: error instanceof AiToolError ? error.message : "Something went wrong. Nothing was changed." };
+  }
 }

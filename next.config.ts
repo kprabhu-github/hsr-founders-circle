@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/resources/mentors", destination: "/mentorship/get-a-mentor", permanent: true }];
   },
+  // Markdown copies for AI assistants: "/events.md" is served by app/md/[[...path]] (see /llms.txt).
+  async rewrites() {
+    return [{ source: "/:path(.+)\\.md", destination: "/md/:path" }];
+  },
 };
 
 export default nextConfig;

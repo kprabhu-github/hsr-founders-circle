@@ -32,16 +32,22 @@ const SCHEMAS = { "idea-validator": IdeaValidationSchema, "competition-analyzer"
  * One structured Claude call: system prompt (cached), tagged user content, zod-checked output.
  * Shared by the idea tools and the raise tools.
  */
-export async function runStructured<S extends z.ZodType>(schema: S, system: string, user: string): Promise<z.infer<S>> {
+export interface RunOptions {
+  /** Thinking depth. Short grounded answers (the site assistant) run at "low". */
+  effort?: "low" | "medium" | "high";
+  maxTokens?: number;
+}
+
+export async function runStructured<S extends z.ZodType>(schema: S, system: string, user: string, options: RunOptions = {}): Promise<z.infer<S>> {
   let response;
   try {
     response = await getClient().beta.messages.parse({
       model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
-      max_tokens: MAX_TOKENS,
+      max_tokens: options.maxTokens ?? MAX_TOKENS,
       // On a safety decline the API re-runs the request on a fallback model in the same call.
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      output_config: { effort: "medium", format: betaZodOutputFormat(schema) },
+      output_config: { effort: options.effort ?? "medium", format: betaZodOutputFormat(schema) },
       system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: user }],
     });

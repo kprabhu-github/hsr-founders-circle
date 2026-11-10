@@ -118,3 +118,40 @@ Data: 24 entries researched from each funder's own site (no aggregator data). Ed
 
 Verified: typecheck, lint, tests 73/73, build (57 pages); filters + URL restore, funder page, no overflow at 390, no console errors. Link check 70/72: the two failures are eitbt.karnataka.gov.in (incomplete TLS chain; opens in a browser).
 Ongoing: someone must re-check entries monthly; ELEVATE will show "Closed" after 13 Nov.
+
+---
+
+# Phase 1: AI-readable site (2026-11-10, branch `feat/ai-readable`)
+
+Borrowed from the MatchroomOS Discover teardown: make the public site easy for AI assistants and search engines to read, without exposing member data or presenting samples as real.
+
+- [x] `lib/ai-readable/site.ts`: site URL (`NEXT_PUBLIC_SITE_URL`) and the single `SITE_INDEXABLE` launch switch
+- [x] `robots.ts` (closed until launch) and `sitemap.ts` (public pages, funders, tools, published posts; never samples)
+- [x] `/llms.txt` index of pages, posts and API
+- [x] Markdown copies: `/index.md`, `/events.md`, `/programs.md`, `/circles.md`, `/join.md`, funding directory + each funder, tools, templates, government guide, blog + each post (`app/md/[[...path]]`, rewrite in `next.config.ts`)
+- [x] Read-only API `/api/public/v1/{events,programs,circles,funders,funders/{slug},articles,search}` + `openapi.json`; zod-validated, `{success,data,error,meta}` envelope, CORS `*`, 5-minute edge cache (errors `no-store`)
+- [x] JSON-LD: Organization + WebSite (site search) in the layout, Article on published posts, Event on published events
+- [x] Tests (`lib/ai-readable/ai-readable.test.ts`), typecheck, lint, build, smoke-tested on the production server
+
+## Review
+- 170/170 tests, typecheck and lint clean, `npm run build` passes.
+- Production server check: all endpoints 200, unknown `.md`/API paths 404, bad query 400, robots `Disallow: /`, `X-Robots-Tag: noindex` on copies, sample events hidden.
+- Not done: no rate limiting on the public API (static data, edge-cached, same as `/api/search`); `Accept: text/markdown` content negotiation skipped (would need the proxy to run on every route).
+- Independent code review: no critical/high issues. Fixed: shorter cache (events and funder deadlines depend on the time), no caching of errors, private pages filtered from API search, robots disallows `/md/` and internal APIs once open.
+
+## Phase 2 + 3: AI matching notes and the site assistant (10 Nov 2026)
+
+Rule: AI drafts and suggests, people approve. No member data to an AI provider unless `AI_MEMBER_DATA_ENABLED=true` (set only after the privacy notice is approved).
+
+- [x] `runStructured` accepts effort / max tokens options (default unchanged)
+- [x] Phase 2 `lib/circle-connect/ai-notes.ts`: pick top eligible candidates, pseudonymous prompt (C1..C5, no names/emails/chapters), zod schema, map refs back
+- [x] Phase 2 server: `draftMatchNotes` (operator scope via candidatesForCase, audit event, rate limit) + `draftMatchNotesAction`
+- [x] Phase 2 UI: "Draft AI notes" on the admin case page; drafts are not stored
+- [x] Phase 3 `lib/concierge/`: public corpus from the Markdown copies, BM25 retrieval, prompt + schema, source filtering
+- [x] Phase 3 `/ask` page + server action, per-IP and site-wide limits, "Coming soon" without a key
+- [x] Tests, typecheck, lint, build, browser check, code review
+
+### Review (Phase 2 + 3)
+- 190/190 tests, typecheck, lint, build pass. `/ask` checked at desktop and 390px: "coming soon" without a key; with an invalid key the full path runs and shows the 401 error. No console errors.
+- Not checked live: a real Claude answer (no key locally), and the admin case page (needs a real case in the shared database).
+- Code review fixes: refund quota only when the API produced nothing; audit before the call; gate checked inside `draftMatchNotes`; bare-domain links, spelled emails and members' names scrubbed; "Same chapter" kept out of the prompt; privacy page rendered per request; links stripped from assistant answers; limiter sweeps expired keys; configurable `CLIENT_IP_HEADER`; double-submit guard; names returned from the action.
