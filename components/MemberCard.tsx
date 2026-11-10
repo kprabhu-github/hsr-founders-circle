@@ -69,7 +69,7 @@ export default function MemberCard({ fullName, memberSince, chapterName, status 
         role="img"
         aria-label={`Founder Circle membership card for ${fullName}. ${STATUS_LINE[status]}, since ${since}. ${place}.`}
       >
-        {/* Brand panel: wordmark up the left edge, city and mark below the seam. */}
+        {/* Top band: wordmark, then city and mark after a seam. */}
         <div className="mc-panel mc-brand" aria-hidden="true">
           <span className="mc-wordmark">Founder <b>Circle</b></span>
           <span className="mc-lower">
@@ -77,11 +77,11 @@ export default function MemberCard({ fullName, memberSince, chapterName, status 
             <CircleMark />
           </span>
         </div>
-        {/* Chip panel */}
+        {/* Middle band: chip */}
         <div className="mc-panel mc-chip-panel" aria-hidden="true">
           <Chip />
         </div>
-        {/* Identity panel: status and member-since on tinted glass, then the name. */}
+        {/* Bottom band: the name, then status and join year on tinted glass at the right edge. */}
         <div className="mc-panel mc-identity" aria-hidden="true">
           <span className="mc-glass mc-glass-ink"><span>{STATUS_SHORT[status]}</span></span>
           <span className="mc-glass mc-glass-red"><span>Since {sinceYear}</span></span>

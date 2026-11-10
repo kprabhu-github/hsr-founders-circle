@@ -690,32 +690,34 @@ a.resource-card:active{transform:translateY(-1px);transition-duration:var(--dur-
 @media(prefers-reduced-motion:reduce){.resource-card,a.resource-card:hover,a.resource-card:active,.resource-card-arrow{transition:none;transform:none!important}}
 
 /* ---- Member card (components/MemberCard.tsx) ---- */
-.member-card-stage{perspective:1100px;width:min(240px,100%)}
-/* Portrait brushed-metal card (Founder Circle's own design; three engraved panels). */
-.member-card{--tilt-x:0deg;--tilt-y:0deg;--shine-x:30%;--metal-edge:#c9c6c2;position:relative;aspect-ratio:1/1.586;display:grid;grid-template-columns:36% 31% 33%;border-radius:14px;overflow:hidden;user-select:none;color:#2b292d;
-  background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,#0000000a 1px 2px),linear-gradient(160deg,#f7f6f4 0%,#dcdad7 38%,#eeedeb 62%,#cfccc8 100%);
+.member-card-stage{perspective:1100px;width:min(360px,100%)}
+/* Landscape brushed-metal card (Founder Circle's own design; three engraved bands). */
+.member-card{--tilt-x:0deg;--tilt-y:0deg;--shine-x:30%;--metal-edge:#c9c6c2;position:relative;aspect-ratio:1.586/1;display:grid;grid-template-rows:36% 31% 33%;border-radius:14px;overflow:hidden;user-select:none;color:#2b292d;
+  background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,#0000000a 1px 2px),linear-gradient(110deg,#f7f6f4 0%,#dcdad7 38%,#eeedeb 62%,#cfccc8 100%);
   box-shadow:0 26px 50px #1d1b2033,0 6px 14px #1d1b201f,inset 0 1px 0 #ffffffcc,inset 0 0 0 1px var(--metal-edge);
   transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform 420ms var(--ease-out),box-shadow 420ms var(--ease-out)}
 .member-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff8c var(--shine-x),transparent 75%);mix-blend-mode:soft-light;pointer-events:none}
 .member-card:hover{box-shadow:0 34px 64px #1d1b2040,0 8px 18px #1d1b2024,inset 0 1px 0 #ffffffcc,inset 0 0 0 1px var(--metal-edge)}
-.mc-panel{position:relative;display:flex;flex-direction:column;min-width:0}
-.mc-panel+.mc-panel{box-shadow:inset 1px 0 0 #00000014,inset 2px 0 0 #ffffff99}
-.mc-chip-panel{background:linear-gradient(90deg,#00000008,#ffffff26)}
-.mc-brand{justify-content:space-between;padding:18px 0 16px}
-.mc-wordmark{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font-size:19px;font-weight:850;font-style:italic;letter-spacing:-.02em;color:#2b292d;line-height:1}
+.mc-panel{position:relative;display:flex;align-items:center;min-width:0}
+.mc-panel+.mc-panel{box-shadow:inset 0 1px 0 #00000014,inset 0 2px 0 #ffffff99}
+/* top band: wordmark, then city and mark after a seam */
+.mc-brand{justify-content:space-between;padding:0 0 0 20px}
+.mc-wordmark{font-size:19px;font-weight:850;font-style:italic;letter-spacing:-.02em;color:#2b292d;line-height:1;white-space:nowrap}
 .mc-wordmark b{font-weight:850;color:var(--red-dark)}
-.mc-lower{display:flex;flex-direction:column;align-items:center;gap:12px;border-top:1px solid #0000001a;box-shadow:0 -1px 0 #ffffffb3;padding-top:14px;margin-top:auto;height:44%}
-.mc-place{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#77737a;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mc-lower{display:flex;align-items:center;justify-content:flex-end;gap:8px;align-self:stretch;width:44%;padding:0 16px 0 12px;border-left:1px solid #0000001a;box-shadow:-1px 0 0 #ffffffb3;min-width:0}
+.mc-place{font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#77737a;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .mc-mark{color:#3b393e;flex-shrink:0}
-.mc-chip-panel{align-items:center;padding-top:26%}
-.mc-chip{filter:drop-shadow(0 1px 0 #ffffffcc) drop-shadow(0 -1px 0 #0000001f)}
-.mc-identity{padding:0}
-.mc-glass{position:relative;display:flex;justify-content:center;height:24%;overflow:hidden;backdrop-filter:blur(2px)}
-.mc-glass>span{writing-mode:vertical-rl;font-size:7.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
-.mc-glass-ink{background:linear-gradient(180deg,#3a383db8,#29272cd1);color:#ffffffc7;box-shadow:inset 0 -1px 0 #ffffff33}
-.mc-glass-red{background:linear-gradient(180deg,#f43138cc,#c91d27d9);color:#fff5f5d9}
+/* middle band: chip */
+.mc-chip-panel{padding-left:24px;background:linear-gradient(180deg,#00000008,#ffffff26)}
+.mc-chip{transform:rotate(90deg);filter:drop-shadow(0 1px 0 #ffffffcc) drop-shadow(0 -1px 0 #0000001f)}
+/* bottom band: name, then the glass strips at the right edge */
+.mc-identity{padding:0;align-items:stretch}
+.mc-name{order:-1;flex:1;align-self:center;padding:0 14px 0 20px;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#2b292d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mc-glass{position:relative;display:flex;align-items:center;justify-content:center;width:24%;overflow:hidden;backdrop-filter:blur(2px)}
+.mc-glass>span{font-size:7.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mc-glass-ink{background:linear-gradient(90deg,#3a383db8,#29272cd1);color:#ffffffc7;box-shadow:inset 1px 0 0 #ffffff33}
+.mc-glass-red{background:linear-gradient(90deg,#f43138cc,#c91d27d9);color:#fff5f5d9}
 .mc-glass::before{content:"";position:absolute;inset:6px;border:1px solid #ffffff2e;border-radius:3px;pointer-events:none}
-.mc-name{flex:1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;padding:14px 0;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#2b292d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 @media(prefers-reduced-motion:reduce){.member-card{transition:none;transform:none}}
 
 /* ---- House rules (components/HouseRules.tsx) ---- */
@@ -758,14 +760,14 @@ a.resource-card:active{transform:translateY(-1px);transition-duration:var(--dur-
 .member-home-body{padding-top:36px;padding-bottom:70px}
 @media(max-width:900px){.member-hero{padding:40px 0 46px}.member-hero-inner{grid-template-columns:1fr;gap:30px}.member-hero .member-card-stage{justify-self:center;max-width:360px}}
 /* Member card inside the dashboard's My profile tab */
-.profile-card-row{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:32px;align-items:center;margin:18px 0 22px;padding:26px;background:var(--paper) var(--grain);border:1px solid var(--line)}
+.profile-card-row{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:32px;align-items:center;margin:18px 0 22px;padding:26px;background:var(--paper) var(--grain);border:1px solid var(--line)}
 .profile-card-row .member-card-stage{width:100%}
 .profile-facts{margin:0;display:grid;gap:0}
 .profile-facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .profile-facts div:last-child{border-bottom:0}
 .profile-facts dt{color:var(--muted);font-weight:700}
 .profile-facts dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-@media(max-width:900px){.profile-card-row{grid-template-columns:1fr;gap:20px;padding:18px}.profile-card-row .member-card-stage{max-width:220px;justify-self:center}}
+@media(max-width:900px){.profile-card-row{grid-template-columns:1fr;gap:20px;padding:18px}.profile-card-row .member-card-stage{max-width:340px;justify-self:center}}
 .member-profile-section{margin:34px 0 10px}
 .member-profile-section h2{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}
 /* ---------------------------------------------------------------- Rize-inspired additions */
