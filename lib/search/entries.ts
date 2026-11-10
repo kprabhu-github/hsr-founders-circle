@@ -21,6 +21,7 @@ const EXTRA_PAGES: SearchEntry[] = [
   { kind: "page", title: "Log in", href: "/login", description: "Sign in to the member portal with Google.", keywords: "login sign in account portal" },
   { kind: "page", title: "Member portal", href: "/member", description: "Your profile, status and member tools.", keywords: "dashboard account profile" },
   { kind: "page", title: "Circle Connect", href: "/programs/circle-connect", description: "Find your next customer conversation: guidance and consent-first introductions.", keywords: "customers sales introductions intro gtm go to market first customers buyers" },
+  { kind: "page", title: "Ask Founder Circle", href: "/ask", description: "Ask a question in your own words. Answers come from this site, with links.", keywords: "ask assistant ai chat question help faq" },
   { kind: "page", title: "Privacy", href: "/privacy", description: "How we handle your data.", keywords: "privacy data dpdp consent" },
 ];
 

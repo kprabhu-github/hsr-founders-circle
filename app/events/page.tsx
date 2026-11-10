@@ -4,6 +4,8 @@ import EventsPreview from "@/components/EventsPreview";
 import EventCalendar from "@/components/events/EventCalendar";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import HouseRules from "@/components/HouseRules";
+import JsonLd from "@/components/JsonLd";
+import { eventsJsonLd } from "@/lib/ai-readable/json-ld";
 import { programs } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
 import { istNowKey } from "@/lib/events/calendar";
@@ -91,6 +93,7 @@ export default function EventsPage() {
   const formats = programs.filter((p) => p.launch);
   return (
     <div className="page-shell page-shell-full">
+      <JsonLd data={eventsJsonLd(SITE_EVENTS)} />
       <div className="container">
         <div className="page-heading">
           <span className="eyebrow">CIRCLE GATHERINGS</span>

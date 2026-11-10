@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, hasContact } from "@/lib/community";
 import Illustration from "@/components/Illustration";
+import { isMemberAiEnabled } from "@/lib/circle-connect/ai-notes";
 
 export const metadata: Metadata = { title: "Privacy & your data" };
+
+// Rendered per request so the AI section always matches the server's AI_MEMBER_DATA_ENABLED setting.
+export const dynamic = "force-dynamic";
 
 // Plain-language description of what the site actually does with personal data today.
 // Keep it accurate as features ship. A full legal privacy notice (DPDP Act 2023, including
@@ -45,6 +49,20 @@ export default function PrivacyPage() {
             <li>We don&rsquo;t show your phone number or email publicly.</li>
             <li>We don&rsquo;t add you to email or WhatsApp updates unless you choose to receive them.</li>
           </ul>
+        </section>
+
+        <section>
+          <h2>AI features</h2>
+          <p>
+            The site assistant at <Link href="/ask">Ask Founder Circle</Link> and the AI founder tools send the text you type to
+            Anthropic&rsquo;s Claude to produce an answer. We don&rsquo;t store those questions or answers, and the assistant only
+            reads public pages of this site, never member records.
+          </p>
+          <p>
+            {isMemberAiEnabled()
+              ? "When Circle Connect organizers ask for AI notes on possible introductions, the founder's brief and each opted-in helper's note are sent to Claude. Member names, emails, links and phone numbers are removed first; other details you type in those notes are sent as written. The notes help an organizer decide; they are not saved or shown to members."
+              : "Circle Connect does not send member information to an AI service."}
+          </p>
         </section>
 
         <section>

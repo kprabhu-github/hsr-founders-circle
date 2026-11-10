@@ -98,3 +98,13 @@ test("Reddit input validation", () => {
   const r = validateRedditInput({ query: "  gst   invoicing ", subreddit: "r/IndiaBusiness" });
   assert.ok(r.ok && r.query === "gst invoicing" && r.subreddit === "IndiaBusiness");
 });
+
+test("rate limiter sweeps expired keys once many accumulate", () => {
+  let now = 0;
+  const limiter = new RateLimiter(() => now);
+  for (let i = 0; i < 5000; i++) limiter.take(`ip:${i}`, { max: 1, windowMs: 1000 });
+  assert.equal(limiter.size, 5000);
+  now = 2000;
+  limiter.take("ip:new", { max: 1, windowMs: 1000 });
+  assert.equal(limiter.size, 1);
+});

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import IdeaToolView from "@/components/idea-tools/IdeaToolView";
 import { CtaBand } from "@/components/PageSections";
@@ -26,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function IdeaToolPage({ params }: { params: Promise<Params> }) {
   const tool = getIdeaTool((await params).slug);
   if (!tool) notFound();
+  // Render per visit so adding or removing an API key on the server shows up without a rebuild.
+  await connection();
   const related = IDEA_TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 7);
 
   return (
@@ -39,7 +42,6 @@ export default async function IdeaToolPage({ params }: { params: Promise<Params>
         </nav>
       </div>
       <div className="container tool-stack tool-page">
-        {/* Read at build time for these static pages: redeploy after adding the API keys. */}
         <IdeaToolView meta={tool} aiReady={isAiConfigured()} redditReady={isRedditConfigured()} />
         <nav className="tool-related" aria-labelledby="related-tools-heading">
           <h2 id="related-tools-heading">More founder tools</h2>

@@ -1,6 +1,8 @@
 // Fixed-window limiter held in memory. Fine for one Node server; move to the database or
 // Redis before running several instances, since each would keep its own count.
 
+const SWEEP_AT = 5000;
+
 export interface LimitRule { max: number; windowMs: number }
 
 export class RateLimiter {
@@ -14,6 +16,7 @@ export class RateLimiter {
   /** Records one use of `key` if allowed. Returns how long to wait when it isn't. */
   take(key: string, rule: LimitRule): { ok: true; remaining: number } | { ok: false; retryAfterMs: number } {
     const t = this.now();
+    if (this.hits.size >= SWEEP_AT) this.sweep(t);
     const entry = this.hits.get(key);
     if (!entry || entry.resetAt <= t) {
       this.hits.set(key, { count: 1, resetAt: t + rule.windowMs });
@@ -22,6 +25,15 @@ export class RateLimiter {
     if (entry.count >= rule.max) return { ok: false, retryAfterMs: entry.resetAt - t };
     entry.count += 1;
     return { ok: true, remaining: rule.max - entry.count };
+  }
+
+  /** Drops expired windows so many one-off keys (for example visitor IPs) can't grow memory without bound. */
+  private sweep(t: number): void {
+    for (const [key, entry] of this.hits) if (entry.resetAt <= t) this.hits.delete(key);
+  }
+
+  get size(): number {
+    return this.hits.size;
   }
 
   /** Gives back a use, e.g. when the upstream call failed through no fault of the member. */

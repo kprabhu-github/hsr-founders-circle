@@ -24,6 +24,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <input type="search" name="q" defaultValue={q} aria-label="Search the site" placeholder="Events, funders, tools, articles…" maxLength={MAX_QUERY_LENGTH} />
           <button type="submit" className="button button-red">Search</button>
         </form>
+        <p className="search-page-ask">Prefer to ask in a sentence? <Link href="/ask" className="inline-link">Ask Founder Circle</Link></p>
         {q && (
           <p className="search-page-count">
             {results.length === 0

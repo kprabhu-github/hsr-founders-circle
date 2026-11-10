@@ -3,6 +3,9 @@ import { CheckCircle2, Circle } from "lucide-react";
 import AccountBar from "@/components/AccountBar";
 import AdminShell, { NotAnOperator } from "@/components/circle-connect/AdminShell";
 import { OperatorIntroCard, SuggestButton, TriagePanel } from "@/components/circle-connect/AdminCaseControls";
+import AiMatchNotes from "@/components/circle-connect/AiMatchNotes";
+import { MAX_AI_CANDIDATES, isMemberAiEnabled } from "@/lib/circle-connect/ai-notes";
+import { isAiConfigured } from "@/lib/idea-tools/ai/claude.server";
 import { CircleConnectUnavailable } from "@/components/circle-connect/MemberShell";
 import { requireMember } from "@/lib/auth/session";
 import { isDatabaseConfigured } from "@/lib/db";
@@ -49,6 +52,7 @@ export default async function CasePage({ params, searchParams }: { params: Promi
   const sp = await searchParams;
   const purpose: Purpose = PURPOSES.includes(sp.purpose as Purpose) ? (sp.purpose as Purpose) : c.purposes[0] ?? "mentor";
   const candidates = await candidatesForCase(scope, id, purpose);
+  const aiCount = candidates.ok ? Math.min(MAX_AI_CANDIDATES, candidates.data.filter((a) => a.eligible && a.tier !== "not_suitable").length) : 0;
   const suggested = new Set(c.suggestions.filter((s) => s.purpose === purpose).map((s) => s.candidateId));
 
   return (
@@ -100,6 +104,7 @@ export default async function CasePage({ params, searchParams }: { params: Promi
                   </table>
                 </div>
               )}
+              <AiMatchNotes key={purpose} profileId={c.id} purpose={purpose} count={aiCount} ready={isAiConfigured() && isMemberAiEnabled()} />
               <p className="cc-note">Tiers are an illustrative rule-based ranking to validate during the pilot. Matching an industry is not the same as wanting to buy.</p>
             </section>
 
