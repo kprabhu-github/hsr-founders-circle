@@ -314,3 +314,27 @@ Rule: AI drafts and suggests, people approve. No member data to an AI provider u
 - 190/190 tests, typecheck, lint, build pass. `/ask` checked at desktop and 390px: "coming soon" without a key; with an invalid key the full path runs and shows the 401 error. No console errors.
 - Not checked live: a real Claude answer (no key locally), and the admin case page (needs a real case in the shared database).
 - Code review fixes: refund quota only when the API produced nothing; audit before the call; gate checked inside `draftMatchNotes`; bare-domain links, spelled emails and members' names scrubbed; "Same chapter" kept out of the prompt; privacy page rendered per request; links stripped from assistant answers; limiter sweeps expired keys; configurable `CLIENT_IP_HEADER`; double-submit guard; names returned from the action.
+
+---
+
+# Step-by-step forms (ported from Dapta Forms, MIT) — 2026-11-13
+
+Goal: one question per screen (Typeform-style), as in Dapta Forms' public player, in our own DM Sans / red-charcoal look. Backends and validation stay as they are.
+
+- [x] `lib/step-form.ts`: pure field types, checks, FormData packing, option letters (+ tests)
+- [x] `components/step-form/StepForm.tsx`: player — progress bar, one field per screen, Enter to continue, Ctrl/⌘+Enter in long answers, auto-advance on single choice, A–Z option keys, Back, review screen, server errors jump to their question, reduced-motion safe
+- [x] Join onboarding preview (`components/JoinForm.tsx`)
+- [x] Circle Connect intake (`components/circle-connect/IntakeWizard.tsx`), autosave and restore kept
+- [x] Mentor application + mentorship request (`components/MentorForms.tsx`)
+- [x] Resource submissions (`components/ResourceSubmissionForm.tsx`)
+- [x] Event registration questions (`components/events/RegisterCard.tsx`)
+- [x] PreferencesForm stays a single settings panel (it edits saved settings; stepping through screens to change one toggle would be worse)
+- [x] MIT notice for Dapta in THIRD_PARTY_NOTICES.md
+- [x] typecheck, lint, test, build; browser check at 1440 / 390, keyboard, reduced motion
+
+## Review
+
+- Shared player: `lib/step-form.ts` (pure, 13 tests), `components/step-form/StepForm.tsx`, `StepControl.tsx`, `useActionStepForm.ts`; styles at the end of `app/globals.css` (`.sf-*`).
+- Server actions, validators and autosave are unchanged. Each screen runs the same validator the server uses, so wording matches.
+- Checked in the browser: Join (both paths) at 1440 and 390 wide, Enter/letter keys/click auto-advance, arrow keys only select, required consent, no sideways scroll. Mentor cap and LinkedIn rule, intake branching (18 → 21), registration card, via a temporary page with sample props.
+- Not checked: real submissions and the server-error jump, because the local MySQL (Docker, port 3307) was not running. Reduced motion is handled in CSS but was not emulated.
