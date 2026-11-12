@@ -1,26 +1,117 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, CircleUserRound, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, CircleUserRound, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
+import { withAnswer, type StepAnswers, type StepField, type StepOption, type StepValue } from "@/lib/step-form";
+import StepForm from "@/components/step-form/StepForm";
 
-type FormData={name:string;email:string;mobile:string;city:string;role:string;company:string;industry:string;stage:string;goal:string;referral:string;terms:boolean;marketingEmail:boolean;marketingWhatsApp:boolean};
-const initial:FormData={name:"",email:"",mobile:"",city:"Bengaluru",role:"Founder / Co-founder",company:"",industry:"",stage:"",goal:"Networking",referral:"",terms:false,marketingEmail:false,marketingWhatsApp:false};
-const cities=["Bengaluru","Hyderabad","Mumbai","Delhi NCR","Pune","Chennai","Other"];
-const roles=["Founder / Co-founder","Aspiring founder","Mentor","Investor","Partner / Professional"];
-const industries=["AI / SaaS / Technology","E-commerce / D2C","Fintech","Healthcare","Education","Manufacturing","Services","Other"];
-const stages=["Idea","Building an MVP","Early revenue","Growth","Established","Not applicable"];
-export default function JoinForm(){
- const [mode,setMode]=useState<"new"|"existing">("new");const [step,setStep]=useState(0);const [value,setValue]=useState<FormData>(initial);const [error,setError]=useState("");const [complete,setComplete]=useState(false);
- const set=(k:keyof FormData,v:string|boolean)=>setValue(p=>({...p,[k]:v}));
- const field=(label:string,key:keyof FormData,placeholder:string,type="text")=><label className="form-field">{label}<input value={value[key] as string} onChange={e=>set(key,e.target.value)} type={type} placeholder={placeholder}/></label>;
- const select=(label:string,key:keyof FormData,options:string[])=><label className="form-field">{label}<select value={value[key] as string} onChange={e=>set(key,e.target.value)}><option value="">Select an option</option>{options.map(x=><option value={x} key={x}>{x}</option>)}</select></label>;
- const goNext=()=>{if(step===0){if(mode==="new"&&(!value.name.trim()||!value.email.includes("@")||!value.mobile.trim())){setError("Enter a name, valid email and mobile number to continue the prototype.");return;}if(mode==="existing"&&!value.email.trim()&&!value.mobile.trim()){setError("Enter an email or mobile number to continue.");return;}}setError("");setStep(s=>Math.min(2,s+1))};
- const finish=()=>{if(!value.terms){setError("Please acknowledge the membership and privacy information to complete this demonstration.");return;}setError("");setComplete(true)};
- function reset(){setMode("new");setStep(0);setComplete(false);setValue(initial);setError("")}
- if(complete)return <div className="form-success"><div className="success-icon"><Check size={34}/></div><h2>Onboarding preview complete.</h2><p>Nothing was submitted. An actual implementation will need secure authentication, consent records, member matching and administrative review.</p><div className="hero-cta"><button className="button button-red" onClick={reset}>Restart the preview <ArrowRight size={15}/></button><Link className="button button-light" href="/member">Explore member portal</Link></div></div>;
- return <div className="join-form-wrap"><div className="join-intro"><span className="eyebrow">FOUNDER CIRCLE MEMBERSHIP</span><h1>A simpler way to <span>belong.</span></h1><p>Choose the path that fits you. New members apply once; existing members claim a historical profile after verification.</p></div><div className="join-mode"><button className={mode==="new"?"active":""} onClick={()=>{setMode("new");setStep(0);setError("")}}><CircleUserRound size={20}/><span>New member<small>Create a community identity</small></span></button><button className={mode==="existing"?"active":""} onClick={()=>{setMode("existing");setStep(0);setError("")}}><UsersRound size={20}/><span>Existing member<small>Claim my Circle profile</small></span></button></div><div className="join-form-card"><div className="form-progress">{[0,1,2].map(n=><span key={n} className={n<=step?"active":""}/>)}</div><span className="eyebrow">STEP 0{step+1} / 03</span>
- {step===0&&<><h2>{mode==="existing"?"Welcome back to the Circle.":"Let's get to know you."}</h2><p className="form-subtitle">{mode==="existing"?"We'll validate your contact and look for an approved existing record.":"Start with a few details. Basic community membership is free."}</p><div className="form-grid">{mode==="new"&&field("Full name","name","Your full name")}{field("Email address","email","you@company.com","email")}{field("Mobile / WhatsApp number","mobile","+91 98765 43210","tel")}{mode==="new"&&select("Primary city","city",cities)}</div>{mode==="existing"&&<div className="notice-box"><LockKeyhole size={18}/> The production system will send an OTP, check for authorized member records and prevent unsafe duplicate account claims. No real OTP is sent here.</div>}</>}
- {step===1&&<><h2>{mode==="existing"?"Let's verify your membership.":"Tell us about what you do."}</h2><p className="form-subtitle">{mode==="existing"?"This preview shows the planned account claim workflow.":"Founder verification is separate from any paid subscription."}</p>{mode==="existing"?<div className="claim-steps"><div><BadgeCheck/>Verify contact ownership</div><div><ShieldCheck/>Match an approved member record</div><div><LockKeyhole/>Escalate uncertain matches to a human admin</div><div><Check/>Activate access after review</div><p>This is only a workflow visualization; no historical members have been checked.</p></div>:<div className="form-grid">{select("Your role","role",roles)}{field("Startup / organization","company","Company name")}{select("Industry","industry",industries)}{select("Business stage","stage",stages)}</div>}</>}
- {step===2&&<><h2>Make the Circle useful to you.</h2><p className="form-subtitle">Share your interests and choose how you&rsquo;d like to hear from us.</p><div className="form-grid">{mode==="existing"&&field("Full name","name","Your full name")}{mode==="existing"&&select("Primary city","city",cities)}{mode==="existing"&&field("Startup / company","company","Company name")}{select("Main interest","goal",["Networking","Business referrals","Mentorship","Events and workshops","Partnerships","All community benefits"])}{field("Referral name / code (optional)","referral","Who invited you?")}</div><div className="form-consent"><label><input type="checkbox" checked={value.terms} onChange={e=>set("terms",e.target.checked)}/> I have reviewed the privacy and membership information (required in the production application).</label><label><input type="checkbox" checked={value.marketingEmail} onChange={e=>set("marketingEmail",e.target.checked)}/> I opt in to optional email announcements.</label><label><input type="checkbox" checked={value.marketingWhatsApp} onChange={e=>set("marketingWhatsApp",e.target.checked)}/> I opt in to optional WhatsApp announcements.</label></div></>}
- {error&&<div className="form-error" role="alert">{error}</div>}<div className="form-actions"><button disabled={step===0} onClick={()=>{setStep(s=>Math.max(0,s-1));setError("")}} className="button button-light"><ArrowLeft size={15}/> Back</button><button onClick={step===2?finish:goNext} className="button button-red">{step===2?"Finish preview":"Continue"}<ArrowRight size={15}/></button></div></div><p className="disclaimer"><LockKeyhole size={14}/> Demo only. No verification, payment, marketing message or data submission occurs.</p></div>;
+// Design prototype for new-member onboarding and existing-member account claims. It saves nothing.
+
+type Mode = "new" | "existing";
+
+const opts = (labels: string[]): StepOption[] => labels.map((label) => ({ key: label, label }));
+const CITIES = opts(["Bengaluru", "Hyderabad", "Mumbai", "Delhi NCR", "Pune", "Chennai", "Other"]);
+const ROLES = opts(["Founder / Co-founder", "Aspiring founder", "Mentor", "Investor", "Partner / Professional"]);
+const INDUSTRIES = opts(["AI / SaaS / Technology", "E-commerce / D2C", "Fintech", "Healthcare", "Education", "Manufacturing", "Services", "Other"]);
+const STAGES = opts(["Idea", "Building an MVP", "Early revenue", "Growth", "Established", "Not applicable"]);
+const GOALS = opts(["Networking", "Business referrals", "Mentorship", "Events and workshops", "Partnerships", "All community benefits"]);
+
+const NAME: StepField = { key: "name", type: "text", label: "What's your full name?", placeholder: "Your full name", required: true, max: 120, autoComplete: "name" };
+const EMAIL: StepField = { key: "email", type: "email", label: "Your email address", placeholder: "you@company.com", required: true, autoComplete: "email" };
+const MOBILE: StepField = { key: "mobile", type: "tel", label: "Mobile / WhatsApp number", placeholder: "+91 98765 43210", required: true, autoComplete: "tel" };
+const CITY: StepField = { key: "city", type: "choice", label: "Your primary city", options: CITIES, required: true };
+const COMPANY: StepField = { key: "company", type: "text", label: "Startup or organization", placeholder: "Company name", max: 160, autoComplete: "organization" };
+const SHARED_END: StepField[] = [
+  { key: "goal", type: "choice", label: "What do you most want from the Circle?", options: GOALS, required: true },
+  { key: "referral", type: "text", label: "Who invited you?", hint: "Optional: a referral name or code.", placeholder: "Name or code", max: 120 },
+  { key: "terms", type: "consent", label: "I have reviewed the privacy and membership information (required in the production application).", required: true },
+  { key: "marketingEmail", type: "consent", label: "I opt in to optional email announcements." },
+  { key: "marketingWhatsApp", type: "consent", label: "I opt in to optional WhatsApp announcements." },
+];
+
+const FIELDS: Record<Mode, StepField[]> = {
+  new: [
+    { ...NAME, section: "About you" }, EMAIL, MOBILE, CITY,
+    { key: "role", type: "choice", label: "Which describes you best?", options: ROLES, required: true, section: "What you do", hint: "Founder verification is separate from any paid subscription." },
+    COMPANY,
+    { key: "industry", type: "choice", label: "Your industry", options: INDUSTRIES },
+    { key: "stage", type: "choice", label: "Your business stage", options: STAGES },
+    { ...SHARED_END[0], section: "Make the Circle useful to you" }, ...SHARED_END.slice(1),
+  ],
+  existing: [
+    { ...EMAIL, section: "Welcome back", hint: "We'll check your contact against approved existing records." },
+    MOBILE,
+    { key: "claim", type: "statement", label: "How your membership is verified", section: "Verify your membership" },
+    NAME, CITY, COMPANY,
+    { ...SHARED_END[0], section: "Make the Circle useful to you" }, ...SHARED_END.slice(1),
+  ],
+};
+
+const CLAIM_STEPS = (
+  <>
+    <div className="claim-steps">
+      <div><BadgeCheck aria-hidden="true" />Verify contact ownership</div>
+      <div><ShieldCheck aria-hidden="true" />Match an approved member record</div>
+      <div><LockKeyhole aria-hidden="true" />Escalate uncertain matches to a human admin</div>
+      <div><Check aria-hidden="true" />Activate access after review</div>
+    </div>
+    <div className="notice-box"><LockKeyhole size={18} aria-hidden="true" /> The production system will send an OTP, check for authorized member records and prevent unsafe duplicate account claims. No real OTP is sent and no historical members are checked here.</div>
+  </>
+);
+
+const INITIAL: StepAnswers = { city: "Bengaluru" };
+
+export default function JoinForm() {
+  const [mode, setMode] = useState<Mode>("new");
+  const [answers, setAnswers] = useState<StepAnswers>(INITIAL);
+  const [complete, setComplete] = useState(false);
+
+  function choose(next: Mode) {
+    setMode(next);
+    setAnswers(INITIAL);
+  }
+  function reset() {
+    choose("new");
+    setComplete(false);
+  }
+
+  if (complete) {
+    return (
+      <div className="form-success">
+        <div className="success-icon"><Check size={34} aria-hidden="true" /></div>
+        <h2>Onboarding preview complete.</h2>
+        <p>Nothing was submitted. An actual implementation will need secure authentication, consent records, member matching and administrative review.</p>
+        <div className="hero-cta">
+          <button type="button" className="button button-red" onClick={reset}>Restart the preview <ArrowRight size={15} aria-hidden="true" /></button>
+          <Link className="button button-light" href="/member">Explore member portal</Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="join-form-wrap">
+      <div className="join-intro">
+        <span className="eyebrow">FOUNDER CIRCLE MEMBERSHIP</span>
+        <h1>A simpler way to <span>belong.</span></h1>
+        <p>Choose the path that fits you. New members apply once; existing members claim a historical profile after verification.</p>
+      </div>
+      <div className="join-mode" role="group" aria-label="Choose how to join">
+        <button type="button" className={mode === "new" ? "active" : ""} aria-pressed={mode === "new"} onClick={() => choose("new")}>
+          <CircleUserRound size={20} aria-hidden="true" /><span>New member<small>Create a community identity</small></span>
+        </button>
+        <button type="button" className={mode === "existing" ? "active" : ""} aria-pressed={mode === "existing"} onClick={() => choose("existing")}>
+          <UsersRound size={20} aria-hidden="true" /><span>Existing member<small>Claim my Circle profile</small></span>
+        </button>
+      </div>
+      <StepForm
+        key={mode} id={`join-${mode}`} fields={FIELDS[mode]} answers={answers}
+        onAnswer={(key: string, value: StepValue | undefined) => setAnswers((a) => withAnswer(a, key, value))}
+        onComplete={() => setComplete(true)}
+        submitLabel="Finish preview" statements={{ claim: CLAIM_STEPS }}
+      />
+      <p className="disclaimer"><LockKeyhole size={14} aria-hidden="true" /> Demo only. No verification, payment, marketing message or data submission occurs.</p>
+    </div>
+  );
 }

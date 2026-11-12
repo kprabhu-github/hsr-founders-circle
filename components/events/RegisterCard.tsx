@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Clock3, Loader2, UsersRound } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock3, UsersRound } from "lucide-react";
 import { cancelRegistrationAction, confirmPaymentAction, payAction, registerAction, type RegisterResult } from "@/app/events/actions";
 
 const CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
@@ -19,7 +19,9 @@ function loadCheckout(): Promise<void> {
     if (!existing) document.head.appendChild(script);
   });
 }
-import { ACTIVE_STATUSES, STATUS_LABEL, type Question, type RegistrationStatus } from "@/lib/events/registration";
+import { ACTIVE_STATUSES, STATUS_LABEL, validateAnswers, type Question, type RegistrationStatus } from "@/lib/events/registration";
+import { omitKey, withAnswer, type StepAnswers, type StepField, type StepValue } from "@/lib/step-form";
+import StepForm from "@/components/step-form/StepForm";
 import { formatTicketCode } from "@/lib/events/checkin";
 
 export interface RegisterCardProps {
@@ -44,6 +46,21 @@ export interface RegisterCardProps {
 }
 
 const ACTIVE: readonly RegistrationStatus[] = ACTIVE_STATUSES;
+
+/** Not a question id: the optional "email me updates" opt-in, asked last. */
+const UPDATES_KEY = "__updates";
+const MAX_CARD_OPTIONS = 12;
+
+function questionField(q: Question): StepField {
+  const base = { key: q.id, label: q.label, required: q.required };
+  if (q.kind === "checkbox") return { ...base, type: "consent" };
+  if (q.kind === "long") return { ...base, type: "textarea", max: 1000 };
+  if (q.kind === "short") return { ...base, type: "text", max: 200 };
+  const options = q.options.map((o) => ({ key: o, label: o }));
+  return { ...base, type: q.options.length <= MAX_CARD_OPTIONS ? "choice" : "select", options };
+}
+
+const UPDATES_FIELD: StepField = { key: UPDATES_KEY, type: "consent", label: "Email me updates from the organizers about this event (optional)" };
 
 function Capacity({ confirmed, capacity }: { confirmed: number; capacity: number | null }) {
   if (capacity === null) return confirmed > 0 ? <p className="event-reg-count"><UsersRound size={15} aria-hidden="true" />{confirmed} going</p> : null;
@@ -79,21 +96,27 @@ export default function RegisterCard(props: RegisterCardProps) {
   const { eventId, slug, mode, questions, blockedReason, signedIn, mine, confirmed, capacity, started, ticket, price, testPayments } = props;
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
-  const [updates, setUpdates] = useState(false);
+  const [answers, setAnswers] = useState<StepAnswers>({});
   const [result, setResult] = useState<RegisterResult | { ok: boolean; message: string } | null>(null);
 
+  const fields = useMemo(() => [...questions.map(questionField), UPDATES_FIELD], [questions]);
   const errorId = result && !result.ok && "questionId" in result ? result.questionId ?? null : null;
+  // One object per server answer, so the form jumps to the question only when a new error arrives.
+  const fieldErrors = useMemo(() => (errorId && result ? { [errorId]: result.message } : undefined), [errorId, result]);
 
-  useEffect(() => {
-    if (errorId) document.getElementById(`reg-q-${errorId}`)?.focus();
-  }, [errorId, result]);
+  const checkQuestion = (field: StepField, a: StepAnswers) => {
+    const q = questions.find((x) => x.id === field.key);
+    if (!q) return undefined;
+    const r = validateAnswers([q], omitKey(a, UPDATES_KEY));
+    return r.ok ? undefined : r.message;
+  };
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submit = () => {
+    const updates = answers[UPDATES_KEY] === true;
+    const given = omitKey(answers, UPDATES_KEY) as Record<string, string | boolean>;
     start(async () => {
       try {
-        const r = await registerAction(eventId, answers, updates);
+        const r = await registerAction(eventId, given, updates);
         setResult(r);
         if (r.ok && r.status === "awaiting_payment") await pay();
         else if (r.ok) router.refresh();
@@ -158,7 +181,7 @@ export default function RegisterCard(props: RegisterCardProps) {
     });
   };
 
-  const message = result && (
+  const message = result && !errorId && (
     result.ok
       ? <p className="cc-banner" role="status">{result.message}</p>
       : <p className="form-banner" role="alert" id="reg-error"><AlertCircle size={16} aria-hidden="true" />{result.message}</p>
@@ -216,40 +239,24 @@ export default function RegisterCard(props: RegisterCardProps) {
     );
   }
 
+  const submitLabel = mode === "approval" ? "Request to join" : price ? `Register and pay ${price}` : "Register";
   return (
-    <form className="event-reg-card mentor-form" onSubmit={submit}>
+    <div className="event-reg-card">
       {mine?.status === "cancelled" && <p className="field-hint">You cancelled earlier. You can register again.</p>}
       <Capacity confirmed={confirmed} capacity={capacity} />
-      {questions.map((q) => {
-        const id = `reg-q-${q.id}`;
-        const value = answers[q.id];
-        const setValue = (v: string | boolean) => setAnswers((a) => ({ ...a, [q.id]: v }));
-        const invalid = errorId === q.id ? { "aria-invalid": true, "aria-describedby": "reg-error" } : {};
-        if (q.kind === "checkbox") {
-          return <label key={q.id} className="consent-check"><input id={id} type="checkbox" checked={value === true} onChange={(e) => setValue(e.target.checked)} required={q.required} {...invalid} />{q.label}{q.required ? " (required)" : ""}</label>;
+      <StepForm
+        id={`reg-${eventId}`} fields={fields} answers={answers} compact
+        onAnswer={(key: string, value: StepValue | undefined) => setAnswers((a) => withAnswer(a, key, value))}
+        onComplete={submit} validate={checkQuestion} errors={fieldErrors} pending={pending}
+        submitLabel={submitLabel} banner={message}
+        footer={
+          <div className="event-reg-notes">
+            {price && mode === "approval" && <p className="field-hint">If you&rsquo;re approved, you&rsquo;ll have a day to pay {price} to confirm your place.</p>}
+            {price && testPayments && <p className="field-hint">Test mode: payments go through Razorpay&rsquo;s test system and no real money is taken.</p>}
+            <p className="field-hint">The organizers will see your name, email{questions.length ? " and answers" : ""}. Nothing is shown publicly. We&rsquo;ll email you about your place (confirmation, waitlist, changes) and a reminder before the event.</p>
+          </div>
         }
-        return (
-          <label key={q.id} className="form-field" htmlFor={id}>
-            {q.label}{!q.required && <small>Optional</small>}
-            {q.kind === "long" && <textarea id={id} rows={3} {...invalid} maxLength={1000} value={typeof value === "string" ? value : ""} onChange={(e) => setValue(e.target.value)} required={q.required} />}
-            {q.kind === "short" && <input id={id} type="text" {...invalid} maxLength={200} value={typeof value === "string" ? value : ""} onChange={(e) => setValue(e.target.value)} required={q.required} />}
-            {q.kind === "choice" && (
-              <select id={id} {...invalid} value={typeof value === "string" ? value : ""} onChange={(e) => setValue(e.target.value)} required={q.required}>
-                <option value="">Choose one</option>
-                {q.options.map((o) => <option key={o} value={o}>{o}</option>)}
-              </select>
-            )}
-          </label>
-        );
-      })}
-      <label className="consent-check"><input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />Email me updates from the organizers about this event (optional)</label>
-      {price && mode === "approval" && <p className="field-hint">If you&rsquo;re approved, you&rsquo;ll have a day to pay {price} to confirm your place.</p>}
-      {price && testPayments && <p className="field-hint">Test mode: payments go through Razorpay&rsquo;s test system and no real money is taken.</p>}
-      <p className="field-hint">The organizers will see your name, email{questions.length ? " and answers" : ""}. Nothing is shown publicly. We&rsquo;ll email you about your place (confirmation, waitlist, changes) and a reminder before the event.</p>
-      {message}
-      <button type="submit" className="button button-red event-reg-button" disabled={pending}>
-        {pending && <Loader2 size={16} className="spin" aria-hidden="true" />}{mode === "approval" ? "Request to join" : price ? `Register and pay ${price}` : "Register"}
-      </button>
-    </form>
+      />
+    </div>
   );
 }
