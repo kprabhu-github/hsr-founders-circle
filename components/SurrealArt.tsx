@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-// Heading illustrations: people-based flat scenes from unDraw (free for commercial use,
-// no attribution required), tinted to the brand red with a soft pink blob behind.
-// Files live in /public/illustrations/scenes/<name>.svg
+// Heading illustrations: hand-inked people scenes (WebP, 1200x800).
+// Files live in /public/illustrations/scenes/<name>.webp
 
 export const SURREAL_NAMES = [
   "story", "builders", "gathering", "connect", "gallery", "partners", "circle", "membership",
@@ -16,7 +15,9 @@ export default function SurrealArt({ name, className = "" }: { name: SurrealName
   return (
     <img
       className={`surreal ${className}`.trim()}
-      src={`/illustrations/scenes/${name}.svg`}
+      src={`/illustrations/scenes/${name}.webp`}
+      width={1200}
+      height={800}
       alt=""
       aria-hidden="true"
       loading="lazy"
