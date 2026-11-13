@@ -2165,3 +2165,13 @@ textarea.sf-input[aria-invalid=true],select.sf-input[aria-invalid=true]{border-c
 @media (max-width:560px){.sf-actions .button{flex:1 1 auto}.sf-next{flex:1 1 100%}.sf-next .button{flex:1}}
 @media (prefers-reduced-motion:reduce){.sf-screen[data-dir]{animation:none}.sf-progress span,.sf-option{transition:none}}
 .submission-step-form{display:grid;gap:14px}
+
+/* Surreal ink illustrations (components/SurrealArt.tsx): ink = currentColor, spot red = --illo-accent */
+.surreal{display:block;width:100%;height:auto;color:var(--ink);--illo-accent:var(--red);overflow:visible}
+.surreal .k{fill:currentColor}.surreal .r{fill:var(--illo-accent)}.surreal .w{fill:#fff}.surreal .face{fill:currentColor;stroke:none}
+.page-heading.has-art:has(.surreal){grid-template-columns:minmax(0,700px) minmax(280px,420px)}
+.page-heading.has-art>.surreal.heading-art{width:100%;max-width:420px}
+.about-hero>.about-art{background:transparent;padding:14px 10px 0;height:390px;width:100%}
+@media(max-width:860px){.page-heading.has-art:has(.surreal){grid-template-columns:minmax(0,1fr)}.page-heading.has-art>.surreal.heading-art{width:260px;margin-bottom:6px}.about-hero>.about-art{height:auto;max-height:300px}}
+@media(max-width:600px){.page-heading.has-art>.surreal.heading-art{width:220px}}
+@media(prefers-reduced-motion:no-preference){.surreal{animation:illo-in var(--dur-reveal) var(--ease-out) both}}

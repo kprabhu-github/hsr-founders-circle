@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { CtaBand, FaqSection, StepsSection } from "@/components/PageSections";
 import { liveMemberFeatures, memberFeatures, premiumFeatures, faq } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
-import Illustration from "@/components/Illustration";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Community & Premium Membership" };
 
@@ -44,7 +44,7 @@ export default function MembershipPage() {
           <span className="eyebrow">MEMBERSHIP OPTIONS</span>
           <h1>Every founder deserves <span>a useful Circle.</span></h1>
           <p>{isPreviewMode ? "Open community membership, verified founder credentials and optional Premium benefits are separate parts of the experience." : "Joining is free, and founder verification is a separate, free review — never something you can buy."}</p>
-          <Illustration name="badge" className="heading-art" />
+          <SurrealArt name="membership" className="heading-art" />
         </div>
         <div className={`membership-plan-grid membership-page-grid${isPreviewMode ? "" : " single"}`}>
           <div className="membership-card">

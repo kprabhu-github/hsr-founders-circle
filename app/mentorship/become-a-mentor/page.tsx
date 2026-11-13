@@ -6,7 +6,7 @@ import { AlreadyOpenNotice, MentorApplicationForm } from "@/components/MentorFor
 import MentorshipSignIn from "@/components/MentorshipSignIn";
 import { getCurrentMember } from "@/lib/auth/session";
 import { findOpenMentorApplication } from "@/lib/mentorship";
-import Illustration from "@/components/Illustration";
+import SurrealArt from "@/components/SurrealArt";
 
 // Per-member content (sign-in state, open application): never cache.
 export const dynamic = "force-dynamic";
@@ -71,7 +71,7 @@ export default function BecomeAMentorPage() {
             <a href="#apply" className="button button-red">Apply to mentor <ArrowUpRight size={16} aria-hidden="true" /></a>
             <Link href="/mentorship/get-a-mentor" className="button button-light">Looking for a mentor instead?</Link>
           </div>
-          <Illustration name="mentor" className="heading-art" />
+          <SurrealArt name="mentorGive" className="heading-art" />
         </div>
       </div>
 

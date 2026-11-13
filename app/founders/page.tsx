@@ -3,6 +3,7 @@ import FoundersPreview from "@/components/FoundersPreview";
 import EmptyState from "@/components/EmptyState";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { isPreviewMode } from "@/lib/preview";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Find Founders" };
 
@@ -72,10 +73,11 @@ export default function FoundersPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">CIRCLE CONNECT</span>
           <h1>Meet people who <span>get the journey.</span></h1>
           <p>Find founders by expertise, stage and what they need — with privacy built in from the start.</p>
+          <SurrealArt name="connect" className="heading-art" />
         </div>
         <div className="values-grid">
           {DIRECTORY_RULES.map(({ Icon, title, text }) => (

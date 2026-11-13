@@ -11,6 +11,7 @@ import { isPreviewMode } from "@/lib/preview";
 import { istNowKey } from "@/lib/events/calendar";
 import { loadSiteEvents } from "@/lib/events/load";
 import { getViewer } from "@/lib/events/viewer";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Events" };
 // Events come from the database and members-only events depend on who is signed in.
@@ -112,10 +113,11 @@ export default async function EventsPage() {
     <div className="page-shell page-shell-full">
       <JsonLd data={eventsJsonLd(events.filter((e) => !e.cancelled))} />
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">CIRCLE GATHERINGS</span>
           <h1>Good things happen <span>in good company.</span></h1>
           <p>Small, purposeful gatherings where founders meet, solve real problems and help each other move forward.</p>
+          <SurrealArt name="gathering" className="heading-art" />
         </div>
         {failed && <LoadFailed />}
         <EventCalendar events={events} initialNowKey={istNowKey(new Date())} />

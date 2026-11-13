@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { PITCH_READY, STATUS_LABELS } from "@/lib/circles";
-import Illustration from "@/components/Illustration";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata: Metadata = {
   title: "Pitch Ready",
@@ -38,7 +38,7 @@ export default function PitchReadyPage() {
             <Link href="/resources/investors" className="button button-red">Investor readiness, available now <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link href="/mentorship/get-a-mentor" className="button button-light">Get a mentor</Link>
           </div>
-          <Illustration name="pitch" className="heading-art" />
+          <SurrealArt name="pitch" className="heading-art" />
         </div>
       </div>
 

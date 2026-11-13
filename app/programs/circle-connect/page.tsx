@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Ban, Check, ChevronRight, Compass, Handshake, MessagesSquare, Rocket, Sprout, TrendingUp } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { CtaBand, FaqSection, StepsSection } from "@/components/PageSections";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata: Metadata = {
   title: "Circle Connect: Find Your Next Customer",
@@ -58,6 +59,7 @@ export default function CircleConnectPage() {
           <div className="hero-cta">
             <Link href="/member/customer-growth" className="button button-red">Find customer connections <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <a href="#how" className="button button-light">How it works</a>
+            <SurrealArt name="customer" className="heading-art" />
           </div>
         </div>
       </div>

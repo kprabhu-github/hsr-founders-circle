@@ -4,6 +4,7 @@ import PartnersPreview from "@/components/PartnersPreview";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { contact } from "@/lib/community";
 import { isPreviewMode } from "@/lib/preview";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Partner with the Circle" };
 
@@ -88,10 +89,11 @@ export default function PartnersPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">PARTNERSHIPS & SPONSORSHIP</span>
           <h1>Partner with <span>purpose.</span></h1>
           <p>Support experiences, learning and shared opportunities that deliver genuine value to the founder community.</p>
+          <SurrealArt name="partners" className="heading-art" />
         </div>
         <div className="values-grid">
           {OPTIONS.map(({ Icon, title, desc }) => (

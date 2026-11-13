@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { CtaBand, FaqSection, StepsSection } from "@/components/PageSections";
 import { programs } from "@/lib/content";
 import { isPreviewMode } from "@/lib/preview";
-import Image from "next/image";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Founder Programs" };
 
@@ -28,7 +28,7 @@ export default function ProgramsPage() {
           <span className="eyebrow">RECURRING FOUNDER EXPERIENCES</span>
           <h1>Not just events. <span>Programs with purpose.</span></h1>
           <p>{isPreviewMode ? "Proposed formats that turn the energy of a founder community into learning, collaboration and practical support." : "Formats that turn the energy of a founder community into learning, collaboration and practical support."}</p>
-          <Image src="/illustrations/founder-hot-seat.webp" alt="" width={1254} height={1254} sizes="(max-width: 600px) 220px, (max-width: 860px) 260px, 380px" className="heading-art heading-art-img" priority />
+          <SurrealArt name="programs" className="heading-art" />
         </div>
         <div className="program-page-grid">
           {shown.map((p, i) => {

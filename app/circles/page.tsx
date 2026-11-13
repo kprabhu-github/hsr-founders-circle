@@ -4,7 +4,7 @@ import { CalendarDays, Handshake, MessageSquare, UsersRound } from "lucide-react
 import CircleCards from "@/components/CircleCards";
 import { CtaBand, FaqSection, FeatureSection, StepsSection } from "@/components/PageSections";
 import { circles } from "@/lib/circles";
-import Illustration from "@/components/Illustration";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata: Metadata = {
   title: "Founder Circles",
@@ -33,7 +33,7 @@ export default function CirclesPage() {
           <span className="eyebrow">FOUNDER CIRCLES</span>
           <h1>Your sector. <span>Your people.</span></h1>
           <p>Circles are small peer groups for founders building in the same space. They&rsquo;re planned with members, and each opens once it has a host. Until then, every Circle below is marked as planned.</p>
-          <Illustration name="circle" className="heading-art" />
+          <SurrealArt name="circle" className="heading-art" />
         </div>
         <CircleCards items={circles} />
         <div className="notice-box">Circle names, hosts and launch order are still being decided with Founder Circle leadership and members. Don&rsquo;t see your sector? <Link href="/join">Join</Link> and tell an organizer.</div>

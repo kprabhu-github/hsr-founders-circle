@@ -10,6 +10,7 @@ import { programs } from "@/lib/content";
 import { journeyStageJsonLd } from "@/lib/ai-readable/json-ld";
 import { JOURNEY_LAST_REVIEWED, JOURNEY_STAGES, getJourneyStage } from "@/lib/journey/stages";
 import { checklistItems, neighbours, stageCards } from "@/lib/journey/views";
+import SurrealArt from "@/components/SurrealArt";
 
 type Params = { stage: string };
 
@@ -50,6 +51,7 @@ export default async function JourneyStagePage({ params }: { params: Promise<Par
           <span className="eyebrow">STAGE {String(number).padStart(2, "0")} OF {JOURNEY_STAGES.length}</span>
           <h1>{stage.label}</h1>
           <p>{stage.summary}</p>
+          <SurrealArt name="journey" className="heading-art" />
         </div>
 
         <div className="journey-stage-layout">

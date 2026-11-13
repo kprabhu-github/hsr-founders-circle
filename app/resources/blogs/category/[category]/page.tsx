@@ -8,6 +8,7 @@ import { BLOG_PATH, CATEGORY_ICONS, CategoryNav, PostGrid, categoryCounts } from
 import { isBlogCategory, postsInCategory } from "@/lib/blog/catalog";
 import { SITE_POSTS } from "@/lib/blog/site";
 import { BLOG_CATEGORIES, BLOG_CATEGORY_SLUGS } from "@/lib/blog/types";
+import SurrealArt from "@/components/SurrealArt";
 
 type Params = { category: string };
 
@@ -40,10 +41,11 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
           <Link href={BLOG_PATH}>Founder blogs</Link><ChevronRight size={13} aria-hidden="true" />
           <span aria-current="page">{info.label}</span>
         </nav>
-        <header className="page-heading blog-category-heading">
+        <header className="page-heading has-art blog-category-heading">
           <span className="eyebrow">FOUNDER BLOGS · CATEGORY</span>
           <h1><span className="blog-category-icon"><Icon size={28} aria-hidden="true" /></span>{info.label}</h1>
           <p>{info.description}</p>
+          <SurrealArt name="writing" className="heading-art" />
         </header>
         <CategoryNav current={category} counts={categoryCounts(SITE_POSTS)} />
 

@@ -3,8 +3,9 @@ import { ArrowUpRight, BadgeCheck, Building2, HeartHandshake, LockKeyhole, Scale
 import { OrganizersSection } from "@/components/TrustSections";
 import { CtaBand, FaqSection, FeatureSection, StepsSection, StorySection } from "@/components/PageSections";
 import HouseRules from "@/components/HouseRules";
-import { communityPhotos, organizers } from "@/lib/community";
+import { organizers } from "@/lib/community";
 import { isPreviewMode } from "@/lib/preview";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "About the Circle" };
 
@@ -29,18 +30,17 @@ const HOW_WE_RUN = [
 ];
 
 export default function AboutPage() {
-  const storyPhoto = communityPhotos[0];
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">OUR STORY</span>
           <h1>Built for founders.<br /><span>Built around trust.</span></h1>
           <p>Founder Circle is a Bengaluru-rooted community growing toward an India-wide network of 10,000 verified, engaged founders.</p>
+          <SurrealArt name="story" className="heading-art" />
         </div>
         <div className="about-hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {storyPhoto ? <img src={storyPhoto.src} alt={storyPhoto.alt} /> : <img src="/assets/founder-roundtable.webp" alt="Illustrative roundtable with Indian founders" />}
+          <SurrealArt name="builders" className="about-art" />
           <div>
             <span className="eyebrow">THE THINKING BEHIND THE CIRCLE</span>
             <h2>Conversations that help builders move forward.</h2>

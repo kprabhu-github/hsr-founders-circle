@@ -4,6 +4,7 @@ import EmptyState from "@/components/EmptyState";
 import { CtaBand, FaqSection, FeatureSection } from "@/components/PageSections";
 import { communityPhotos, contact } from "@/lib/community";
 import { isPreviewMode } from "@/lib/preview";
+import SurrealArt from "@/components/SurrealArt";
 
 export const metadata = { title: "Founder Meetups & Photo Gallery" };
 
@@ -21,7 +22,7 @@ export default function GalleryPage() {
   return (
     <div className="page-shell page-shell-full">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading has-art">
           <span className="eyebrow">MEETUPS IN ACTION</span>
           <h1>Founders in <span>the Circle.</span></h1>
           <p>
@@ -29,6 +30,7 @@ export default function GalleryPage() {
               ? "A home for founder conversations, roundtables, meetups, speaker sessions and get-togethers. Replace all concept photography with authorized real Founder Circle media before launch."
               : "Founder conversations, roundtables, meetups and get-togethers from across the Circle — shared with the permission of the people in them."}
           </p>
+          <SurrealArt name="gallery" className="heading-art" />
         </div>
         {hasRealPhotos ? (
           <div className="real-photo-grid gallery-real">

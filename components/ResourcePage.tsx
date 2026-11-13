@@ -6,6 +6,13 @@ import ResourceSubmissionForm from "@/components/ResourceSubmissionForm";
 import { getCurrentMember } from "@/lib/auth/session";
 import type { SubmissionKind } from "@/lib/resource-submissions-options";
 import Illustration, { type IllustrationName } from "@/components/Illustration";
+import SurrealArt, { type SurrealName } from "@/components/SurrealArt";
+
+/** Resource pages keep their short art names; each maps onto a surreal ink scene. */
+const SURREAL_FOR: Partial<Record<IllustrationName, SurrealName>> = {
+  growth: "growth", pitch: "pitch", microphone: "speaker", news: "news", documents: "documents",
+  tools: "tools", writing: "writing", conversation: "conversation", gallery: "gallery", circle: "circle",
+};
 
 export const RESOURCE_NAV = [
   { href: "/resources", label: "Overview" },
@@ -38,7 +45,7 @@ export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref
         <h1>{title}</h1>
         <p>{intro}</p>
         {ctaLabel && <a href={ctaHref} className="button button-red">{ctaLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
-        {art && <Illustration name={art} className="heading-art" />}
+        {art && (SURREAL_FOR[art] ? <SurrealArt name={SURREAL_FOR[art]!} className="heading-art" /> : <Illustration name={art} className="heading-art" />)}
       </div>
       <nav className="resource-subnav" aria-label="Resource pages">
         {RESOURCE_NAV.map((item) => (
