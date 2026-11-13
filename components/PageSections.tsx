@@ -70,7 +70,7 @@ export function StepsSection({ id, eyebrow, title, description, steps }: Section
     <section className="section-pad page-section tone-white" aria-labelledby={id}>
       <div className="container">
         <Reveal>
-          <div className="steps-panel">
+          <div className="steps-panel glow-surface">
             <div className="steps-intro">
               <span className="eyebrow">{eyebrow}</span>
               <h2 id={id}>{title}</h2>

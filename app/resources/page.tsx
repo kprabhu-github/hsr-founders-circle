@@ -53,7 +53,7 @@ export default function ResourcesPage() {
       />
 
       <div className="container">
-        <Link href="/resources/government-support" className="featured-guide">
+        <Link href="/resources/government-support" className="featured-guide glow-surface">
           <span className="featured-guide-icon"><Landmark size={26} aria-hidden="true" /></span>
           <span className="featured-guide-copy">
             <span className="get-badge get-badge-live"><Check size={12} aria-hidden="true" /> Available now</span>

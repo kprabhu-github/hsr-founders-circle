@@ -56,7 +56,7 @@ export default async function JourneyStagePage({ params }: { params: Promise<Par
 
         <div className="journey-stage-layout">
           <aside className="journey-stage-side" aria-label="About this stage">
-            <div className="journey-here-if">
+            <div className="journey-here-if glow-surface">
               <h2>You&rsquo;re here if</h2>
               <p>{stage.hereIf}</p>
             </div>

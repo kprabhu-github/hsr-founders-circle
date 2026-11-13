@@ -83,7 +83,7 @@ export default function AboutPage() {
       {organizers.length > 0 && <OrganizersSection />}
 
       <div className="container">
-        <div className="organizers-placeholder about-involved">
+        <div className="organizers-placeholder about-involved glow-surface">
           <div>
             <span className="eyebrow">{organizers.length > 0 ? "GET INVOLVED" : "MEET THE ORGANIZERS"}</span>
             <h2>{organizers.length > 0 ? "Help build the Circle with us." : "The people behind the Circle."}</h2>
