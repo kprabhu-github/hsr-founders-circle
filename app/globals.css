@@ -2175,3 +2175,10 @@ textarea.sf-input[aria-invalid=true],select.sf-input[aria-invalid=true]{border-c
 @media(max-width:860px){.page-heading.has-art:has(.surreal){grid-template-columns:minmax(0,1fr)}.page-heading.has-art>.surreal.heading-art{width:260px;margin-bottom:6px}.about-hero>.about-art{height:auto;max-height:300px}}
 @media(max-width:600px){.page-heading.has-art>.surreal.heading-art{width:220px}}
 @media(prefers-reduced-motion:no-preference){.surreal{animation:illo-in var(--dur-reveal) var(--ease-out) both}}
+
+/* Mouse-following red glow. Add `glow-surface` to a dark section/panel (see components/MouseGlow.tsx). Use sparingly. */
+.glow-surface{position:relative;overflow:hidden;isolation:isolate}
+.glow-surface::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),rgba(244,49,56,.24),rgba(244,49,56,.08) 45%,transparent 72%)}
+.glow-surface.is-glowing::before{opacity:1}
+.glow-surface.verify-panel>*,.glow-surface.ask-section>*,.glow-surface.dark-card>*{position:relative;z-index:1}
+@media(hover:none){.glow-surface::before{display:none}}

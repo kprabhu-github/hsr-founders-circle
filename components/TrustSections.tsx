@@ -62,7 +62,7 @@ export function TrustSection() {
         </div>
 
         <Reveal>
-          <div className="verify-panel" aria-labelledby="verify-heading">
+          <div className="verify-panel glow-surface" aria-labelledby="verify-heading">
             <div className="verify-intro">
               <span className="eyebrow">FOUNDER VERIFICATION</span>
               <h3 id="verify-heading">How a founder gets verified</h3>

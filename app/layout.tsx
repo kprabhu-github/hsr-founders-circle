@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import MouseGlow from "@/components/MouseGlow";
 import JsonLd from "@/components/JsonLd";
 import { siteJsonLd } from "@/lib/ai-readable/json-ld";
 import { SITE_URL, isSiteIndexable } from "@/lib/ai-readable/site";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <JsonLd data={siteJsonLd()} />
     <a href="#main-content" className="skip-link">Skip to main content</a>
     <SmoothScroll />
+    <MouseGlow />
     <Header />
     <main id="main-content" tabIndex={-1}>{children}</main>
     <Footer />
