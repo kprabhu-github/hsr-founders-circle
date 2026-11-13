@@ -551,6 +551,24 @@ const SCENES = {
     </>
   ),
 
+
+  /** About panel: founders build a tower together, a balloon lifting the last block. */
+  builders: (
+    <>
+      <Sun x={324} y={70} r={26} /><Cloud x={78} y={70} s={0.9} /><Bird x={196} y={40} /><Bird x={216} y={52} s={0.7} />
+      <Island x={200} y={256} w={320} />
+      <rect className="w" x="176" y="212" width="48" height="44" strokeWidth="3.4" /><path strokeWidth="2" d="M188 224h24M188 234h14" />
+      <rect className="w" x="182" y="170" width="48" height="42" strokeWidth="3.4" transform="rotate(-3 206 191)" /><path strokeWidth="2" d="M194 182h24" />
+      <rect className="w" x="172" y="130" width="46" height="40" strokeWidth="3.4" transform="rotate(4 195 150)" />
+      <path className="r" stroke="none" d="M184 96h30v34h-30z" transform="translate(4 4)" /><rect className="w" x="180" y="92" width="30" height="34" strokeWidth="3.4" transform="rotate(-2 195 109)" />
+      <path d="M196 92V52" strokeWidth="2.6" /><path className="r" strokeWidth="2.4" d="M196 52h24l-7 8 7 8h-24z" />
+      <TV x={96} y={160} s={0.8} face="smile" legs armR={[44, 22]} />
+      <TV x={300} y={160} s={0.8} face="heart" screen="r" legs armL={[-44, 22]} />
+      <Balloon x={262} y={92} s={0.9} />
+      <Spark x={44} y={150} /><Spark x={360} y={200} s={0.8} />
+    </>
+  ),
+
   /** Conversation / resources: two TV heads trading speech bubbles on a bench in the clouds. */
   conversation: (
     <>
