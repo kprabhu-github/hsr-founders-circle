@@ -19,76 +19,112 @@ const fillOf = (t: Tone) => ({ fill: strokeOf(t) });
 type Pose = { aL: [Pt, Pt]; aR: [Pt, Pt]; lL: [Pt, Pt]; lR: [Pt, Pt]; head?: Pt };
 
 const STAND: Pose = {
-  aL: [[-18, -22], [-16, -2]], aR: [[18, -22], [16, -2]],
-  lL: [[-7, 32], [-9, 64]], lR: [[7, 32], [9, 64]],
+  aL: [[-19, -26], [-18, -4]], aR: [[19, -26], [18, -4]],
+  lL: [[-7, 31], [-9, 62]], lR: [[7, 31], [9, 62]],
 };
 const pose = (o: Partial<Pose>): Pose => ({ ...STAND, ...o });
-const SIT = pose({ lL: [[28, -2], [30, 34]], lR: [[25, 5], [37, 36]], aL: [[-6, -24], [10, -14]], aR: [[8, -24], [24, -12]] });
+const SIT = pose({ lL: [[28, -2], [31, 32]], lR: [[25, 5], [38, 34]], aL: [[-8, -26], [10, -14]], aR: [[8, -26], [24, -12]] });
 
 const POSES = {
   stand: STAND,
-  point: pose({ aR: [[32, -52], [54, -64]] }),
-  present: pose({ aR: [[34, -40], [58, -36]] }),
-  wave: pose({ aR: [[28, -54], [32, -82]] }),
-  cheer: pose({ aL: [[-28, -54], [-32, -82]], aR: [[28, -54], [32, -82]] }),
-  hold: pose({ aL: [[-18, -24], [-5, -32]], aR: [[18, -24], [5, -32]] }),
-  shake: pose({ aR: [[26, -30], [42, -30]] }),
-  hug: pose({ aR: [[28, -48], [46, -46]] }),
-  walk: pose({ lL: [[-14, 30], [-28, 62]], lR: [[12, 32], [14, 64]], aL: [[-14, -24], [-8, -4]], aR: [[22, -26], [32, -8]] }),
+  point: pose({ aR: [[30, -52], [54, -62]] }),
+  present: pose({ aR: [[32, -42], [58, -38]] }),
+  wave: pose({ aR: [[28, -56], [31, -84]] }),
+  cheer: pose({ aL: [[-28, -56], [-31, -84]], aR: [[28, -56], [31, -84]] }),
+  hold: pose({ aL: [[-18, -26], [-5, -34]], aR: [[18, -26], [5, -34]] }),
+  shake: pose({ aR: [[26, -32], [44, -32]] }),
+  hug: pose({ aR: [[28, -50], [47, -48]] }),
+  walk: pose({ lL: [[-14, 30], [-28, 60]], lR: [[12, 32], [14, 62]], aL: [[-16, -26], [-10, -6]], aR: [[22, -28], [32, -10]] }),
   sit: SIT,
   sitType: { ...SIT, aL: [[8, -30], [28, -22]], aR: [[12, -26], [32, -19]] },
-  sitPoint: { ...SIT, aR: [[26, -46], [48, -58]] },
-  sitChin: { ...SIT, aR: [[22, -16], [5, -47]] },
+  sitPoint: { ...SIT, aR: [[26, -48], [48, -58]] },
+  sitChin: { ...SIT, aR: [[22, -18], [6, -50]] },
   sitRead: { ...SIT, aL: [[10, -28], [26, -38]], aR: [[12, -24], [28, -32]] },
-  sitCup: { ...SIT, aR: [[22, -30], [30, -38]] },
+  sitCup: { ...SIT, aR: [[22, -32], [30, -40]] },
 } satisfies Record<string, Pose>;
 export type PoseName = keyof typeof POSES;
 
-type Hair = "short" | "curly" | "long" | "bun" | "bald" | "wavy";
+type HairKind = "short" | "curly" | "long" | "bun" | "bald" | "wavy";
 
-function Hair({ kind }: { kind: Hair }) {
+function Hair({ kind }: { kind: HairKind }) {
   const k = { fill: "currentColor", stroke: "none" } as const;
   switch (kind) {
-    case "short": return <path {...k} d="M-12.5-1C-15-17-2-19 6-17c9 2 9 10 6.5 16-3-6-10-8-25 0z" />;
-    case "curly": return <g {...k}><circle cx="-9" cy="-9" r="5.5" /><circle cx="-2" cy="-14" r="6" /><circle cx="6" cy="-13" r="6" /><circle cx="11" cy="-6" r="5" /><circle cx="-12" cy="-2" r="4.5" /></g>;
-    case "long": return <path {...k} d="M-13 5C-17-16 17-16 13 5L15 24Q11 28 8 21L9-2Q0-10-9-2L-8 21Q-11 28-15 24z" />;
-    case "wavy": return <path {...k} d="M-13 3C-17-17 17-17 13 3C16 10 12 16 14 22Q9 26 8 19Q7 11 9-1Q0-9-9-1Q-8 11-9 19Q-10 26-14 22C-12 16-16 10-13 3z" />;
-    case "bun": return <g {...k}><path d="M-12.5-1C-15-16-3-18 4-17c9 2 10 10 8.5 16-3-6-10-8-25 0z" /><circle cx="2" cy="-19" r="5.5" /></g>;
+    case "short": return <path {...k} d="M-12.6 1C-15-11-9-17.5 0-17.5C9-17.5 15-11 12.6 1C11-4 8-8.5 2-9C-3-9.4-9-6-12.6 1z" />;
+    case "curly": return <g {...k}><circle cx="-10" cy="-8" r="6" /><circle cx="-4" cy="-13.5" r="6.4" /><circle cx="4" cy="-14" r="6.4" /><circle cx="10.5" cy="-8" r="6" /><circle cx="-13" cy="-1" r="4.6" /><circle cx="13" cy="-1" r="4.6" /><circle cx="0" cy="-10" r="6" /></g>;
+    case "long": return <path {...k} d="M-13.5 3C-18-14-9-19 0-19C9-19 18-14 13.5 3L15 26Q10.5 31 6.5 23L8.5 1C4-8-4-8-8.5 1L-6.5 23Q-10.5 31-15 26z" />;
+    case "wavy": return <path {...k} d="M-13.5 3C-18-14-9-19 0-19C9-19 18-14 13.5 3C17 10 12 15 15 21Q9.5 27 8 19Q7 11 8.5 1C4-8-4-8-8.5 1Q-7 11-8 19Q-9.5 27-15 21C-12 15-17 10-13.5 3z" />;
+    case "bun": return <g {...k}><path d="M-12.6 1C-15-12-8-17.5 0-17.5C8-17.5 15-12 12.6 1C10-5 6-9 0-9C-6-9-10-5-12.6 1z" /><circle cx="3" cy="-20" r="6" /></g>;
     default: return null;
   }
 }
 
+function Hand({ from, to }: { from: Pt; to: Pt }) {
+  const ang = (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
+  return (
+    <g transform={`translate(${to[0]} ${to[1]}) rotate(${ang})`}>
+      <path d="M-4-4.4C1-5.4 8-5.2 11-2.8C12.6-1.4 12.4 0 11.2 1.4C9.6 3.4 5 5.4-1 4.8z" fill="#fff" strokeWidth="2.2" />
+      <path d="M0-4.2C1.2-9.4 7-9.6 7.6-5" fill="#fff" strokeWidth="2.1" />
+      <path d="M7.4-1.6h3.6M7 1.4h3.4" strokeWidth="1.2" />
+    </g>
+  );
+}
+
+function Shoe({ x, y, dir }: { x: number; y: number; dir: 1 | -1 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${dir} 1)`}>
+      <path fill="currentColor" stroke="none" d="M-6-7C-6-11 2-11 4-7C9-6 14-3 14 2H-7z" />
+      <path stroke="#fff" strokeWidth="1.3" d="M-6 0H13" />
+    </g>
+  );
+}
+
 function P({
-  x, y, s = 0.95, pose: pn = "stand", flip = false, top = "w", bottom = "k", hair = "short", beard = false, glasses = false,
+  x, y, s = 0.95, pose: pn = "stand", flip = false, top = "w", bottom = "k", hair = "short", beard = false, glasses = false, jacket = false,
 }: {
-  x: number; y: number; s?: number; pose?: PoseName; flip?: boolean; top?: Tone; bottom?: Tone; hair?: Hair; beard?: boolean; glasses?: boolean;
+  x: number; y: number; s?: number; pose?: PoseName; flip?: boolean; top?: Tone; bottom?: Tone; hair?: HairKind; beard?: boolean; glasses?: boolean; jacket?: boolean;
 }) {
   const p = POSES[pn];
-  const tube = (pts: Pt[], w: number, t: Tone) => {
-    const d = "M" + pts.map((q) => q.join(" ")).join("L");
-    return (<g><path d={d} strokeWidth={w + 4.6} /><path d={d} strokeWidth={w} style={{ stroke: strokeOf(t) }} /></g>);
+  const seated = p.lL[1][0] > 20;
+  const limb = (pts: Pt[], widths: number[], t: Tone) => {
+    const segs = pts.slice(1).map((q, i) => `M${pts[i].join(" ")}L${q.join(" ")}`);
+    return (
+      <g>
+        {segs.map((d, i) => <path key={`o${i}`} d={d} strokeWidth={widths[i] + 4.6} />)}
+        {segs.map((d, i) => <path key={`f${i}`} d={d} strokeWidth={widths[i]} style={{ stroke: strokeOf(t) }} />)}
+      </g>
+    );
   };
+  const feminine = hair === "long" || hair === "wavy" || hair === "bun";
   const hx = p.head?.[0] ?? (p.aR[1][0] > 40 ? 2 : 0);
-  const hy = p.head?.[1] ?? -62;
+  const hy = p.head?.[1] ?? -67;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      {tube([[-7, 2], ...p.lL], 12, bottom)}
-      {tube([[7, 2], ...p.lR], 12, bottom)}
-      <g fill="currentColor" stroke="none"><ellipse cx={p.lL[1][0] - 2} cy={p.lL[1][1] + 4} rx="9" ry="4" /><ellipse cx={p.lR[1][0] + 4} cy={p.lR[1][1] + 4} rx="9" ry="4" /></g>
-      <path d="M-16-47Q0-53 16-47L13 4Q0 7-13 4z" strokeWidth="2.6" style={fillOf(top)} />
-      {top !== "k" && <path d="M-5-48L0-41L5-48" strokeWidth="2" />}
-      {tube([[-13, -44], ...p.aL], 9, top)}
-      {tube([[13, -44], ...p.aR], 9, top)}
-      <circle cx={p.aL[1][0]} cy={p.aL[1][1]} r="5" fill="#fff" strokeWidth="2.4" />
-      <circle cx={p.aR[1][0]} cy={p.aR[1][1]} r="5" fill="#fff" strokeWidth="2.4" />
+      {limb([[-7, 2], ...p.lL], [14, 12], bottom)}
+      {limb([[7, 2], ...p.lR], [14, 12], bottom)}
+      <Shoe x={p.lL[1][0] - (seated ? 2 : 1)} y={p.lL[1][1] + 2} dir={seated ? 1 : -1} />
+      <Shoe x={p.lR[1][0] + (seated ? 2 : 1)} y={p.lR[1][1] + 2} dir={seated ? 1 : 1} />
+      <path d="M-15.5-47C-16-53-9-54-4-54.5Q0-52 4-54.5C9-54 16-53 15.5-47L13.5-20Q14.5-8 12.5 4Q0 8-12.5 4Q-14.5-8-13.5-20z" strokeWidth="2.6" style={fillOf(top)} />
+      {jacket ? (
+        <g><path d="M-4.5-54.5L0-34L4.5-54.5z" fill="#fff" strokeWidth="1.8" /><path d="M0-34V5M-4.5-54.5L-1-30M4.5-54.5L1-30" strokeWidth="1.8" /></g>
+      ) : (
+        <path d="M-5-54.4Q0-47 5-54.4" strokeWidth="2" />
+      )}
+      {limb([[-13.5, -46], ...p.aL], [10.4, 8.8], top)}
+      {limb([[13.5, -46], ...p.aR], [10.4, 8.8], top)}
+      <Hand from={p.aL[0]} to={p.aL[1]} />
+      <Hand from={p.aR[0]} to={p.aR[1]} />
       <g transform={`translate(${hx} ${hy})`}>
-        <path d="M0 10v6" strokeWidth="9" style={{ stroke: "#fff" }} />
-        <circle r="12.5" fill="#fff" strokeWidth="2.6" />
+        <path d="M0 11v7" strokeWidth="9" style={{ stroke: "#fff" }} />
+        <circle cx="-11.4" cy="1.5" r="2.7" fill="#fff" strokeWidth="2" /><circle cx="11.4" cy="1.5" r="2.7" fill="#fff" strokeWidth="2" />
+        <path d="M-11.2-2C-11.2-15 11.2-15 11.2-2C11.2 8 6.5 14.4 0 14.4C-6.5 14.4-11.2 8-11.2-2z" fill="#fff" strokeWidth="2.6" />
         <Hair kind={hair} />
-        {beard && <path fill="currentColor" stroke="none" d="M-11.5 1C-11 15 11 15 11.5 1C8 7-8 7-11.5 1z" />}
-        <g fill="currentColor" stroke="none"><circle cx="-4.2" cy="0" r="1.4" /><circle cx="4.2" cy="0" r="1.4" /></g>
-        <path d="M-3 5.5q3 2.8 6 0" strokeWidth="1.8" style={beard ? { stroke: "#fff" } : undefined} />
-        {glasses && <g strokeWidth="1.5"><circle cx="-4.4" cy="0" r="4" /><circle cx="4.4" cy="0" r="4" /><path d="M-0.4 0h0.8" /></g>}
+        {beard && <path fill="currentColor" stroke="none" d="M-11.4 0C-11.6 13-6 15.4 0 15.4C6 15.4 11.6 13 11.4 0C9.6 7 4.6 8.4 0 8.4C-4.6 8.4-9.6 7-11.4 0z" />}
+        <g strokeWidth="1.6"><path d="M-7.6-5q2.8-2.2 5.4-.2" /><path d="M7.6-5q-2.8-2.2-5.4-.2" /></g>
+        <g fill="currentColor" stroke="none"><ellipse cx="-4.6" cy="-0.6" rx="1.5" ry="1.9" /><ellipse cx="4.6" cy="-0.6" rx="1.5" ry="1.9" /></g>
+        {feminine && !beard && <path strokeWidth="1.3" d="M-6.6-2.2l-1.7-1.2M6.6-2.2l1.7-1.2" />}
+        <path d="M0 1.6q2 3.6-.6 4.6" strokeWidth="1.4" />
+        <path d={beard ? "M-3.2 10.2q3.2 2.4 6.4 0" : "M-3.6 8q3.6 3.2 7.2 0"} strokeWidth="1.7" style={beard ? { stroke: "#fff" } : undefined} />
+        {glasses && <g strokeWidth="1.5"><circle cx="-4.6" cy="-0.6" r="4.4" /><circle cx="4.6" cy="-0.6" r="4.4" /><path d="M-0.2-0.8h0.4M-9-1l-2.4-.6M9-1l2.4-.6" /></g>}
       </g>
     </g>
   );
