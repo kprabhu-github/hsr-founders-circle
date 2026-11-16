@@ -16,3 +16,4 @@ hostinger-upload/
 next-env.d.ts
 .claude/
 .vercel
+.env*
