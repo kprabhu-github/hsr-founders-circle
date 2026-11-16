@@ -2191,3 +2191,5 @@ img.surreal{aspect-ratio:3/2;height:auto;mix-blend-mode:multiply}
 .surreal.empty-state-art{width:300px;max-width:100%;margin:0 auto 4px}
 .join-intro .surreal.intro-art{width:320px;max-width:100%;margin:0 auto 10px}
 @media(max-width:600px){.surreal.empty-state-art{width:240px}}
+
+.find-result .find-initials{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#ffe9e7;color:var(--red);font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center}
