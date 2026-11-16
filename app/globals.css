@@ -2188,3 +2188,6 @@ img.surreal{object-fit:contain;overflow:visible}
 
 img.surreal{aspect-ratio:3/2;height:auto;mix-blend-mode:multiply}
 .about-hero>img.about-art{height:auto;max-height:390px;aspect-ratio:3/2}
+.surreal.empty-state-art{width:300px;max-width:100%;margin:0 auto 4px}
+.join-intro .surreal.intro-art{width:320px;max-width:100%;margin:0 auto 10px}
+@media(max-width:600px){.surreal.empty-state-art{width:240px}}

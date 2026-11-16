@@ -6,6 +6,8 @@ export const SURREAL_NAMES = [
   "story", "builders", "gathering", "connect", "gallery", "partners", "circle", "membership",
   "mentorGive", "mentorGet", "programs", "pitch", "government", "customer", "journey", "growth",
   "speaker", "news", "documents", "tools", "writing", "conversation",
+  "journey-idea", "journey-validation", "journey-setup", "journey-first-customers", "journey-team",
+  "journey-fundraising", "journey-scaling", "funding", "tools-platform",
 ] as const;
 
 export type SurrealName = (typeof SURREAL_NAMES)[number];

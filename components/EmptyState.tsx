@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
 import Illustration, { type IllustrationName } from "@/components/Illustration";
+import SurrealArt, { SURREAL_NAMES, type SurrealName } from "@/components/SurrealArt";
 
 interface EmptyStateProps {
   Icon: LucideIcon;
   /** Optional line illustration shown instead of the icon. */
-  art?: IllustrationName;
+  art?: IllustrationName | SurrealName;
   title: string;
   body: string;
   actionHref?: string;
@@ -17,7 +18,7 @@ interface EmptyStateProps {
 export default function EmptyState({ Icon, art, title, body, actionHref, actionLabel }: EmptyStateProps) {
   return (
     <div className="empty-state">
-      {art ? <Illustration name={art} className="empty-state-art" /> : <span className="empty-state-icon"><Icon size={26} aria-hidden="true" /></span>}
+      {art ? ((SURREAL_NAMES as readonly string[]).includes(art) ? <SurrealArt name={art as SurrealName} className="empty-state-art" /> : <Illustration name={art as IllustrationName} className="empty-state-art" />) : <span className="empty-state-icon"><Icon size={26} aria-hidden="true" /></span>}
       <h2>{title}</h2>
       <p>{body}</p>
       {actionHref && actionLabel && (

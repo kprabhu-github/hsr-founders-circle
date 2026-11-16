@@ -1,3 +1,4 @@
+import SurrealArt from "@/components/SurrealArt";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
@@ -5,7 +6,6 @@ import JoinForm from "@/components/JoinForm";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { hasSession } from "@/lib/auth/session";
 import { isPreviewMode } from "@/lib/preview";
-import Illustration from "@/components/Illustration";
 
 export const metadata = { title: "Join the Circle" };
 
@@ -24,7 +24,7 @@ export default async function JoinPage() {
     <div className="join-page">
       <div className="join-form-wrap login-wrap">
         <div className="join-intro">
-          <Illustration name="conversation" className="intro-art" />
+          <SurrealArt name="circle" className="intro-art" />
           <span className="eyebrow"><span className="short-red-line" />JOIN THE CIRCLE</span>
           <h1 className="display-title">Find your people in <em>the Circle.</em></h1>
           <p className="form-subtitle">Free to join. Built for founders in Bengaluru and beyond.</p>

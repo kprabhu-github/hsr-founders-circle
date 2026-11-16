@@ -6,7 +6,7 @@ import ResourceSubmissionForm from "@/components/ResourceSubmissionForm";
 import { getCurrentMember } from "@/lib/auth/session";
 import type { SubmissionKind } from "@/lib/resource-submissions-options";
 import Illustration, { type IllustrationName } from "@/components/Illustration";
-import SurrealArt, { type SurrealName } from "@/components/SurrealArt";
+import SurrealArt, { SURREAL_NAMES, type SurrealName } from "@/components/SurrealArt";
 
 /** Resource pages keep their short art names; each maps onto a surreal ink scene. */
 const SURREAL_FOR: Partial<Record<IllustrationName, SurrealName>> = {
@@ -30,7 +30,7 @@ export const RESOURCE_NAV = [
 
 /** Breadcrumb + page heading + resource sub-navigation, shared by every Resources page. */
 export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref = "#contribute", art }: {
-  current: string; eyebrow: string; title: ReactNode; intro: string; ctaLabel?: string; ctaHref?: string; art?: IllustrationName;
+  current: string; eyebrow: string; title: ReactNode; intro: string; ctaLabel?: string; ctaHref?: string; art?: IllustrationName | SurrealName;
 }) {
   const label = RESOURCE_NAV.find((n) => n.href === current)?.label ?? "";
   return (
@@ -45,7 +45,10 @@ export function ResourceHero({ current, eyebrow, title, intro, ctaLabel, ctaHref
         <h1>{title}</h1>
         <p>{intro}</p>
         {ctaLabel && <a href={ctaHref} className="button button-red">{ctaLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
-        {art && (SURREAL_FOR[art] ? <SurrealArt name={SURREAL_FOR[art]!} className="heading-art" /> : <Illustration name={art} className="heading-art" />)}
+        {art && (() => {
+          const scene = (SURREAL_NAMES as readonly string[]).includes(art) ? (art as SurrealName) : SURREAL_FOR[art as IllustrationName];
+          return scene ? <SurrealArt name={scene} className="heading-art" /> : <Illustration name={art as IllustrationName} className="heading-art" />;
+        })()}
       </div>
       <nav className="resource-subnav" aria-label="Resource pages">
         {RESOURCE_NAV.map((item) => (

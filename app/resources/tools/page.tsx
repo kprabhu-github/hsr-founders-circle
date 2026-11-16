@@ -18,7 +18,7 @@ export default function ToolsPage() {
   return (
     <div className="page-shell page-shell-full">
       <ResourceHero
-        art="tools"
+        art="tools-platform"
         current="/resources/tools"
         eyebrow="FOUNDER TOOLS"
         title={<>Quick answers <span>to early questions.</span></>}
