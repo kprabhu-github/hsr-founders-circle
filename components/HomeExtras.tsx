@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
-  ArrowUpRight, BadgeCheck, CalendarDays, Check, Clock3, Compass, GraduationCap, Handshake,
-  MessageSquare, Rocket, Search, TrendingUp, UserRound,
+  ArrowUpRight, BadgeCheck, CalendarDays, Check, Clock3, Handshake,
+  MessageSquare, Search, UserRound,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -12,10 +12,10 @@ import Image from "next/image";
 // ---------------------------------------------------------------- Who it's for
 
 const AUDIENCES = [
-  { Icon: Rocket, title: "First-time founders", body: "You've started, or you're about to, and want people who've been a step ahead to compare notes with." },
-  { Icon: TrendingUp, title: "Founders who are scaling", body: "Hiring, raising, selling — you want peers facing the same decisions, not generic advice." },
-  { Icon: Compass, title: "Operators about to leap", body: "You're still in a job but building on the side, and want to learn from people who made the jump." },
-  { Icon: GraduationCap, title: "Mentors who give back", body: "You've built before and want to help the next set of Bengaluru founders get there faster." },
+  { img: "audience-first-time", title: "First-time founders", body: "You've started, or you're about to, and want people who've been a step ahead to compare notes with." },
+  { img: "audience-scaling", title: "Founders who are scaling", body: "Hiring, raising, selling — you want peers facing the same decisions, not generic advice." },
+  { img: "audience-operators", title: "Operators about to leap", body: "You're still in a job but building on the side, and want to learn from people who made the jump." },
+  { img: "audience-mentors", title: "Mentors who give back", body: "You've built before and want to help the next set of Bengaluru founders get there faster." },
 ];
 
 export function WhoItsFor() {
@@ -28,10 +28,10 @@ export function WhoItsFor() {
           </SectionHeading>
         </Reveal>
         <div className="audience-grid">
-          {AUDIENCES.map(({ Icon, title, body }, i) => (
+          {AUDIENCES.map(({ img, title, body }, i) => (
             <Reveal key={title} delay={i * 60}>
               <article className="audience-card">
-                <Icon size={24} aria-hidden="true" />
+                <Image src={`/illustrations/scenes/${img}.webp`} alt="" width={64} height={64} className="audience-icon" />
                 <h3>{title}</h3>
                 <p>{body}</p>
               </article>
