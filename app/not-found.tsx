@@ -13,6 +13,7 @@ export default function NotFound() {
         <EmptyState
           Icon={Compass}
           art="lost"
+          eyebrow="PAGE NOT FOUND"
           title="We couldn't find that page."
           body="The link may be old or mistyped. Here are some good places to pick up from."
           actionHref="/"

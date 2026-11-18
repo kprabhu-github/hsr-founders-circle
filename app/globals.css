@@ -2197,3 +2197,16 @@ img.surreal{aspect-ratio:3/2;height:auto;mix-blend-mode:multiply}
 .story-image img{object-position:center 30%}
 
 .audience-card .audience-icon{width:64px;height:64px;display:block}
+
+/* Empty state: image left, content right */
+.empty-state-split{grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:20px clamp(28px,5vw,64px);align-items:center;justify-items:stretch;text-align:left;padding:44px clamp(24px,4vw,56px);max-width:1000px;margin-left:auto;margin-right:auto}
+.empty-state-split .empty-state-media{display:grid;place-items:center}
+.empty-state-split .empty-state-art,.empty-state-split .surreal.empty-state-art{width:100%;max-width:340px;margin:0}
+.empty-state-split .empty-state-content{display:grid;justify-items:start;gap:10px}
+.empty-state-eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.empty-state-split h2{max-width:none}
+.empty-state-split p{max-width:520px}
+.empty-state-points{list-style:none;margin:2px 0 10px;padding:0;display:grid;gap:10px;max-width:520px}
+.empty-state-points li{display:flex;gap:10px;align-items:flex-start;color:var(--ink,#222);font-size:15px;line-height:1.5}
+.empty-state-points svg{flex:0 0 auto;margin-top:3px;color:var(--red)}
+@media(max-width:760px){.empty-state-split{grid-template-columns:1fr;text-align:center}.empty-state-split .empty-state-content{justify-items:center}.empty-state-points li{text-align:left}}

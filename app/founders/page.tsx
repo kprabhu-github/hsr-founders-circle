@@ -87,8 +87,10 @@ export default function FoundersPage() {
         <EmptyState
           Icon={UsersRound}
           art="circle"
+          eyebrow="MEMBER DIRECTORY"
           title="The member directory is opening soon."
           body="Join now and get verified, so you're among the first founders others can find."
+          points={["Get verified when you join, so people know who they're talking to", "Be listed among the first founders in the Circle", "Meet people building in Bengaluru who get what you're going through"]}
           actionHref="/join"
           actionLabel="Join the Circle"
         />

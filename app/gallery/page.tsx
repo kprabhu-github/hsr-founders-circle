@@ -48,8 +48,10 @@ export default function GalleryPage() {
           <EmptyState
             Icon={Camera}
             art="gallery"
+            eyebrow="GALLERY"
             title="Photos from our next gathering will live here."
             body="We only share photos that the people in them have agreed to. Join the Circle to be at the next one."
+            points={["Photos are shared only with the agreement of the people in them", "Be there at the next gathering and see yourself here"]}
             actionHref="/join"
             actionLabel="Join the Circle"
           />
