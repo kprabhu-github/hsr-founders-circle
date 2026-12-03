@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import MouseGlow from "@/components/MouseGlow";
 import JsonLd from "@/components/JsonLd";
+import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/GoogleTagManager";
 import { siteJsonLd } from "@/lib/ai-readable/json-ld";
 import { SITE_URL, isSiteIndexable } from "@/lib/ai-readable/site";
 
@@ -17,10 +18,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Stays noindex until SITE_INDEXABLE=true is set at launch, after content review and approved branding.
   robots: isSiteIndexable ? undefined : { index: false, follow: false },
+  // Google Search Console ownership token; rendered in the server HTML <head>.
+  verification: { google: "MGleeVYR0zokqS_e8QIm0gzKkQxfNpHMvJfycv9WyxU" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={dmSans.variable}><body>
+  return <html lang="en" className={dmSans.variable}><head>
+    <GoogleTagManagerScript />
+  </head><body>
+    <GoogleTagManagerNoScript />
     <JsonLd data={siteJsonLd()} />
     <a href="#main-content" className="skip-link">Skip to main content</a>
     <SmoothScroll />
